@@ -270,3 +270,28 @@ describe("movement details and swaps", () => {
     expect(screen.getAllByText("Modify").length).toBeGreaterThan(0);
   });
 });
+
+describe("gentle sessions on rest days", () => {
+  it("runs a guided chair-yoga session that logs an activity, not a mission workout", () => {
+    seed({ missionDaysAgo: 3 });
+    vi.setSystemTime(new Date(2026, 10, 15, 10, 0, 0)); // Sunday — rest day
+    localStorage.setItem("pt-mission-start", "2026-11-12");
+    render(<App />);
+    expect(screen.getByText("Gentle guided session")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Chair Yoga/ }));
+    expect(screen.getByText("Exercise 1 of 6")).toBeTruthy();
+
+    for (let guard = 0; guard < 80 && !screen.queryByText("Workout Done"); guard++) {
+      fireEvent.click(
+        screen.queryByRole("button", { name: "Skip Rest" }) ??
+        screen.queryByRole("button", { name: /^Log \d+ reps?$/ }) ??
+        screen.queryByRole("button", { name: /^(Complete Set|Done — Next|Finish Workout|Done Early)/ })
+      );
+    }
+    expect(screen.getByText("Workout Done")).toBeTruthy();
+    expect(JSON.parse(localStorage.getItem("pt-completed-dates") || "[]")).toEqual([]);
+    const activities = JSON.parse(localStorage.getItem("pt-activities"));
+    expect(activities).toHaveLength(1);
+    expect(activities[0]).toMatchObject({ date: "2026-11-15", label: "Chair Yoga", type: "stretch" });
+  });
+});

@@ -94,11 +94,12 @@ export function useWorkoutSession({ onSetLogged, onComplete, restSeconds = 60 })
   const silentAudioRef = useRef(null);
 
   // ── Public API ──────────────────────────────────────────────────────────────
-  const startWorkout = useCallback((exercises, setsDone) => {
+  const startWorkout = useCallback((exercises, setsDone, label) => {
     dispatch({
       type: "START_WORKOUT",
       exercises: [...exercises],
       setsDone,
+      label,
       restSeconds: restSecondsRef.current,
       date: localDateStr(),
       now: Date.now(),

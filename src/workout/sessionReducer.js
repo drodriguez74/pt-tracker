@@ -18,6 +18,7 @@ export const initialState = {
   startedAt: null,
   skipped: [],
   date: null,               // local day the session started
+  label: null,              // title for sessions that aren't the day's plan
 };
 
 const secondsUntil = (endsAt, now) => Math.max(0, Math.ceil((endsAt - now) / 1000));
@@ -66,6 +67,7 @@ export function reducer(state, action) {
         restTotalSeconds: rest,
         startedAt: now,
         date: action.date ?? null,
+        label: action.label ?? null,
       }, first, now);
     }
 

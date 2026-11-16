@@ -105,3 +105,23 @@ export function applySwaps(exercises, { ailments = [], autoSwap = false, manual 
     return { ...applyProgression(sub, prog), swappedFrom: ex.name, autoSwapped: auto };
   });
 }
+
+// ── Gentle sessions (Wall Pilates, chair yoga, somatic & tai chi) ─────────────
+
+export const GENTLE_CATEGORIES = Object.entries(ALL_EXERCISES)
+  .filter(([, cat]) => cat.gentle)
+  .map(([key, cat]) => ({ key, label: cat.label, color: cat.color }));
+
+/**
+ * A short guided session from one of the gentle categories. `seed` (the mission
+ * day) slides the window so consecutive rest days get different moves.
+ */
+export function buildGentleSession(catKey, seed = 0, count = 6) {
+  const exs = ALL_EXERCISES[catKey]?.gentle ? ALL_EXERCISES[catKey].exercises : [];
+  if (!exs.length) return [];
+  const n = Math.min(count, exs.length);
+  const offset = ((seed % exs.length) + exs.length) % exs.length;
+  return [...exs.slice(offset), ...exs.slice(0, offset)]
+    .slice(0, n)
+    .map(ex => ({ ...applyProgression(ex, null), gentle: true }));
+}

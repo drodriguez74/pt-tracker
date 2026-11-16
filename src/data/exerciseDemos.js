@@ -1594,4 +1594,178 @@ export const EXERCISE_DEMOS = {
     steps: ["Anchor a band low and loop it around one ankle; lie face down.", "Curl your heel toward your glute.", "Lower slowly."],
     cues: ["Hips stay down", "Slow return"],
   },
+
+  // ── Wall Pilates, chair yoga, somatic, tai chi ──
+  "Cross-Body Mountain Climber": {
+    steps: ["High plank, hands under shoulders.", "Draw one knee across your body toward the opposite elbow.", "Step it back and switch sides at a steady pace."],
+    cues: ["Hips stay low", "Slow enough to feel the obliques"],
+  },
+  "Reverse Hyperextension": {
+    steps: ["Lie face down with your hips at the edge of a sturdy bench or bed, legs hanging, holding on in front.", "Squeeze your glutes to raise straight legs to body height.", "Lower slowly."],
+    cues: ["Lift to level, not higher", "Glutes do the work, not the lower back"],
+  },
+  "Wall Roll Down": {
+    steps: ["Stand with your back against a wall, feet a step forward, knees soft.", "Tuck your chin and peel your spine off the wall one segment at a time, arms hanging.", "Roll back up, pressing each segment into the wall."],
+    cues: ["Hips stay on the wall", "As slow as you can"],
+  },
+  "Wall Squat": {
+    steps: ["Stand with your back on the wall, feet hip-width and a step forward.", "Slide down until your knees are comfortably bent.", "Pause, then press through your feet to slide back up."],
+    cues: ["Knees over ankles", "Depth is your choice"],
+  },
+  "Plié Wall Sit": {
+    steps: ["Stand against a wall with feet wide and turned out.", "Slide down until your thighs are as low as is comfortable.", "Hold, knees tracking over your toes."],
+    cues: ["Knees press out, not in", "Sit higher to ease the knees"],
+  },
+  "Wall Cat-Cow": {
+    steps: ["Stand facing a wall, hands on it at shoulder height, hips back.", "Let your chest sink and tailbone lift.", "Then round your back and tuck your chin."],
+    cues: ["Move with your breath", "Easy on the wrists"],
+  },
+  "Wall Plank": {
+    steps: ["Place your hands on a wall at shoulder height and step your feet back.", "Make a straight line from head to heels.", "Hold, breathing steadily."],
+    cues: ["Step further back to make it harder", "Ribs down"],
+  },
+  "Wall Bridge": {
+    steps: ["Lie on your back with your feet flat on a wall, knees bent about 90°.", "Press into the wall and peel your hips off the floor.", "Lower one vertebra at a time."],
+    cues: ["Small range is fine", "Don't push so hard you slide"],
+  },
+  "Wall Side Lean": {
+    steps: ["Stand side-on to a wall with your forearm on it at shoulder height.", "Keeping your body in one straight line, lean in toward the wall.", "Press back to upright."],
+    cues: ["Body moves as one piece", "Feet further away = harder"],
+  },
+  "Wall Pelvic Tilt": {
+    steps: ["Stand with your back near a wall, knees soft.", "Gently tuck your pelvis so your low back moves toward the wall.", "Release to neutral."],
+    cues: ["Small, easy movement", "Never force the back flat"],
+  },
+  "Lunge Pulse": {
+    steps: ["Take a split stance and lower into a lunge, a hand on the wall for balance.", "Pulse up and down a couple of inches.", "Finish the reps, then switch legs."],
+    cues: ["Front heel down", "Shallow is fine"],
+  },
+  "Clamshell": {
+    steps: ["Lie on your side with hips and knees bent, feet together, back against a wall if you like.", "Keeping your feet touching, lift the top knee.", "Lower slowly."],
+    cues: ["Hips stay stacked — don't roll back", "Small range, glute working"],
+  },
+  "Prone Scorpion": {
+    steps: ["Lie face down with arms out in a T.", "Bend one knee and reach that foot across your body toward the opposite hand.", "Return and switch sides."],
+    cues: ["Move slowly", "Stop where the lower back stays comfortable"],
+  },
+  "Standing Heel Tap": {
+    steps: ["Stand tall with a hand on the wall.", "Extend one leg and tap the heel on the floor in front of you.", "Bring it back and switch."],
+    cues: ["Standing knee stays soft", "Tall posture"],
+  },
+  "Seated Mountain": {
+    steps: ["Sit toward the front of a chair, feet flat and knees over ankles.", "Lengthen your spine and relax your shoulders.", "Reach your arms overhead as you breathe in; lower as you breathe out."],
+    cues: ["Sit bones heavy, crown tall", "Shoulders away from the ears"],
+  },
+  "Chair Cat-Cow": {
+    steps: ["Sit tall with hands on your knees.", "Breathe in, lift your chest and arch gently.", "Breathe out, round your back and tuck your chin."],
+    cues: ["Move with the breath", "Small and smooth"],
+  },
+  "Seated Eagle Arms": {
+    steps: ["Sit tall and cross one elbow over the other in front of your chest.", "Bring the backs of your hands or your palms together.", "Lift your elbows slightly and breathe, then switch."],
+    cues: ["Hug your shoulders instead if the wrap doesn't work", "Feel it between the shoulder blades"],
+  },
+  "Seated Pigeon": {
+    steps: ["Sit tall and rest one ankle on the opposite thigh.", "Keep that foot flexed.", "Hinge forward from the hips until you feel the outer hip, then switch."],
+    cues: ["Long spine", "Ease off if the knee complains"],
+  },
+  "Seated Forward Fold": {
+    steps: ["Sit at the front of the chair and extend one leg, heel down.", "Hinge forward from your hips over that leg.", "Hold, then switch."],
+    cues: ["Flat back", "Hands on your thigh for support"],
+  },
+  "Seated Spinal Twist": {
+    steps: ["Sit sideways on the chair so one side faces the backrest.", "Hold the backrest and gently rotate toward it.", "Breathe, then turn around and repeat."],
+    cues: ["Grow tall, then twist", "Never force it"],
+  },
+  "Reverse Arm Hold": {
+    steps: ["Sit tall at the front of the chair.", "Reach both arms behind you and clasp your hands, wrists, or elbows.", "Lift your chest and breathe; swap the clasp."],
+    cues: ["Shoulders roll back and down", "Any grip you can reach is fine"],
+  },
+  "Chair Horse Pose": {
+    steps: ["Sit with knees wide, feet turned out, hands on your thighs.", "Breathe in and sit tall.", "Breathe out and turn your chest gently to one side; alternate."],
+    cues: ["Knees over ankles", "Twist from the ribs"],
+  },
+  "Chair Downward Dog": {
+    steps: ["Stand facing a sturdy chair and place your hands on the seat.", "Walk your feet back and push your hips up and back.", "Hold with a long spine, then step in and stand slowly."],
+    cues: ["Chair against a wall so it can't slide", "Bend the knees freely"],
+  },
+  "Diaphragmatic Breathing": {
+    steps: ["Sit or lie comfortably with one hand on your belly and one on your chest.", "Breathe in through your nose so the lower hand rises.", "Breathe out slowly; the upper hand stays fairly still."],
+    cues: ["Slow, unforced breaths", "Longer exhale than inhale"],
+  },
+  "Grounding Sway": {
+    steps: ["Stand with feet hip-width and knees soft.", "Notice the pressure under your feet.", "Sway slowly side to side, then front to back, finding your centre."],
+    cues: ["Small sways", "Hold a chair if balance is unsure"],
+  },
+  "Body Scan": {
+    steps: ["Lie or sit comfortably and close your eyes.", "Bring your attention to your toes, then slowly up through each part of your body.", "Where you find tension, breathe out and let it soften."],
+    cues: ["No fixing — just noticing", "Take your time"],
+  },
+  "Walking Meditation": {
+    steps: ["Walk more slowly than usual.", "Notice each foot lifting, moving, and landing.", "When your mind wanders, return to the feeling of your feet."],
+    cues: ["Any space works", "Natural breathing"],
+  },
+  "Progressive Muscle Relaxation": {
+    steps: ["Lie or sit comfortably.", "Starting with your feet, tense one muscle group for about five seconds.", "Release fully, notice the difference, and move up the body."],
+    cues: ["Tense firmly but not to the point of cramp", "Skip any injured area"],
+  },
+  "Sensory Awareness": {
+    steps: ["Sit comfortably and close your eyes.", "Notice what you can hear, then what you can feel, then smell and taste.", "Open your eyes and notice what you see."],
+    cues: ["One sense at a time", "No judging"],
+  },
+  "Voo Breath": {
+    steps: ["Sit comfortably and breathe in gently.", "Breathe out slowly while making a low \"voo\" sound.", "Feel the vibration in your chest and belly, then pause before the next breath."],
+    cues: ["Low and long", "Stop if you feel light-headed"],
+  },
+  "Self-Hug": {
+    steps: ["Cross your arms and hold your upper arms or shoulders.", "Apply gentle, steady pressure.", "Breathe slowly and rock a little if it feels good."],
+    cues: ["Comfortable pressure", "Soft shoulders"],
+  },
+  "Shaking Out Tension": {
+    steps: ["Stand with knees soft.", "Shake your hands, then arms, shoulders, torso, and legs.", "Slow down gradually and stand still, noticing how you feel."],
+    cues: ["Loose and easy", "Keep feet on the floor"],
+  },
+  "Pendulation": {
+    steps: ["Sit comfortably and find somewhere in your body that feels tense.", "Then find somewhere that feels neutral or at ease.", "Move your attention slowly back and forth between the two."],
+    cues: ["Spend longer on the calm place", "Stop if it becomes overwhelming"],
+  },
+  "Tree Pose": {
+    steps: ["Stand tall beside a wall or chair.", "Place one foot against the opposite ankle or calf — never the knee.", "Hands at your chest or overhead; hold and switch."],
+    cues: ["Eyes on a fixed point", "Toes on the floor is a fine starting point"],
+  },
+  "Tai Chi: Commencement": {
+    steps: ["Stand feet shoulder-width, knees soft, arms at your sides.", "Breathe in and let your arms float forward to shoulder height.", "Breathe out, bend your knees slightly, and let your hands sink to your hips."],
+    cues: ["Slow and continuous", "Shoulders stay relaxed"],
+  },
+  "Tai Chi: Parting the Wild Horse's Mane": {
+    steps: ["Hold an imaginary ball at one side, weight on the back leg.", "Step forward and shift your weight as the lower hand sweeps up and forward, palm up.", "The other hand presses down beside your hip. Repeat on the other side."],
+    cues: ["Shift weight gradually", "Front knee stays behind the toes"],
+  },
+  "Tai Chi: White Crane Spreads Wings": {
+    steps: ["Shift your weight onto your back leg, front toes resting lightly.", "Raise one hand to head height, palm in.", "Lower the other beside your hip, palm down, and pause."],
+    cues: ["Tall spine", "Light front foot"],
+  },
+  "Tai Chi: Brush Knee and Push": {
+    steps: ["Step forward with one foot.", "The same-side hand brushes down and across past that knee.", "The other hand pushes forward from beside your ear as your weight shifts forward."],
+    cues: ["Push from the legs and waist", "Smooth, not snapped"],
+  },
+  "Tai Chi: Wave Hands Like Clouds": {
+    steps: ["Stand with knees soft.", "Turn your waist as one hand passes in front of your face and the other in front of your belly.", "Side-step and let the hands swap as you turn the other way."],
+    cues: ["The waist leads, the hands follow", "Small steps"],
+  },
+  "Tai Chi: Repulse Monkey": {
+    steps: ["Stand with one hand extended, palm up.", "Step straight back with the opposite foot, placing the toes first.", "Push the rear hand forward past your ear as the front hand draws back."],
+    cues: ["Look where you're stepping until it's familiar", "Weight shifts slowly"],
+  },
+  "Tai Chi: Grasp the Bird's Tail": {
+    steps: ["Step forward and raise your front forearm as if holding a ball (ward off).", "Turn and draw both hands back toward your hip (roll back), then press forward with hands together.", "Separate the hands, sit back, and push forward."],
+    cues: ["Four parts, one flow", "Learn each part on its own first"],
+  },
+  "Tai Chi: Single Whip": {
+    steps: ["Shift onto one leg and form a hook with that hand, fingertips together pointing down.", "Turn and step out with the other leg.", "Push the free hand out, palm forward, as your weight shifts."],
+    cues: ["Shoulders level", "Step wide enough to stay stable"],
+  },
+  "Tai Chi: Closing Form": {
+    steps: ["Bring both hands in front of your chest, wrists crossed.", "Turn the palms down and let your hands lower to your sides as you straighten your knees.", "Bring your feet together and stand quietly."],
+    cues: ["Finish slowly", "A few calm breaths at the end"],
+  },
 };

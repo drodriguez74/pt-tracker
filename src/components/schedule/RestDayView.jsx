@@ -3,6 +3,7 @@ import { exerciseCategoryMap } from "../../data/exercises";
 import { weekSchedule, DAY_ABBRS } from "../../data/schedule";
 import { addDays, formatDayLabel, parseDateStr } from "../../utils/dates";
 import { estimateMinutes, getExercisesForDate } from "../../utils/exercise";
+import { GENTLE_CATEGORIES, buildGentleSession } from "../../utils/rotation";
 
 const CAT_GROUP_LABEL = {
   pushVariations: "Push", dipsTriCeps: "Push",
@@ -35,7 +36,7 @@ export default function RestDayView({
   isToday, todayStr, todayAbbr,
   completed, completedWorkoutDates,
   getDayExercises, missionDay, prefs,
-  startWorkout, setDemoEx,
+  startWorkout, setDemoEx, startGentleSession,
 }) {
   const [restDayPreview, setRestDayPreview] = useState(null); // { dayDef, exs }
   const [previewSelections, setPreviewSelections] = useState({}); // { [day]: Set<name> }
@@ -116,6 +117,43 @@ export default function RestDayView({
           <div style={{ textAlign: "center", padding: "12px 0 4px", fontSize: 11, color: "var(--muted3)" }}>
             Or a 10-min walk counts. See you tomorrow.
           </div>
+
+          {/* ── Gentle guided sessions ── */}
+          {isToday && startGentleSession && !restDayPreview && (
+            <div style={{ marginTop: 16 }}>
+              <div style={{ fontSize: 11, color: "var(--muted3)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 4 }}>
+                Gentle guided session
+              </div>
+              <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 10, lineHeight: 1.45 }}>
+                Keeps your streak going without counting as a mission workout.
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                {GENTLE_CATEGORIES.map(cat => {
+                  const exs = buildGentleSession(cat.key, missionDay ?? 1);
+                  return (
+                    <button
+                      key={cat.key}
+                      onClick={() => startGentleSession(cat.key)}
+                      style={{
+                        width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between",
+                        padding: "13px 16px", borderRadius: 11, boxSizing: "border-box",
+                        border: `1px solid ${cat.color}55`, background: `${cat.color}12`,
+                        cursor: "pointer", fontFamily: "inherit", textAlign: "left",
+                      }}
+                    >
+                      <div>
+                        <div style={{ fontSize: 15, fontWeight: "bold", color: "var(--text)", marginBottom: 2 }}>{cat.label}</div>
+                        <div style={{ fontSize: 12, color: "var(--muted)" }}>
+                          {exs.length} moves · ~{estimateMinutes(exs, prefs?.restDuration ?? 60)} min
+                        </div>
+                      </div>
+                      <span style={{ fontSize: 16, color: cat.color, flexShrink: 0, marginLeft: 12 }}>▶</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* ── Train anyway: missed days + train ahead ── */}
           {isToday && getDayExercises && !(completedWorkoutDates ?? []).includes(todayStr) && (() => {

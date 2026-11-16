@@ -15,6 +15,12 @@ import { buildDayExercises, applySwaps, safeSubstitute } from "../utils/rotation
 //   G  betterme.world/articles/28-day-calisthenics-workout-challenge
 //   H  betterme.world/articles/calisthenics-program
 //   I  betterme.world/articles/90-day-calisthenics-workout
+//   J  betterme.world/articles/{beginner-calisthenics-program, complete-calisthenics, calisthenics-workout-routine-2}
+//   K  betterme.world/articles/{wall-pilates-exercises, wall-pilates-workout-plan}
+//   L  betterme.world/articles/{list-of-chair-yoga-exercises, chair-yoga-stretches-for-seniors}
+//   M  betterme.world/articles/somatic-exercises
+// BetterMe's store listing also advertises tai chi; no BetterMe tai chi list was found, so the
+// tai chi entries are the standard opening moves of the 24-form.
 // Not covered: Calisteniapp's ~735-entry dictionary (calisteniapp.com/exercises), which is
 // mostly rings, bar freestyle, and elite statics — see README.
 // Weighted entries may map to a weighted alternative (gym mode) rather than a library row.
@@ -121,6 +127,34 @@ const CROSSWALK = {
   "Farmer's carry": "Farmer's Carry", "Suitcase carry": "Suitcase Carry", "Loaded carry": "Farmer's Carry", "Assisted pull-up": "Assisted Pull-up",
   "Slow negative": "Slow Negative Push-up", "Slow-tempo squat": "Tempo Squat", "Single-leg bridge": "Single-Leg Glute Bridge",
   "Supported single-leg squat": "Assisted Pistol Squat",
+  // ── J: three more BetterMe calisthenics articles (beginner program, complete calisthenics, workout routine)
+  "Cross-Body Mountain Climbers": "Cross-Body Mountain Climber", "Spiderman Mountain Climbers": "Spiderman Plank",
+  "Jumping Squats": "Jump Squat", "Knee Planks": "Kneeling Plank", "Weighted Dips": "Weighted Dip", "One-Arm Push-Ups": "One-Arm Push-up",
+  "Shoulder Rolls": "Shoulder Rolls", "Hamstring Stretch": "Standing Hamstring Stretch", "Quad Stretch": "Standing Quad Stretch",
+  "Knee raises": "Hanging Knee Raise", "Pike presses": "Pike Push-up", "Calf raises": "Calf Raise", "Close-grip chin-ups": "Close-Grip Pull-up",
+  "Rows": "Australian Pull-up", "Pallof Press": "Half Kneeling Pallof Press", "Reverse Hyperextension": "Reverse Hyperextension",
+  "Planche": "Tuck Planche", "Hinge": "Romanian Deadlift (BW)",
+  // ── K: BetterMe Wall Pilates (exercise list + 30-minute plan)
+  "Leg lifts (wall)": "Lateral Leg Raise (standing)", "Shoulder circles": "Shoulder Rolls", "Wall squats": "Wall Squat",
+  "Cat/Cow stretch against the wall": "Wall Cat-Cow", "Double leg lifts": "Lying Leg Raise", "Abdominal crunches": "Crunch (controlled)",
+  "Bicycle legs": "Bicycle Crunch", "Side planking": "Side Plank", "Push-ups against the wall": "Wall Push-up",
+  "Shoulder presses": "DB Shoulder Press", "Bicep curls against the wall": "DB Bicep Curl", "Alternating heel taps": "Standing Heel Tap",
+  "Lunge pulses": "Lunge Pulse", "Plié wall sits": "Plié Wall Sit", "Clamshells": "Clamshell", "Lateral leg lifts": "Lateral Leg Raise (standing)",
+  "Back extensions": "Superman Hold", "Superman holds": "Superman Hold", "Bird dogs": "Bird Dog", "Scorpions": "Prone Scorpion",
+  "Wall plank": "Wall Plank", "Wall bridge": "Wall Bridge", "Supported side leg lift": "Lateral Leg Raise (standing)",
+  "Supported calf raise": "Calf Raise", "Wall angel": "Wall Angels", "Standing side lean": "Wall Side Lean",
+  "Supported marching": "March in Place", "Small pelvic tilt": "Wall Pelvic Tilt", "Wall Roll Down": "Wall Roll Down",
+  // ── L: BetterMe chair yoga (exercise list + stretches for seniors)
+  "Seated Mountain Pose": "Seated Mountain", "Neck Stretch": "Upper Trap Stretch", "Seated Eagle Arms": "Seated Eagle Arms",
+  "Seated Pigeon Pose": "Seated Pigeon", "Seated Head-to-Knee Forward Fold": "Seated Forward Fold", "Seated Spinal Twists": "Seated Spinal Twist",
+  "Chair Cat-Cow": "Chair Cat-Cow", "Chair Pigeon": "Seated Pigeon", "Reverse Arm Hold": "Reverse Arm Hold",
+  "Chair Horse Pose": "Chair Horse Pose", "Downward Facing Dog on a Chair": "Chair Downward Dog",
+  // ── M: BetterMe somatic exercises
+  "Diaphragmatic Breathing": "Diaphragmatic Breathing", "Grounding": "Grounding Sway", "Body Scanning": "Body Scan",
+  "Walking Meditation": "Walking Meditation", "Progressive Muscle Relaxation": "Progressive Muscle Relaxation",
+  "Sensory Awareness": "Sensory Awareness", "The Voo Breath": "Voo Breath", "Self-Hug": "Self-Hug",
+  "Shaking Out Tension": "Shaking Out Tension", "Pendulation": "Pendulation", "Gentle Hip Circles": "Hip Circle (standing)",
+  "Warrior Pose": "Warrior II", "Tree Pose": "Tree Pose", "Child's Pose": "Child's Pose",
 };
 
 // Calisteniapp's public dictionary (calisteniapp.com/exercises, ~735 entries, fetched 2026-11-16).
@@ -217,6 +251,22 @@ describe("competitor exercise coverage", () => {
   });
 });
 
+describe("gentle sessions", () => {
+  it("builds a short session from each gentle category and rotates it day to day", async () => {
+    const { GENTLE_CATEGORIES, buildGentleSession } = await import("../utils/rotation");
+    expect(GENTLE_CATEGORIES.map(c => c.key).sort()).toEqual(["chairYoga", "mindBody", "wallPilates"]);
+    for (const { key } of GENTLE_CATEGORIES) {
+      const a = buildGentleSession(key, 1), b = buildGentleSession(key, 2);
+      expect(a).toHaveLength(6);
+      expect(a.every(e => e.gentle && e.setCount >= 1)).toBe(true);
+      expect(new Set(a.map(e => e.name)).size).toBe(6);
+      expect(a.map(e => e.name)).not.toEqual(b.map(e => e.name));
+    }
+    expect(buildGentleSession("plyometrics", 1)).toEqual([]);
+    expect(buildGentleSession("pushVariations", 1)).toEqual([]);
+  });
+});
+
 describe("Calisteniapp dictionary (partial coverage)", () => {
   it("has an entry, with instructions, for each dictionary name we claim to cover", () => {
     expect(Object.keys(CALISTENIAPP_COVERED).length).toBeGreaterThan(190);
@@ -232,7 +282,7 @@ describe("library-only categories stay out of workouts", () => {
   const libraryOnlyNames = new Set(libraryOnly.flatMap(([, c]) => c.exercises.map(e => e.name)));
 
   it("plyometrics and skills are marked library-only and are not in the weekly schedule", () => {
-    expect(libraryOnly.map(([k]) => k).sort()).toEqual(["equipment", "plyometrics", "skills"]);
+    expect(libraryOnly.map(([k]) => k).sort()).toEqual(["chairYoga", "equipment", "mindBody", "plyometrics", "skills", "wallPilates"]);
     for (const [key, cat] of libraryOnly) {
       expect(SCHEDULED.has(key)).toBe(false);
       expect(cat.libraryNote).toMatch(/Never scheduled/);

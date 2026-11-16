@@ -23,7 +23,7 @@ export default function ScheduleTab({
   todayStr, completed,
   missionStartDate, weekProg,
   hasCaution, toggleSet, completeAllSets, startWorkout, setDemoEx,
-  getSwapFor, swapExercise, undoSwap,
+  getSwapFor, swapExercise, undoSwap, startGentleSession,
   prefs, completedWorkoutDates, getDayExercises, missionDay,
   activities, addActivity, deleteActivity,
 }) {
@@ -292,6 +292,7 @@ export default function ScheduleTab({
           completed={completed} completedWorkoutDates={completedWorkoutDates ?? []}
           getDayExercises={getDayExercises} missionDay={missionDay} prefs={prefs}
           startWorkout={startWorkout} setDemoEx={setDemoEx}
+          startGentleSession={startGentleSession}
         />
       ) : (
         dayExercises.map((ex, idx) => {

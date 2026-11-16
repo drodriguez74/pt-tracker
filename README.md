@@ -49,8 +49,8 @@ Voice recognition stays active throughout the session and auto-restarts between 
 See [AI Setup](#ai-setup) below to enable these features.
 
 ### Exercise Library
-- 349 exercises across 11 categories, every one with step-by-step instructions and form cues — including the weighted alternatives used in gym mode
-- **Competitor parity** — covers every exercise named in nine published sources: eight BetterMe articles (beginner plans, exercise guides, the 21-day schedule, and the 28- and 90-day programs) and a published 21-day calisthenics plan. Calisteniapp's public ~735-entry dictionary is partly covered (about 200 of its names map to our entries); bar-freestyle tricks, named combination sequences, one-arm lever / hefesto families, and most weighted/explosive/isometric sub-variants are deliberately left out. BetterMe's paywalled in-app catalog can't be checked. `src/__tests__/competitors.test.js` holds the name-by-name crosswalk and fails if any goes missing
+- 392 exercises across 14 categories, every one with step-by-step instructions and form cues — including the weighted alternatives used in gym mode
+- **Competitor parity** — covers every exercise named in 17 published sources: 16 BetterMe articles (calisthenics plans and guides, the 21-day schedule, the 28- and 90-day programs, Wall Pilates, chair yoga, and somatic exercises) and a published 21-day calisthenics plan. Tai chi, which BetterMe's store listing advertises, is covered with the opening moves of the standard 24-form. Calisteniapp's public ~735-entry dictionary is partly covered (about 200 of its names map to our entries); bar-freestyle tricks, named combination sequences, one-arm lever / hefesto families, and most weighted/explosive/isometric sub-variants are deliberately left out. BetterMe's paywalled in-app catalog can't be checked. `src/__tests__/competitors.test.js` holds the name-by-name crosswalk and fails if any goes missing
 - **Low-impact stays low-impact** — high-impact moves (burpees, jump squats, box jumps…) elite skills (levers, planche, human flag, muscle-up), and rings/kettlebell/barbell work live in three library-only categories. They are never scheduled or suggested as a substitute, and each high-impact move links to its low-impact version
 - **Progression paths** — push-up, pull-up, dip, squat, glute/hinge, plank, abs, L-sit, handstand, back lever, front lever, planche, and human flag ladders. Any exercise on a path shows where it sits and lets you tap to the easier or harder step
 - Search by name or keyword; filter by difficulty
@@ -64,18 +64,22 @@ See [AI Setup](#ai-setup) below to enable these features.
 | ↕️ Dips & Triceps | 9 | yes |
 | 🔥 Core & Abs | 55 | yes |
 | 🦵 Lower Body | 47 | yes |
-| 🧍 Back & Posture | 15 | yes |
-| 💨 Cardio & Conditioning | 19 | yes |
+| 🧍 Back & Posture | 16 | yes |
+| 💨 Cardio & Conditioning | 20 | yes |
 | 🧘 Mobility & Warm-Up | 40 | yes |
 | ⚡ Power & Plyometrics | 13 | library only |
 | 🏅 Skills & Statics | 78 | library only |
 | 🏋️ Rings, Kettlebell & Barbell | 33 | library only |
+| 🧱 Wall Pilates | 12 | gentle session |
+| 🪑 Chair Yoga | 9 | gentle session |
+| 🌬️ Somatic & Tai Chi | 20 | gentle session |
 
 ### Recovery & Safety
 - **Recovery Warnings** — Automatic amber banner when the same muscle group was trained yesterday, or after 3+ consecutive training days. Dismissible per day.
 - **Auto-swap for your joints** — Tell the app which joints are limited and it replaces every conflicting exercise with a safe one automatically (hand-picked substitute first, then the gentlest safe move in the category). Each swap is labelled and can be undone in one tap; turn the whole thing off in Settings
 - **Ailment Badges** — With auto-swap off (or after an undo), conflicting exercises show an amber **Modify** badge with **Swap in** for the safer option
 - **Warm-Up Callout** — Each training day surfaces a 2–3 min warm-up routine before the exercise list
+- **Gentle guided sessions** — On rest days, start a 6-move Wall Pilates, Chair Yoga, or Somatic & Tai Chi session in the same guided runner. It logs as an activity, so it keeps your streak alive without counting as a mission workout
 - **Rest Day Training** — On rest days, a "Do tomorrow's workout today" option appears using a fresh exercise rotation that won't repeat when the day actually arrives
 
 ### Progressive Training

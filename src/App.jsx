@@ -14,7 +14,7 @@ import { ALL_EXERCISES, AILMENTS } from "./data/exercises";
 import { weekSchedule, DAY_ABBRS, TARGET_WORKOUTS, DEFAULT_PREFS, calcStreak } from "./data/schedule";
 import { localDateStr, daysBetween } from "./utils/dates";
 import { getSetCount, isExerciseDone, setKey, setsDoneCount } from "./utils/exercise";
-import { applySwaps, buildDayExercises, progressionForWeek, safeSubstitute } from "./utils/rotation";
+import { applySwaps, buildDayExercises, buildGentleSession, progressionForWeek, safeSubstitute } from "./utils/rotation";
 import { loadStorage, usePersistentState, pruneDatedKeys } from "./utils/storage";
 
 // Pre-v1 data stored sets without a date prefix — stamp those with today.
@@ -116,8 +116,19 @@ export default function App() {
   }, [setCompleted]);
 
   const handleWorkoutComplete = useCallback((finished) => {
-    if (finished.setsDone.some(n => n > 0)) markWorkoutDate(localDateStr());
-  }, [markWorkoutDate]);
+    if (!finished.setsDone.some(n => n > 0)) return;
+    const today = localDateStr();
+    if (finished.exercises.every(e => e.gentle)) {
+      // A gentle session keeps the streak alive but is not a mission workout.
+      const minutes = Math.max(1, Math.round((Date.now() - finished.startedAt) / 60000));
+      setActivities(prev => [{
+        id: Date.now().toString(), date: today, type: "stretch", emoji: "🧘",
+        label: finished.label || "Gentle session", value: String(minutes), unit: "min", note: "",
+      }, ...prev]);
+    } else {
+      markWorkoutDate(today);
+    }
+  }, [markWorkoutDate, setActivities]);
 
   const { session, startWorkout: startSession, completeSet, skipExercise, skipRest, endWorkout } = useWorkoutSession({
     onSetLogged: handleSetLogged,
@@ -129,6 +140,11 @@ export default function App() {
   const startWorkout = useCallback((exercises) => {
     startSession(exercises, exercises.map(ex => setsDoneCount(completed, todayStr, ex)));
   }, [startSession, completed, todayStr]);
+
+  const startGentleSession = useCallback((catKey) => {
+    const exercises = buildGentleSession(catKey, missionDay);
+    if (exercises.length) startSession(exercises, exercises.map(() => 0), ALL_EXERCISES[catKey].label);
+  }, [startSession, missionDay]);
 
   // Ticking every dot by hand also counts as completing today's workout.
   useEffect(() => {
@@ -273,7 +289,7 @@ export default function App() {
       <>
         <ActiveWorkoutView
         session={session}
-        dayData={dayData}
+        dayData={session.label ? { focus: session.label, color: "#14b8a6" } : dayData}
         onCompleteSet={completeSet}
         onSkipExercise={skipExercise}
         onSkipRest={skipRest}
@@ -332,6 +348,7 @@ export default function App() {
             missionStartDate={missionStartDate} weekProg={weekProg}
             hasCaution={hasCaution} toggleSet={toggleSet}
             getSwapFor={getSwapFor} swapExercise={swapExercise} undoSwap={undoSwap}
+            startGentleSession={startGentleSession}
             completeAllSets={completeAllSets}
             startWorkout={startWorkout} setDemoEx={setDemoEx}
             prefs={prefs}
