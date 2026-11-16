@@ -382,4 +382,1216 @@ export const EXERCISE_DEMOS = {
     steps: ["Sit or stand with good posture.", "Slowly drop your right ear toward your right shoulder. Roll your head forward and across to the left.", "Continue in a slow, controlled arc. Do NOT roll the head backward into hyperextension."],
     cues: ["Slow is the only acceptable speed for this exercise", "Never roll the head back into extension", "Any sharp or pinching sensation means stop immediately"],
   },
+
+  // ── Push ──
+  "Scapular Push-up": {
+    steps: ["High plank or knees down, arms locked straight.", "Let your chest sink between your shoulders so the shoulder blades pinch together.", "Push the floor away and spread the blades apart, rounding the upper back slightly."],
+    cues: ["Elbows never bend", "Small movement — only the shoulder blades travel"],
+  },
+  "Staggered Push-up": {
+    steps: ["High plank with one hand a palm-length forward of the shoulder and the other a palm-length back.", "Lower your chest between your hands, elbows at about 45°.", "Press up, finish the reps, then switch which hand is forward."],
+    cues: ["Hips stay square to the floor", "Same depth on both sides"],
+  },
+  "Shoulder Tap Push-up": {
+    steps: ["Do one push-up with feet slightly wider than hip-width.", "At the top, lift one hand and tap the opposite shoulder, then the other.", "That's one rep. Drop to the knees for the push-up if the taps make you twist."],
+    cues: ["Hips don't rock during the taps", "Wider feet make it more stable"],
+  },
+  "Hindu Push-up": {
+    steps: ["Start in a pike: hips high, hands and feet on the floor, arms straight.", "Bend the elbows and swoop your chest low between your hands, then up and forward until arms are straight and chest is lifted.", "Push your hips straight back up to the pike without reversing the swoop."],
+    cues: ["One smooth arc, no jerking", "Skip the lifted-chest finish if your lower back complains"],
+  },
+  "Spiderman Push-up": {
+    steps: ["Start in a high plank.", "As you lower, bring one knee out to the side toward the same-side elbow.", "Press up while returning the foot. Alternate sides."],
+    cues: ["Hips stay low, not piked", "Go only as deep as you can control"],
+  },
+  "Wall-Supported Pike Hold": {
+    steps: ["Kneel facing away from a wall with hands on the floor about a leg-length from it.", "Walk your feet up the wall to hip height so your body makes an upside-down L.", "Push the floor away, head between your arms, and hold. Walk down under control."],
+    cues: ["Hips stacked over shoulders", "Come down before your arms shake", "Skip if you get head pressure or dizziness"],
+  },
+
+  // ── Pull ──
+  "Assisted Pull-up": {
+    steps: ["Loop a band over the bar and under one foot or knee, or rest one foot on a chair in front of you.", "From a full hang, pull your chest toward the bar, driving elbows down to your ribs.", "Lower for a full 2–3 seconds to straight arms."],
+    cues: ["Use only as much help as you need", "Shoulders down, away from your ears"],
+  },
+  "Feet-Elevated Row": {
+    steps: ["Set up under a sturdy table edge or low bar, heels on a chair so your body is horizontal.", "Squeeze your glutes and pull your chest to the bar, elbows about 45° from your sides.", "Lower with control to straight arms."],
+    cues: ["Body stays a straight plank", "Pause for a beat at the top"],
+  },
+  "Towel Bicep Curl": {
+    steps: ["Sit on a chair and loop a towel under one foot, holding an end in each hand or both in one.", "Curl your hands toward your shoulders while your leg resists by pressing down.", "Lower slowly, still resisting. You control the difficulty with your leg."],
+    cues: ["Elbows stay pinned to your ribs", "Three seconds up, three seconds down"],
+  },
+
+  // ── Dips ──
+  "Support Hold": {
+    steps: ["Place hands on parallel bars or the backs of two sturdy, non-tipping chairs.", "Lift your feet and lock your arms straight.", "Push your shoulders down away from your ears and hold, body still."],
+    cues: ["Shoulders pressed down, never shrugged", "Keep toes lightly on the floor to make it easier"],
+  },
+  "Parallel Bar Dip": {
+    steps: ["Start in a support hold, arms locked, shoulders down.", "Lean slightly forward and bend your elbows until your upper arms are about parallel to the floor.", "Press back up to locked arms."],
+    cues: ["Stop where your shoulders stay comfortable — depth is optional", "Elbows track back, not flared wide"],
+  },
+  "Incline Tricep Extension": {
+    steps: ["Hands on a bench or sturdy table edge, shoulder-width, body in a straight line.", "Bend only at the elbows so your forearms drop and your head moves toward or below the edge.", "Straighten your arms to press back up."],
+    cues: ["Elbows point down and stay narrow", "Higher surface = easier"],
+  },
+
+  // ── Core ──
+  "Kneeling Plank": {
+    steps: ["Hands under shoulders, knees on the floor, feet lifted or resting.", "Walk the knees back until your body is straight from head to knees.", "Tuck your tailbone slightly, brace, and hold while breathing normally."],
+    cues: ["Straight line from head to knees", "No sagging hips"],
+  },
+  "Forearm Plank": {
+    steps: ["Elbows under shoulders, forearms flat, legs straight behind you on your toes.", "Squeeze glutes and thighs and pull your ribs toward your hips.", "Hold, breathing steadily."],
+    cues: ["Push the floor away with your forearms", "Hips level with shoulders — not up, not sagging"],
+  },
+  "Single-Leg Plank": {
+    steps: ["Set up a solid plank on hands or forearms.", "Lift one foot an inch off the floor without letting your hips tilt or rise.", "Hold, then switch legs."],
+    cues: ["The lift is tiny — it's about not moving anywhere else", "Squeeze the glute of the lifted leg"],
+  },
+  "Plank Shoulder Tap": {
+    steps: ["High plank with feet wider than hip-width.", "Lift one hand and tap the opposite shoulder, replace it, then the other side.", "Move slowly enough that your hips stay still."],
+    cues: ["Imagine a glass of water on your lower back", "Wider feet = easier"],
+  },
+  "Bear Plank Hold": {
+    steps: ["On all fours, hands under shoulders, knees under hips, toes tucked.", "Press into hands and toes and lift your knees one inch off the floor.", "Hold with a flat back, breathing steadily."],
+    cues: ["Knees hover low — just an inch", "Back flat enough to balance a cup"],
+  },
+  "Reverse Plank": {
+    steps: ["Sit with legs straight, hands on the floor just behind your hips, fingers pointing toward your feet or out to the sides.", "Press through hands and heels to lift your hips until your body is a straight line.", "Hold, chest open, eyes on the ceiling."],
+    cues: ["Squeeze glutes to keep hips up", "Bend the knees to a tabletop if hamstrings or shoulders are tight"],
+  },
+  "Heel Tap": {
+    steps: ["Lie on your back, knees bent, feet flat and close to your hips.", "Lift your shoulder blades slightly and slide one hand down to touch the same-side heel.", "Come back through centre and reach to the other side."],
+    cues: ["Bend sideways — don't lift higher", "Chin stays off your chest"],
+  },
+  "Reverse Crunch": {
+    steps: ["Lie on your back, knees bent to 90° above your hips, arms by your sides.", "Curl your pelvis off the floor, bringing your knees toward your chest.", "Lower slowly until your hips touch down — don't let the legs swing."],
+    cues: ["The hips lift; the legs just come along", "No momentum"],
+  },
+  "Sit-up (controlled)": {
+    steps: ["Lie on your back, knees bent, feet flat, arms crossed over your chest.", "Tuck your chin slightly and roll up one vertebra at a time until you're sitting tall.", "Roll back down just as slowly."],
+    cues: ["Don't hook your feet under anything", "If your back arches or jerks, switch to crunches"],
+  },
+  "Russian Twist (feet down)": {
+    steps: ["Sit with knees bent, heels on the floor, hands clasped at your chest.", "Lean back until your abs switch on, keeping your back long.", "Rotate your ribs to one side, then the other. Both sides is one rep."],
+    cues: ["Turn the ribcage, not just the arms", "Long spine — don't slump"],
+  },
+  "Lying Leg Raise": {
+    steps: ["Lie on your back, legs straight, hands under your hips or by your sides.", "Press your low back into the floor and raise both legs to vertical.", "Lower slowly and stop before your back starts to arch."],
+    cues: ["Low back stays glued down — that sets your range", "Bend the knees to make it easier"],
+  },
+  "Hanging Knee Raise": {
+    steps: ["Hang from a bar with an overhand grip, shoulders pulled down.", "Without swinging, lift your knees toward your chest, curling the pelvis up at the top.", "Lower slowly to straight legs."],
+    cues: ["No swing — pause at the bottom of each rep", "Stay active in the shoulders"],
+  },
+  "Tuck L-Sit Hold": {
+    steps: ["Sit between two sturdy chairs, push-up handles, or with hands flat beside your hips.", "Press down, lock your arms, and lift your hips off the floor.", "Tuck your knees to your chest, lift your feet, and hold."],
+    cues: ["Shoulders pushed down hard", "Keep toes on the floor at first and just lift the hips"],
+  },
+
+  // ── Lower ──
+  "Chair Squat": {
+    steps: ["Stand in front of a sturdy chair, feet shoulder-width, toes turned out slightly.", "Reach your hips back and lower under control until you lightly touch the seat.", "Drive through your whole foot to stand tall."],
+    cues: ["Touch the seat, don't collapse onto it", "Knees track over toes", "A higher seat is easier on the knees"],
+  },
+  "Tempo Squat": {
+    steps: ["Stand feet shoulder-width.", "Take a full 3 seconds to lower into your squat, then pause 1 second at the bottom.", "Stand up at normal speed."],
+    cues: ["Count it out — the slow lowering is the point", "Stay tight in the pause"],
+  },
+  "Split Squat": {
+    steps: ["Take a long step forward and stay there, back heel lifted.", "Lower straight down until both knees are near 90°, back knee hovering above the floor.", "Press through the front foot to rise. Finish the reps, then switch legs."],
+    cues: ["Move like an elevator, not an escalator", "Front heel stays down"],
+  },
+  "Forward Lunge": {
+    steps: ["Stand tall, feet hip-width.", "Step forward and lower until both knees are near 90°.", "Push off the front foot to return to standing. Alternate or finish one side first."],
+    cues: ["Front knee tracks over the middle toes", "If the knees complain, use the reverse lunge"],
+  },
+  "Walking Lunge": {
+    steps: ["Step forward into a lunge, both knees near 90°.", "Drive through the front foot and bring the back foot through into the next lunge.", "Keep travelling, torso tall."],
+    cues: ["Steps stay hip-width apart, like on railroad tracks", "Pause with feet together if balance wobbles"],
+  },
+  "Curtsy Lunge": {
+    steps: ["Stand feet hip-width, hands at your chest.", "Step one foot back and across behind the other, bending both knees.", "Push through the front heel to return. Switch sides."],
+    cues: ["Hips and chest stay facing forward", "Front knee stays over the foot — don't let it cave in"],
+  },
+  "Bulgarian Split Squat": {
+    steps: ["Stand a long stride in front of a chair and rest the top of your back foot on the seat.", "Lower straight down until your front thigh is near parallel.", "Drive through the front heel to stand."],
+    cues: ["Most of your weight is on the front leg", "Hold a wall or doorframe for balance at first"],
+  },
+  "Cossack Squat": {
+    steps: ["Stand in a wide stance, toes turned out a little.", "Shift your weight to one side and sit into that hip while the other leg stays straight, its toes lifting.", "Push back to centre and go to the other side."],
+    cues: ["Heel of the bent leg stays down", "Hold a doorframe and limit depth until the hips open up"],
+  },
+  "Assisted Pistol Squat": {
+    steps: ["Stand beside a doorframe or sturdy post and hold it at chest height.", "Lift one foot forward and sit back and down on the other leg as low as you can control.", "Use your arms only as much as needed to stand back up."],
+    cues: ["Standing heel stays planted", "Sitting to a chair on one leg is the easier version"],
+  },
+  "Single-Leg Romanian Deadlift": {
+    steps: ["Stand on one leg with a soft knee.", "Hinge at the hip, reaching the free leg straight back and your hands toward the floor, back flat.", "Squeeze the standing glute to return upright."],
+    cues: ["Hips stay square — back toes point at the floor", "A fingertip on a wall is fine"],
+  },
+  "Hip Thrust (bench)": {
+    steps: ["Sit on the floor with your shoulder blades against a couch or bench edge, feet flat and hip-width.", "Drive through your heels to lift your hips until your torso is level with your thighs.", "Pause a second, then lower."],
+    cues: ["Chin tucked, ribs down — don't arch the back to get higher", "Shins vertical at the top"],
+  },
+  "Glute Bridge March": {
+    steps: ["Lift into a glute bridge and hold your hips high.", "Without letting your hips drop or tilt, lift one knee toward your chest, then set the foot down.", "Repeat on the other side."],
+    cues: ["Hips stay level like a tabletop", "Slow and deliberate"],
+  },
+  "Tibialis Raise (wall)": {
+    steps: ["Lean your back and hips against a wall with feet about a foot-length in front of you, legs straight.", "Pull your toes and forefeet up toward your shins as high as you can.", "Lower slowly."],
+    cues: ["Move feet farther from the wall to make it harder", "Full range — pause at the top"],
+  },
+
+  // ── Back ──
+  "Side-Lying External Rotation": {
+    steps: ["Lie on your side with the top elbow bent 90° and tucked against your ribs, forearm across your belly.", "Keeping the elbow pinned, rotate your forearm up toward the ceiling.", "Lower slowly. A soup can or water bottle is plenty of weight."],
+    cues: ["Elbow never leaves your side", "Small, slow movement — this is a small muscle"],
+  },
+  "Prone Swimmer": {
+    steps: ["Lie face down with arms stretched overhead, forehead hovering just off the floor.", "Lift your right arm and left leg a few inches, then switch, in a steady flutter.", "Keep your gaze down and breathing even."],
+    cues: ["Reach long rather than lifting high", "Glutes on, neck relaxed"],
+  },
+
+  // ── Cardio ──
+  "Skater Step": {
+    steps: ["Stand with feet together, knees soft.", "Step wide to the right and sweep your left foot behind you, reaching your left hand toward your right foot.", "Step wide to the left and repeat."],
+    cues: ["Sit back into the hip on each step", "No hop needed — keep it smooth"],
+  },
+  "Shadow Boxing": {
+    steps: ["Stand with one foot slightly forward, hands up by your cheeks.", "Throw light, quick punches — straight, then across — rotating your hips with each.", "Stay light on your feet and keep moving."],
+    cues: ["Don't snap the elbows fully straight", "Hands come back to your face after every punch"],
+  },
+  "Jog in Place (soft)": {
+    steps: ["Stand tall, arms bent at your sides.", "Jog on the spot, lifting each foot only a few inches.", "Land quietly on the mid-foot."],
+    cues: ["If you can hear your feet, soften up", "Shoulders relaxed"],
+  },
+  "Invisible Jump Rope": {
+    steps: ["Stand with elbows by your sides, hands turning an imaginary rope.", "Make small, quick bounces on the balls of your feet, barely leaving the floor.", "Keep the rhythm steady."],
+    cues: ["Bounces are tiny", "Knees stay soft — or just lift the heels with no bounce at all"],
+  },
+  "Fast Step-up": {
+    steps: ["Stand facing a low, stable step or the bottom stair.", "Step up-up, down-down at a brisk pace.", "Switch the leading foot halfway through."],
+    cues: ["Whole foot lands on the step", "Speed comes second to secure footing"],
+  },
+  "Crab Walk": {
+    steps: ["Sit with knees bent, hands on the floor behind you, and lift your hips.", "Walk forward by moving opposite hand and foot together.", "Take the steps, then walk back the same way."],
+    cues: ["Hips stay up off the floor", "Fingers point out to the sides if wrists are tight"],
+  },
+  "Plank Jack (step-out)": {
+    steps: ["Start in a high plank, feet together.", "Step one foot out to the side, then the other, so your feet are wide.", "Step them back in one at a time."],
+    cues: ["Hips stay level — no bouncing", "Drop to forearms to spare the wrists"],
+  },
+
+  // ── Mobility ──
+  "Arm Swings": {
+    steps: ["Stand tall, arms out to your sides.", "Swing both arms across your chest as if hugging yourself.", "Swing them open wide, squeezing your shoulder blades. Alternate which arm is on top."],
+    cues: ["Loose and rhythmic", "Increase the range gradually"],
+  },
+  "Quadruped Thoracic Rotation": {
+    steps: ["On all fours, place one hand behind your head.", "Rotate that elbow down toward the opposite wrist.", "Then rotate it up toward the ceiling, following it with your eyes."],
+    cues: ["Hips stay over your knees", "The turn comes from the upper back"],
+  },
+  "Deep Squat Hold": {
+    steps: ["Stand feet a bit wider than shoulders, toes turned out.", "Lower into the deepest squat you can keep your heels down in, holding a doorframe if needed.", "Gently press your knees out with your elbows and breathe."],
+    cues: ["Heels stay down", "Support is fine — this is about spending time in the position"],
+  },
+  "90/90 Hip Switch": {
+    steps: ["Sit on the floor, one leg bent 90° in front of you and the other bent 90° out to the side.", "Keeping your heels in place, lift both knees and rotate them over to the other side.", "Sit tall in each position before switching back."],
+    cues: ["Use your hands behind you for support", "Move slowly — never force the knees down"],
+  },
+  "Downward Dog": {
+    steps: ["From all fours, tuck your toes and lift your hips up and back into an upside-down V.", "Press the floor away, head between your arms.", "Bend your knees as much as needed to keep your back long, and reach your heels toward the floor."],
+    cues: ["Long spine matters more than straight legs", "Spread your fingers and press through the knuckles"],
+  },
+  "Standing Hamstring Stretch": {
+    steps: ["Place one heel on the floor in front of you, toes up, leg straight.", "Hinge forward from the hips with a flat back until you feel the stretch behind the thigh.", "Hold, then switch legs."],
+    cues: ["Hinge — don't round your back", "Mild tension only"],
+  },
+  "Figure-4 Stretch": {
+    steps: ["Lie on your back with knees bent. Cross one ankle over the opposite knee.", "Thread your hands behind the uncrossed thigh and draw it toward your chest.", "Hold when you feel the stretch in the outer hip, then switch."],
+    cues: ["Keep your head and shoulders on the floor", "Ease off if you feel it in the knee"],
+  },
+  "Calf Stretch (wall)": {
+    steps: ["Stand facing a wall with your hands on it and step one foot back.", "Keep the back leg straight and press its heel into the floor.", "Lean in until the calf stretches. Hold, then switch."],
+    cues: ["Back toes point straight ahead", "Bend the back knee slightly to reach the lower calf"],
+  },
+  "Supine Spinal Twist": {
+    steps: ["Lie on your back, arms out in a T, knees bent.", "Let both knees drop to one side while both shoulders stay on the floor.", "Hold and breathe, then switch sides."],
+    cues: ["Let gravity do the work", "A pillow under the knees keeps it gentle"],
+  },
+
+  // ── Previously missing ──
+  "Straddle Halo": {
+    steps: ["Stand in a wide stance holding one kettlebell or dumbbell at your chest with both hands.", "Circle the weight closely around your head — past one ear, behind the neck, past the other ear.", "Finish the reps, then circle the other way."],
+    cues: ["Ribs down — don't lean back as the weight passes behind", "The head stays still; the weight moves around it"],
+  },
+  "Tall Kneeling Halo": {
+    steps: ["Kneel on both knees, hips over knees, glutes squeezed, weight held at your chest.", "Circle the weight closely around your head.", "Reverse direction after the reps."],
+    cues: ["Glutes stay tight so your back doesn't arch", "Pad under the knees"],
+  },
+  "Kneeling Woodchop": {
+    steps: ["Kneel tall holding one weight with both hands by one hip.", "Sweep it diagonally across your body to above the opposite shoulder, letting your ribs turn.", "Return under control. Finish the reps, then switch sides."],
+    cues: ["Hips stay facing forward", "Arms guide the weight; the core moves it"],
+  },
+  "Half Kneeling Windmill": {
+    steps: ["Half-kneel with one knee down and press a light weight overhead on the side of the up knee.", "Eyes on the weight, hinge sideways and slide your free hand down toward the floor by the down knee.", "Return to tall kneeling with the arm still vertical."],
+    cues: ["The top arm stays straight up the whole time", "Start very light — or with no weight"],
+  },
+  "Weighted Dead Bug": {
+    steps: ["Lie on your back, knees bent 90° over your hips, holding one light weight above your chest with straight arms.", "Press your low back into the floor and slowly straighten one leg toward the floor.", "Bring it back and switch legs."],
+    cues: ["Low back never leaves the floor", "Shorten the leg reach if it does"],
+  },
+  "Half Kneeling Pallof Press": {
+    steps: ["Anchor a band at chest height and half-kneel side-on to it, holding the band at your sternum with both hands.", "Press your hands straight out without letting the band turn you.", "Pause, bring them back, finish the reps, then face the other way."],
+    cues: ["Nothing rotates — that's the exercise", "Step farther from the anchor to make it harder"],
+  },
+  "Suitcase Carry": {
+    steps: ["Stand beside a heavy dumbbell or kettlebell and pick it up in one hand like a suitcase.", "Walk slowly and tall for the distance without leaning toward or away from the weight.", "Set it down, switch hands, and walk back."],
+    cues: ["Shoulders level, ribs stacked over hips", "Short, controlled steps"],
+  },
+
+  // ── Weighted alternatives ──
+  "DB Floor Press": {
+    steps: ["Lie on the floor, knees bent, a dumbbell in each hand above your chest.", "Lower until your upper arms touch the floor, elbows about 45° from your sides.", "Press back up."],
+    cues: ["The floor limits depth — friendly to shoulders", "Wrists stacked over elbows"],
+  },
+  "DB Chest Fly": {
+    steps: ["Lie on a bench or the floor with light dumbbells above your chest, palms facing in, elbows slightly bent.", "Open your arms in a wide arc until you feel a chest stretch.", "Hug the weights back together."],
+    cues: ["Keep the same elbow bend throughout", "Go lighter than you think"],
+  },
+  "Incline DB Press": {
+    steps: ["Set a bench to a 30–45° incline and hold dumbbells at your shoulders.", "Press up until your arms are straight.", "Lower under control to shoulder level."],
+    cues: ["Shoulder blades pinned back against the bench", "Elbows about 45° from your body"],
+  },
+  "Close-Grip DB Press": {
+    steps: ["Lie on your back with dumbbells pressed together above your chest, palms facing in.", "Lower them to your lower chest, elbows brushing your sides.", "Press back up, keeping the dumbbells touching."],
+    cues: ["Elbows stay tight to the ribs", "Squeeze the weights together"],
+  },
+  "DB Wide-Grip Bench Press": {
+    steps: ["Lie on a bench or the floor with dumbbells above your chest, palms facing your feet.", "Lower with your elbows wider than usual, to about 60–70° from your sides.", "Press back up."],
+    cues: ["Stop when your upper arms are level with your chest", "Skip if the wide angle bothers your shoulders"],
+  },
+  "DB Shoulder Press": {
+    steps: ["Sit or stand with dumbbells at shoulder height, palms forward or facing in.", "Press straight overhead until your arms are straight.", "Lower to shoulder height under control."],
+    cues: ["Ribs down — don't lean back", "Palms facing in is easier on the shoulders"],
+  },
+  "Single-Arm DB Press": {
+    steps: ["Lie on your back with one dumbbell above your chest, the other arm out to the side for balance.", "Lower it until the upper arm touches the floor or is level with your chest.", "Press up without letting your body roll. Switch arms."],
+    cues: ["Brace so your torso doesn't twist", "Feet planted wide"],
+  },
+  "DB Floor Press (slow neg)": {
+    steps: ["Set up as for the floor press.", "Take a full 5 seconds to lower the dumbbells until your upper arms touch the floor.", "Press up at normal speed."],
+    cues: ["Count the lowering out loud", "Use a little less weight than normal"],
+  },
+  "DB Bent-Over Row": {
+    steps: ["Hinge at the hips with a flat back, dumbbells hanging below your shoulders.", "Pull them to your lower ribs, squeezing your shoulder blades.", "Lower fully."],
+    cues: ["Back flat, neck long", "Pull the elbows back, not the hands up"],
+  },
+  "DB Supinated Row": {
+    steps: ["Hinge forward with a flat back, palms facing forward.", "Row the dumbbells to your waist, elbows close to your sides.", "Lower fully."],
+    cues: ["Underhand grip brings in more biceps", "No jerking from the hips"],
+  },
+  "Single-Arm DB Row": {
+    steps: ["Put one hand and the same-side knee on a bench or chair, back flat.", "Row the dumbbell to your hip, elbow close to your body.", "Lower until the arm is straight. Switch sides."],
+    cues: ["Shoulders stay square to the floor", "Let the shoulder blade stretch forward at the bottom"],
+  },
+  "DB Bent-Over Row (slow neg)": {
+    steps: ["Row the dumbbells to your ribs as normal.", "Take a full 5 seconds to lower them to straight arms.", "Reset your back position before each rep."],
+    cues: ["The slow lowering is the work", "Stop the set when your back position slips"],
+  },
+  "DB Tricep Extension": {
+    steps: ["Lie on your back holding one dumbbell with both hands above your chest.", "Bend only at the elbows to lower it toward your forehead.", "Straighten your arms."],
+    cues: ["Upper arms stay vertical", "Elbows narrow"],
+  },
+  "DB Overhead Tricep Extension": {
+    steps: ["Sit or stand holding one dumbbell overhead with both hands.", "Lower it behind your head by bending your elbows.", "Press back to straight arms."],
+    cues: ["Elbows point forward, close to your ears", "Ribs down — no arching"],
+  },
+  "DB Skull Crusher": {
+    steps: ["Lie on your back with a dumbbell in each hand above your chest, palms facing in.", "Bend at the elbows to lower the weights beside your temples.", "Straighten your arms."],
+    cues: ["Upper arms don't move", "Light weight, slow lowering"],
+  },
+  "Straddle Halo (heavier)": {
+    steps: ["Same as the straddle halo, with a heavier kettlebell held by the horns.", "Circle it closely around your head in each direction.", "Slow the pace as the weight goes up."],
+    cues: ["Ribs down — no leaning back", "Only go heavier if your head stays still"],
+  },
+  "Tall Kneeling Halo (KB)": {
+    steps: ["Kneel tall holding a kettlebell upside down by the horns at your chest.", "Circle it closely around your head.", "Reverse after the reps."],
+    cues: ["Glutes squeezed throughout", "Keep the bell close to your head"],
+  },
+  "Kneeling Woodchop (DB)": {
+    steps: ["Kneel tall holding one dumbbell with both hands at one hip.", "Sweep it diagonally up across your body to above the opposite shoulder.", "Return under control, then switch sides."],
+    cues: ["Hips stay square", "Smooth, not swung"],
+  },
+  "Half Kneeling Windmill (KB)": {
+    steps: ["Half-kneel with a kettlebell pressed overhead, bell resting on the back of your forearm.", "Watching the bell, hinge sideways and reach your free hand to the floor.", "Return to tall kneeling."],
+    cues: ["Arm stays vertical", "Start light"],
+  },
+  "Half Kneeling Pallof Press (band)": {
+    steps: ["Anchor a band at chest height and half-kneel side-on to it.", "Press your hands straight out from your sternum, resisting the pull.", "Pause, return, then switch sides."],
+    cues: ["No rotation at all", "Distance from the anchor sets the difficulty"],
+  },
+  "Suitcase Carry (DB)": {
+    steps: ["Pick up a heavy dumbbell in one hand.", "Walk tall for the distance without leaning.", "Switch hands and walk back."],
+    cues: ["Shoulders level", "Grip hard"],
+  },
+  "DB Romanian Deadlift": {
+    steps: ["Stand holding dumbbells in front of your thighs, knees soft.", "Push your hips back and slide the weights down your legs to mid-shin, back flat.", "Squeeze your glutes to stand."],
+    cues: ["The weights stay close to your legs", "You should feel hamstrings, not lower back"],
+  },
+  "DB Good Morning": {
+    steps: ["Hold one dumbbell against your chest, feet hip-width, knees soft.", "Push your hips back and tip your torso forward with a flat back.", "Squeeze your glutes to stand."],
+    cues: ["Hinge at the hips — don't round", "Start light"],
+  },
+  "Goblet Squat": {
+    steps: ["Hold one dumbbell or kettlebell at your chest, elbows pointing down.", "Squat between your knees, chest tall.", "Drive through your whole foot to stand."],
+    cues: ["Elbows track inside the knees", "The weight helps you stay upright"],
+  },
+  "DB Reverse Lunge": {
+    steps: ["Stand with dumbbells at your sides.", "Step one foot back and lower until both knees are near 90°.", "Push through the front foot to return. Alternate sides."],
+    cues: ["Torso tall", "Front knee over the middle toes"],
+  },
+  "DB Hip Thrust (floor)": {
+    steps: ["Lie on your back, knees bent, a dumbbell resting across your hip crease.", "Drive through your heels to lift your hips.", "Pause at the top, then lower."],
+    cues: ["Hold the weight in place with your hands", "Ribs down at the top"],
+  },
+  "Single-Leg DB Hip Thrust": {
+    steps: ["Set up as for a glute bridge with a dumbbell on one hip, the other leg lifted.", "Drive through the working heel to lift your hips.", "Lower under control. Switch sides."],
+    cues: ["Hips stay level", "Master the bodyweight version first"],
+  },
+  "DB Sumo Deadlift": {
+    steps: ["Stand wide with toes out, one dumbbell on end between your feet.", "Sit your hips down and back, grip the top of the dumbbell, chest up.", "Stand by driving the floor away."],
+    cues: ["Knees track over toes", "Back flat from start to finish"],
+  },
+  "DB Lateral Lunge": {
+    steps: ["Hold a dumbbell at your chest.", "Step wide to one side and sit into that hip, the other leg straight.", "Push back to standing. Alternate sides."],
+    cues: ["Hips go back, chest stays up", "Both feet point forward"],
+  },
+  "DB Step-up": {
+    steps: ["Stand facing a low step with dumbbells at your sides.", "Step up, driving through the heel of the top foot.", "Step down under control. Switch the lead leg halfway."],
+    cues: ["Don't push off the back foot", "Whole foot on the step"],
+  },
+  "DB Calf Raise": {
+    steps: ["Stand with dumbbells at your sides.", "Rise onto the balls of your feet as high as you can.", "Lower slowly."],
+    cues: ["Pause at the top", "Stand on a step edge for more range"],
+  },
+  "Single-Leg DB Calf Raise": {
+    steps: ["Hold a dumbbell in one hand and a wall with the other.", "Standing on the leg on the dumbbell side, rise onto the ball of the foot.", "Lower slowly. Switch sides."],
+    cues: ["Full range, slow lowering", "The wall is for balance only"],
+  },
+  "DB Kickback (ankle)": {
+    steps: ["On all fours with an ankle weight on, or a light dumbbell held behind the knee.", "Press one heel up toward the ceiling, knee bent.", "Lower without touching down. Switch sides."],
+    cues: ["Back stays flat — no arching", "Squeeze the glute at the top"],
+  },
+  "Prone DB Rear Delt Fly": {
+    steps: ["Lie face down on a bench or the floor with very light dumbbells.", "Raise your arms out to the sides, thumbs up, squeezing your shoulder blades.", "Lower slowly."],
+    cues: ["2–5 lb is plenty", "Neck long, eyes down"],
+  },
+  "DB YTW": {
+    steps: ["Lie face down holding very light dumbbells.", "Raise your arms into a Y, lower, then a T, lower, then pull the elbows back into a W.", "That's one rep."],
+    cues: ["Thumbs point up", "Tiny weights — this is about control"],
+  },
+  "DB Split Squat": {
+    steps: ["Take a long stance with dumbbells at your sides.", "Lower straight down until both knees are near 90°.", "Press through the front foot to rise. Switch legs after the reps."],
+    cues: ["Straight down and up", "Front heel stays down"],
+  },
+  "DB Bulgarian Split Squat": {
+    steps: ["Rest your back foot on a chair, dumbbells at your sides.", "Lower until the front thigh is near parallel.", "Drive through the front heel to stand."],
+    cues: ["Torso tall", "Start with one light dumbbell"],
+  },
+  "Single-Leg DB Romanian Deadlift": {
+    steps: ["Stand on one leg holding a dumbbell in the opposite hand.", "Hinge at the hip, lowering the weight toward the floor as the free leg reaches back.", "Squeeze the standing glute to return."],
+    cues: ["Hips square", "Touch a wall with the free hand if needed"],
+  },
+  "DB Hip Thrust (bench)": {
+    steps: ["Sit with shoulder blades against a bench, a dumbbell across your hips.", "Drive through your heels until your torso is level.", "Pause, then lower."],
+    cues: ["Chin tucked, ribs down", "Hold the weight steady"],
+  },
+  "DB Bicep Curl": {
+    steps: ["Stand with dumbbells at your sides, palms forward.", "Curl them to your shoulders without moving your elbows.", "Lower for a slow count of three."],
+    cues: ["Elbows pinned to your ribs", "No swinging"],
+  },
+  "Weighted Russian Twist": {
+    steps: ["Sit with knees bent, heels down, one weight held at your chest.", "Lean back until your abs engage, back long.", "Rotate your ribs side to side."],
+    cues: ["Turn the ribcage, not just the arms", "Keep the weight close"],
+  },
+
+  // ── Competitor-parity additions ──
+  "Decline Close-Grip Push-up": {
+    steps: ["Feet on a chair, hands directly under your shoulders.", "Lower with elbows brushing your ribs.", "Press back up, body in one line."],
+    cues: ["Elbows stay narrow", "Lower the feet if your hips sag"],
+  },
+  "Parallette Push-up": {
+    steps: ["Grip push-up handles or parallettes set shoulder-width, body in a plank.", "Lower your chest between the handles, only as deep as your shoulders allow.", "Press up to straight arms."],
+    cues: ["Wrists stay straight — that's the point of the handles", "Don't chase depth"],
+  },
+  "Uneven Push-up": {
+    steps: ["High plank with one hand on a low, stable object and the other on the floor.", "Lower your chest evenly, elbows about 45°.", "Press up, finish the reps, then switch hands."],
+    cues: ["Shoulders stay level", "Use a low, non-slip object"],
+  },
+  "Suspended Push-up": {
+    steps: ["Set rings or straps low and take a plank with a handle in each hand.", "Lower your chest between your hands, keeping the handles from drifting apart.", "Press up and squeeze the handles in."],
+    cues: ["Stand more upright to make it easier", "Stop if your shoulders shake uncontrollably"],
+  },
+  "Bicep Push-up": {
+    steps: ["Kneel in a push-up position with hands by your lower ribs, fingers turned out and back.", "Lean forward slightly and lower your chest, elbows tight to your sides.", "Press back up. Stay on your knees until it feels easy."],
+    cues: ["Turn the hands only as far as your wrists allow", "Small range is fine"],
+  },
+  "Floor Tricep Dip": {
+    steps: ["Sit with knees bent, hands on the floor behind your hips, fingers forward.", "Lift your hips an inch and bend your elbows straight back to lower.", "Press to straight arms."],
+    cues: ["Elbows point back, not out", "Keep the range small and comfortable"],
+  },
+  "Body-Up": {
+    steps: ["Start in a forearm plank with hands flat and a little ahead of your shoulders.", "Press through both palms at once to lift your elbows until arms are straight.", "Lower both forearms back down together."],
+    cues: ["Do it from the knees first", "Both elbows leave the floor together"],
+  },
+  "Wide-Grip Pull-up": {
+    steps: ["Hang with hands about 1.5× shoulder-width, palms away.", "Pull your chest toward the bar, elbows driving down and out.", "Lower to straight arms."],
+    cues: ["Shoulders down before you pull", "Don't go wider than is comfortable"],
+  },
+  "Close-Grip Pull-up": {
+    steps: ["Hang with hands close together, palms away.", "Pull until your chin clears the bar, elbows in front of you.", "Lower under control."],
+    cues: ["No swinging", "Full hang at the bottom"],
+  },
+  "Jackknife Pull-up": {
+    steps: ["Hang from a low bar with your heels on a chair, hips bent about 90°.", "Pull your chest to the bar, pushing through your heels only as needed.", "Lower slowly."],
+    cues: ["Use your legs less each week", "Torso stays upright"],
+  },
+  "Active Hang": {
+    steps: ["Hang from a bar with straight arms.", "Pull your shoulders down away from your ears without bending your elbows.", "Hold that position."],
+    cues: ["Arms stay straight", "Chest lifts slightly toward the bar"],
+  },
+  "Plank Up-Down": {
+    steps: ["Start in a forearm plank.", "Place one hand, then the other, and press up to a high plank.", "Lower one forearm, then the other. Lead with the other arm on the next set."],
+    cues: ["Hips don't rock side to side", "Wider feet help"],
+  },
+  "Side Plank Leg Lift": {
+    steps: ["Set up in a side plank on your forearm.", "Raise the top leg to hip height without letting your hips drop.", "Lower it. Finish the reps, then switch sides."],
+    cues: ["Hips stay high", "Bottom knee down to make it easier"],
+  },
+  "Side Plank Hip Lift": {
+    steps: ["Side plank on your forearm.", "Lower your hip toward the floor without touching.", "Lift it back up above the start line."],
+    cues: ["Body stays in one plane", "Slow pulses"],
+  },
+  "Two-Point Plank": {
+    steps: ["High plank with feet wide.", "Lift one arm and the opposite leg a few inches and hold for 2 seconds.", "Set them down and switch."],
+    cues: ["Hips stay square to the floor", "If you twist, go back to bird dog"],
+  },
+  "Decline Plank": {
+    steps: ["Place your feet on a chair or step, hands or forearms on the floor.", "Make a straight line from head to heels.", "Hold, bracing hard."],
+    cues: ["No sagging — end the set when hips drop", "Lower the feet to make it easier"],
+  },
+  "Unstable Plank": {
+    steps: ["Place your forearms on an exercise ball or a firm cushion.", "Walk your feet back to a plank.", "Hold steady against the wobble."],
+    cues: ["Start with feet wide", "A folded towel is enough instability to begin"],
+  },
+  "Bear Plank March": {
+    steps: ["All fours with knees one inch off the floor.", "Lift one foot an inch, set it down, then the other.", "Keep your back flat and hips still. Pulse the knees up and down an inch for a variation."],
+    cues: ["Knees stay low", "Nothing above the hips moves"],
+  },
+  "Jackknife (V-Up)": {
+    steps: ["Lie flat, arms overhead, legs straight.", "Lift your legs and upper body at the same time, reaching for your shins or toes.", "Lower both under control."],
+    cues: ["Bend the knees to tuck-up if your back complains", "No flopping at the bottom"],
+  },
+  "Double Crunch": {
+    steps: ["Lie on your back, knees bent over your hips, hands by your ears.", "Curl your shoulders up and your knees in at the same time.", "Lower both slowly."],
+    cues: ["Don't pull on your head", "Exhale as you curl"],
+  },
+  "Oblique Crunch": {
+    steps: ["Lie on your back and let both bent knees fall to one side.", "With hands by your ears, curl your shoulders straight up.", "Lower. Finish the reps, then drop the knees the other way."],
+    cues: ["Small lift", "Chin off your chest"],
+  },
+  "Vertical Leg Crunch": {
+    steps: ["Lie on your back with legs vertical.", "Reach both hands toward your toes, lifting your shoulder blades.", "Lower slowly."],
+    cues: ["Legs stay still", "Soften the knees if hamstrings are tight"],
+  },
+  "Butterfly Sit-up": {
+    steps: ["Lie on your back with the soles of your feet together and knees dropped wide.", "Reach your arms forward and sit all the way up.", "Roll back down under control."],
+    cues: ["No jerking off the floor", "A folded towel under the low back helps"],
+  },
+  "Hollow Body Rock": {
+    steps: ["Get into a hollow body hold, low back pressed down.", "Rock gently forward and back without changing your shape.", "Stop the moment your low back lifts."],
+    cues: ["The shape never changes", "Small rocks"],
+  },
+  "Crunch Punch": {
+    steps: ["Lie on your back, knees bent, fists by your chin.", "Crunch up and punch one fist across toward the opposite knee.", "Lower and repeat to the other side."],
+    cues: ["Rotate the ribs, not just the arm", "Controlled, not fast"],
+  },
+  "Standing Side Crunch": {
+    steps: ["Stand with hands by your ears.", "Lift one knee out to the side and bring the same-side elbow down to meet it.", "Return and repeat, then switch sides."],
+    cues: ["Stand tall between reps", "Bend sideways, not forward"],
+  },
+  "Double Leg Stretch": {
+    steps: ["Lie on your back, knees hugged in, head and shoulders lifted.", "Reach your arms overhead and legs out to about 45° at the same time.", "Circle the arms around and hug the knees back in."],
+    cues: ["Low back stays down", "Higher legs = easier"],
+  },
+  "Scissors": {
+    steps: ["Lie on your back, both legs straight up, head and shoulders lifted.", "Lower one leg toward the floor while holding the other calf lightly.", "Switch legs in a controlled scissor."],
+    cues: ["Low back pressed down", "Head down if your neck tires"],
+  },
+  "Side Teaser": {
+    steps: ["Lie on one side, propped slightly back onto the hip, legs straight and a little forward.", "Lift both legs and your torso toward each other, reaching your top arm to your feet.", "Lower with control."],
+    cues: ["Small range first", "Keep the supporting hand on the floor"],
+  },
+  "Close-Stance Squat": {
+    steps: ["Stand with feet together or an inch apart.", "Sit back and down, knees tracking forward over your toes.", "Stand tall."],
+    cues: ["Heels stay down", "Reach arms forward for balance"],
+  },
+  "Half Squat": {
+    steps: ["Stand feet shoulder-width.", "Lower until your knees are bent about 45°.", "Stand and squeeze your glutes."],
+    cues: ["Stay in the pain-free range", "Whole foot on the floor"],
+  },
+  "Prisoner Squat": {
+    steps: ["Stand with fingers laced behind your head, elbows wide.", "Squat while keeping your chest tall and elbows back.", "Stand."],
+    cues: ["Don't pull on your neck", "Elbows stay wide"],
+  },
+  "Pause Squat": {
+    steps: ["Squat to your comfortable depth.", "Hold completely still for a 2-count.", "Stand without bouncing."],
+    cues: ["Stay tight in the hold", "Knees stay over toes"],
+  },
+  "Clock Lunge": {
+    steps: ["Stand in the centre of an imaginary clock.", "With one leg, lunge forward (12), to the side (3), diagonally back (5), and straight back (6), returning to centre each time.", "That's one rep. Switch legs."],
+    cues: ["The standing foot never moves", "Shallow lunges are fine"],
+  },
+  "Squat to Kickback": {
+    steps: ["Squat to your comfortable depth.", "As you stand, shift onto one leg and press the other straight back, squeezing the glute.", "Squat again and alternate legs."],
+    cues: ["Don't arch your back on the kick", "Hold a chair for balance"],
+  },
+  "Squat to Side Leg Lift": {
+    steps: ["Squat to your comfortable depth.", "As you stand, lift one leg out to the side with toes pointing forward.", "Squat again and alternate."],
+    cues: ["Torso stays upright on the lift", "Small lift is enough"],
+  },
+  "Kickback to Fire Hydrant": {
+    steps: ["On all fours, press one heel back and up.", "Bring the knee back under you, then lift it out to the side.", "That's one rep. Finish the side, then switch."],
+    cues: ["Back stays flat", "Hips stay level"],
+  },
+  "Single-Leg Deadlift to Reverse Lunge": {
+    steps: ["Stand on one leg and hinge forward into a single-leg deadlift.", "Return upright and, without touching down, step the free leg back into a reverse lunge.", "Stand and repeat on the same side."],
+    cues: ["Touch the toe down between moves if balance wobbles", "Slow and controlled"],
+  },
+  "Superman Pull": {
+    steps: ["Lie face down, arms overhead, chest and arms lifted slightly.", "Pull your elbows down to your ribs, squeezing your shoulder blades.", "Reach back overhead."],
+    cues: ["Eyes on the floor", "Lift only an inch or two"],
+  },
+  "Alternating Superman": {
+    steps: ["Lie face down with arms overhead.", "Lift your right arm and left leg a few inches and hold 2 seconds.", "Lower and switch sides."],
+    cues: ["Reach long rather than high", "Glutes on"],
+  },
+  "Standing Torso Rotation": {
+    steps: ["Stand feet shoulder-width, arms bent in front of your chest.", "Rotate your ribs and shoulders to one side, letting the opposite heel lift.", "Rotate to the other side in a smooth rhythm."],
+    cues: ["Easy pace", "Hips follow gently"],
+  },
+  "Hamstring Scoop": {
+    steps: ["Step one heel forward, toes up, and bend the back knee.", "Hinge forward and sweep both hands down past the front foot and up.", "Stand, step forward, and repeat on the other leg."],
+    cues: ["Flat back", "Keep it moving — don't hold"],
+  },
+  "Standing Roll Down": {
+    steps: ["Stand tall, knees soft.", "Tuck your chin and roll down slowly, letting your arms hang.", "Roll back up, stacking your spine, head last."],
+    cues: ["Bend the knees as much as you like", "Slow enough to feel each segment"],
+  },
+  "Warrior I": {
+    steps: ["Step one foot back about a leg-length, back foot turned out 45°.", "Bend the front knee over the ankle, hips facing forward.", "Reach your arms overhead and hold."],
+    cues: ["Front knee over the ankle", "Hands on hips if shoulders are tight"],
+  },
+  "Warrior II": {
+    steps: ["Take a wide stance, front foot pointing forward, back foot turned sideways.", "Bend the front knee over the ankle and open your hips to the side.", "Reach your arms out level and hold."],
+    cues: ["Front knee tracks over the middle toes", "Shoulders relaxed"],
+  },
+  "Triangle Pose": {
+    steps: ["From a wide stance with the front foot forward, keep both legs straight.", "Reach forward, then lower your front hand to your shin and lift the other arm up.", "Hold, chest open."],
+    cues: ["Hand on the shin, not the knee", "Look down if your neck is tight"],
+  },
+  "Warrior III": {
+    steps: ["Stand on one leg with a soft knee.", "Hinge forward and lift the other leg behind until your body is a T.", "Hold, arms forward, to the sides, or on a wall."],
+    cues: ["Hips level", "A hand on a wall is fine"],
+  },
+  "Camel Pose": {
+    steps: ["Kneel tall with hands on your lower back, fingers down.", "Lift your chest and lean back gently, hips pressing forward.", "Hold, then return slowly."],
+    cues: ["Hands stay on your back — no need to reach the heels", "Keep your chin slightly tucked"],
+  },
+  "Upward Dog": {
+    steps: ["Lie face down, hands under your shoulders, tops of the feet on the floor.", "Press up until your arms are straight and your thighs lift off the floor.", "Hold, shoulders away from your ears."],
+    cues: ["Use cobra if your back pinches", "Squeeze your glutes lightly"],
+  },
+  "Renegade Row": {
+    steps: ["High plank gripping two dumbbells, feet wide.", "Row one dumbbell to your hip without letting your hips turn.", "Lower and row the other side. Add a tricep kickback at the top for the combined version."],
+    cues: ["Hex dumbbells so they don't roll", "Hips square to the floor"],
+  },
+  "DB Pullover": {
+    steps: ["Lie on your back holding one dumbbell above your chest with both hands.", "Lower it behind your head with slightly bent elbows until you feel a stretch.", "Pull it back over your chest."],
+    cues: ["Ribs stay down", "Stop where your shoulders are comfortable"],
+  },
+  "DB Front-to-Lateral Raise": {
+    steps: ["Stand with light dumbbells at your thighs.", "Raise them forward to shoulder height and lower.", "Raise them out to the sides to shoulder height and lower. That's one rep."],
+    cues: ["Light weights", "Stop at shoulder height"],
+  },
+  "Lunge to Overhead Press": {
+    steps: ["Hold dumbbells at your shoulders.", "Step into a forward lunge and press the weights overhead.", "Lower them and push back to standing."],
+    cues: ["Ribs down on the press", "Light weights first"],
+  },
+  "Side Lunge to Row": {
+    steps: ["Hold dumbbells at your sides.", "Step into a side lunge, hinging forward with a flat back, and row both weights to your ribs.", "Lower them and push back to standing."],
+    cues: ["Flat back", "Hips sit back"],
+  },
+  "Curl to Press": {
+    steps: ["Stand with dumbbells at your sides.", "Curl them to your shoulders, then rotate your palms forward and press overhead.", "Reverse the path down."],
+    cues: ["No leaning back", "Elbows stay in on the curl"],
+  },
+  "Burpee": {
+    steps: ["Squat and place your hands on the floor.", "Jump your feet back to a plank and do a push-up.", "Jump your feet to your hands and jump up with arms overhead."],
+    cues: ["Land softly", "Use the no-jump version if anything hurts"],
+  },
+  "Jump Squat": {
+    steps: ["Squat to about parallel.", "Drive up into a jump.", "Land toes-then-heels straight into the next squat."],
+    cues: ["Knees track over toes on landing", "Quiet landings only"],
+  },
+  "Box Jump": {
+    steps: ["Stand a foot from a stable box or step.", "Swing your arms and jump, landing with your whole feet on the box in a soft squat.", "Stand tall, then step — don't jump — back down."],
+    cues: ["Start low", "Always step down"],
+  },
+  "Jump Lunge": {
+    steps: ["Start in a lunge.", "Jump and switch legs in the air.", "Land softly in a lunge on the other side."],
+    cues: ["Back knee never hits the floor", "Stop when landings get loud"],
+  },
+  "Sprinter Lunge": {
+    steps: ["Step one leg back into a lunge, fingertips near the floor.", "Drive that knee forward and up explosively, hopping off the standing foot.", "Land softly and return to the lunge."],
+    cues: ["Leave out the hop to make it low-impact", "Arms drive like a sprinter"],
+  },
+  "Clap Push-up": {
+    steps: ["Lower into a push-up.", "Press explosively so your hands leave the floor and clap.", "Land with soft elbows straight into the next rep."],
+    cues: ["Master 15 clean push-ups first", "Start on an incline"],
+  },
+  "Star Jump": {
+    steps: ["Start in a quarter squat, arms by your sides.", "Jump up, spreading arms and legs wide.", "Bring them back in and land softly."],
+    cues: ["Soft knees on landing", "Full reset between reps"],
+  },
+  "Jumping Jack": {
+    steps: ["Stand feet together, arms down.", "Jump your feet wide while raising your arms overhead.", "Jump back to the start."],
+    cues: ["Land on the balls of your feet", "Step it out if the knees complain"],
+  },
+  "Plank Jack": {
+    steps: ["High plank, feet together.", "Jump both feet wide.", "Jump them back together."],
+    cues: ["Hips stay level", "Step instead of jump if your back sags"],
+  },
+  "Mountain Climber": {
+    steps: ["High plank, hands under shoulders.", "Drive one knee to your chest, then switch quickly.", "Keep a running rhythm."],
+    cues: ["Hips stay low", "Slow down before your form breaks"],
+  },
+  "Kipping Pull-up": {
+    steps: ["Hang and swing between a hollow and an arched body position.", "As you swing back to hollow, drive your hips up and pull your chin over the bar.", "Push away and flow into the next swing. Butterfly pull-ups link this into a continuous circle."],
+    cues: ["Only once you own 5 strict pull-ups", "Hard on shoulders — skip with any shoulder history"],
+  },
+  "L-Sit Hold": {
+    steps: ["Sit between two chairs or parallettes, hands by your hips.", "Press down, lock your arms, and lift your hips.", "Straighten your legs to hip height and hold."],
+    cues: ["Shoulders pressed down", "One leg straight at a time is the bridge from the tuck"],
+  },
+  "Pistol Squat": {
+    steps: ["Stand on one leg, the other held straight in front.", "Sit back and down as low as you can control, arms forward.", "Drive up through the whole foot."],
+    cues: ["Heel stays down", "Use a doorframe until it's smooth"],
+  },
+  "One-Arm Push-up": {
+    steps: ["Plank with feet very wide, one hand under your chest, the other behind your back.", "Lower under control, keeping your hips as square as you can.", "Press back up."],
+    cues: ["Start on an incline", "Tension through the whole body"],
+  },
+  "Wall Handstand Hold": {
+    steps: ["From a push-up position with feet at a wall, walk your feet up and hands in.", "Stop when your chest is close to the wall and your body is straight.", "Push tall through your shoulders, hold, then walk down."],
+    cues: ["Come down before you tire", "Skip with high blood pressure or dizziness"],
+  },
+  "Back Bridge": {
+    steps: ["Lie on your back, feet by your hips, hands by your ears with fingers toward your shoulders.", "Press through hands and feet to lift onto the top of your head, then straighten your arms.", "Hold, then tuck your chin and lower."],
+    cues: ["Needs open shoulders — don't force it", "Glute bridge is the same pattern, scaled down"],
+  },
+  "Chest-to-Bar Pull-up": {
+    steps: ["Hang with an overhand grip.", "Pull hard, leaning back slightly, until your chest touches the bar.", "Lower under control."],
+    cues: ["Elbows drive down and back", "Strict — no swing"],
+  },
+  "L Pull-up": {
+    steps: ["Hang and lift your legs straight out to hip height.", "Hold the L and pull your chin over the bar.", "Lower while keeping the legs up."],
+    cues: ["Tuck the knees to scale it", "No swinging"],
+  },
+  "Typewriter Pull-up": {
+    steps: ["Pull up with a wide grip until your chin clears the bar.", "Shift your body toward one hand as the other arm straightens, then travel across to the other side.", "Return to centre and lower."],
+    cues: ["Chin stays above the bar", "Build to it with archer-style rows"],
+  },
+  "Weighted Pull-up": {
+    steps: ["Add load with a dip belt, a backpack, or a dumbbell between your feet.", "Do a strict pull-up from a full hang.", "Lower slowly."],
+    cues: ["Only after 10 strict bodyweight reps", "Add weight in small steps"],
+  },
+  "One-Arm Pull-up": {
+    steps: ["Hang from one arm with the shoulder pulled down.", "Pull your chin over the bar without twisting open.", "Lower as slowly as you can."],
+    cues: ["Train one-arm negatives and assisted versions first", "Stop at any elbow pain"],
+  },
+  "Muscle-up": {
+    steps: ["Hang with a slightly false grip, thumbs over the bar.", "Pull explosively to your lower chest and roll your chest over the bar.", "Press out to straight arms, then lower with control."],
+    cues: ["You need strong chest-to-bar pull-ups and deep dips first", "Don't chicken-wing one elbow over"],
+  },
+  "Inverted Hang": {
+    steps: ["Hang from a bar or rings and tuck your knees to your chest.", "Roll back until your hips are above your hands, then straighten your legs toward the ceiling.", "Hold, then tuck and lower slowly."],
+    cues: ["Keep a firm grip and tight core", "Skip with high blood pressure or eye conditions"],
+  },
+  "Skin the Cat": {
+    steps: ["From a hang, tuck and roll back through an inverted hang.", "Keep rotating, lowering your feet behind you as far as your shoulders allow.", "Pull back the way you came."],
+    cues: ["Low bar or rings so your feet can touch down", "Never drop into the stretch"],
+  },
+  "Tuck Back Lever": {
+    steps: ["From an inverted hang, tuck your knees.", "Lower your hips behind the bar until your back is parallel to the floor.", "Hold, then pull back to inverted."],
+    cues: ["Arms locked", "Open the tuck gradually over weeks"],
+  },
+  "Single-Leg Back Lever": {
+    steps: ["Hold a tuck back lever.", "Extend one leg straight behind you.", "Hold, then switch legs on the next set."],
+    cues: ["Hips stay level with shoulders", "Squeeze the straight leg's glute"],
+  },
+  "Straddle Back Lever": {
+    steps: ["From a tuck back lever, extend both legs out wide.", "Hold your body flat and parallel to the floor.", "Tuck and return."],
+    cues: ["Wider legs = easier", "Body in one line"],
+  },
+  "Full Back Lever": {
+    steps: ["From an inverted hang, lower with a straight body.", "Stop when you are parallel to the floor, legs together.", "Hold, then pull back up or tuck out."],
+    cues: ["Elbows locked", "Glutes and core fully tight"],
+  },
+  "Tuck Front Lever": {
+    steps: ["Hang from the bar and tuck your knees to your chest.", "Lean back with straight arms until your back is parallel to the floor.", "Hold, then lower."],
+    cues: ["Arms straight — pull the bar toward your hips", "Shoulders stay down"],
+  },
+  "Single-Leg Front Lever": {
+    steps: ["Hold a tuck front lever.", "Extend one leg straight out.", "Hold, then alternate legs on the next set."],
+    cues: ["Hips stay at shoulder height", "No bending the arms"],
+  },
+  "Straddle Front Lever": {
+    steps: ["From a tuck front lever, extend both legs wide.", "Hold your body flat.", "Tuck and lower."],
+    cues: ["Wider is easier", "Squeeze everything"],
+  },
+  "Full Front Lever": {
+    steps: ["Hang, then raise your straight body until it is parallel to the floor.", "Hold with legs together and arms locked.", "Lower under control."],
+    cues: ["Pull down hard through straight arms", "No sag at the hips"],
+  },
+  "Frog Stand": {
+    steps: ["Squat and place your hands on the floor, knees resting on the backs of your upper arms.", "Lean forward until your feet float off the floor.", "Hold, looking a little ahead of your hands."],
+    cues: ["Put a cushion in front of you at first", "Fingers spread and gripping"],
+  },
+  "Tuck Swing": {
+    steps: ["Support yourself on parallel bars or parallettes with locked arms.", "Tuck your knees and swing them gently forward and back from the shoulders.", "Lean further forward on each back-swing as you get stronger."],
+    cues: ["Arms stay straight", "Small swings"],
+  },
+  "Tuck Planche": {
+    steps: ["Hands on the floor or parallettes, arms locked.", "Lean forward and lift your tucked knees to your chest, feet off the floor.", "Hold with hips at shoulder height."],
+    cues: ["Elbows stay locked", "Round your upper back and push the floor away"],
+  },
+  "Advanced Tuck Planche": {
+    steps: ["Hold a tuck planche.", "Push your hips back and up until your back is flat and knees are below your hips.", "Hold."],
+    cues: ["Lean further forward as the hips go back", "Arms straight"],
+  },
+  "Single-Leg Planche": {
+    steps: ["Hold an advanced tuck planche.", "Extend one leg straight behind you.", "Hold, then switch legs on the next set."],
+    cues: ["More forward lean than you expect", "Hips don't drop"],
+  },
+  "Straddle Planche": {
+    steps: ["From an advanced tuck, extend both legs out wide behind you.", "Hold your body parallel to the floor.", "Tuck and lower."],
+    cues: ["Years, not weeks", "Stop at any wrist or elbow pain"],
+  },
+  "Full Planche": {
+    steps: ["Lean forward on locked arms.", "Lift your straight body, legs together, until it is parallel to the floor.", "Hold."],
+    cues: ["An elite skill", "Build it through every earlier step"],
+  },
+  "Support Press": {
+    steps: ["Stand side-on to a vertical pole. Grip low with one hand, fingers down, and high with the other.", "Lock the bottom arm and push; pull with the top arm.", "Lean your weight onto your arms with feet still lightly on the ground."],
+    cues: ["Bottom arm stays locked", "This is the grip and push-pull the flag is built on"],
+  },
+  "Chamber Hold": {
+    steps: ["Take the flag grip on a pole.", "Push and pull to lift your hips and tuck your knees toward your chest.", "Hold with your feet off the ground."],
+    cues: ["Push hard through the bottom arm", "Hips high"],
+  },
+  "Vertical Flag": {
+    steps: ["From the chamber, extend your legs straight up alongside the pole.", "Hold your body vertical.", "Tuck and lower."],
+    cues: ["Bottom arm locked", "Controlled descent"],
+  },
+  "Bent-Knee Flag": {
+    steps: ["From the vertical flag, lower your body sideways toward horizontal with knees bent.", "Hold as low as you can control.", "Return to vertical or tuck out."],
+    cues: ["Shorter body = easier lever", "Hips stay stacked"],
+  },
+  "Full Human Flag": {
+    steps: ["From the vertical flag, lower your straight body sideways.", "Stop parallel to the ground, legs together.", "Hold, then lower with control."],
+    cues: ["An elite skill", "Train both sides"],
+  },
+  "Assisted Nordic Curl": {
+    steps: ["Kneel on a pad with your ankles anchored under a couch or held by a partner.", "Keeping hips straight, lower your body forward as slowly as you can.", "Catch yourself with your hands, then push off the floor to help yourself back up."],
+    cues: ["Hips stay extended — don't fold at the waist", "The slow lowering is the exercise"],
+  },
+  "Band Hip Adduction": {
+    steps: ["Anchor a band low and loop it around the ankle nearest the anchor.", "Standing tall and holding a support, pull that leg in across the front of the standing leg.", "Return slowly."],
+    cues: ["Torso stays upright", "Light band"],
+  },
+  "Band Leg Extension": {
+    steps: ["Sit on a chair with a band anchored behind you and looped around one ankle.", "Straighten that knee until the leg is level.", "Lower slowly."],
+    cues: ["Pause at the top", "Pain-free range only"],
+  },
+  "Band Glute Kickback": {
+    steps: ["Loop a mini band around both ankles and hold a wall.", "Press one leg back and slightly out to the side.", "Return under control."],
+    cues: ["Don't arch your back", "Small range"],
+  },
+  "Band Pull-Apart": {
+    steps: ["Hold a light band with both hands at shoulder height, arms straight.", "Pull your hands apart until the band touches your chest.", "Return slowly."],
+    cues: ["Shoulders stay down", "Squeeze the shoulder blades together"],
+  },
+  "Farmer's Carry": {
+    steps: ["Pick up a heavy dumbbell or kettlebell in each hand.", "Walk slowly and tall for the distance.", "Set them down with a flat back."],
+    cues: ["Shoulders back and down", "Short, steady steps"],
+  },
+  "Barbell Back Squat": {
+    steps: ["Set the bar across your upper back and step out of the rack, feet shoulder-width.", "Sit back and down to your depth with a flat back.", "Drive up through your whole foot."],
+    cues: ["Brace before every rep", "Use safeties or a spotter"],
+  },
+  "Wall Handstand Push-up": {
+    steps: ["Kick up or walk up into a handstand against a wall.", "Bend your elbows to lower the top of your head gently to a pad.", "Press back to locked arms."],
+    cues: ["Own a 30-second wall handstand first", "Use a cushion under your head"],
+  },
+
+  // ── Calisteniapp-dictionary additions ──
+  "Archer Pull-up": {
+    steps: ["Hang with a very wide grip.", "Pull your chin toward one hand while the other arm straightens along the bar.", "Lower and repeat to the other side."],
+    cues: ["The straight arm only assists", "Strict, no swing"],
+  },
+  "Commando Pull-up": {
+    steps: ["Stand side-on under the bar and grip it with one hand in front of the other, palms facing each other.", "Pull up, bringing your head to one side of the bar.", "Lower and alternate sides."],
+    cues: ["Shoulders stay level", "Swap the front hand each set"],
+  },
+  "Neutral-Grip Pull-up": {
+    steps: ["Hang from parallel handles, palms facing in.", "Pull until your chin clears your hands, elbows close to your ribs.", "Lower to straight arms."],
+    cues: ["Full hang each rep", "No swinging"],
+  },
+  "Mixed-Grip Pull-up": {
+    steps: ["Hang with one hand overhand and one underhand, shoulder-width.", "Pull your chin over the bar without twisting.", "Lower. Swap the grip each set."],
+    cues: ["Fight the rotation", "Even sets on both grips"],
+  },
+  "Explosive Pull-up": {
+    steps: ["Hang with an overhand grip.", "Pull as fast as you can, aiming to get the bar to your lower chest.", "Lower under control and reset."],
+    cues: ["Quality over quantity", "Stop when speed drops"],
+  },
+  "Clap Pull-up": {
+    steps: ["Do an explosive pull-up high enough that you float for a moment.", "Release, clap quickly, and re-grip the bar.", "Absorb the catch with bent arms, then lower."],
+    cues: ["Own high explosive pull-ups first", "Only over a safe landing"],
+  },
+  "False-Grip Hang": {
+    steps: ["Place the heel of each palm on top of the bar or ring so your wrist is bent over it.", "Hang with straight or slightly bent arms.", "Hold."],
+    cues: ["Uncomfortable at first — build up gradually", "Keep the wrist over the top"],
+  },
+  "One-Arm Dead Hang": {
+    steps: ["Hang from the bar with both hands.", "Pull your shoulder down on one side and release the other hand.", "Hold, then switch."],
+    cues: ["Keep the shoulder active, never fully slack", "Use a fingertip of the other hand to assist"],
+  },
+  "Hanging Leg Raise": {
+    steps: ["Hang with shoulders pulled down.", "Raise straight legs to hip height without swinging.", "Lower slowly."],
+    cues: ["No swing", "Bend the knees slightly if hamstrings limit you"],
+  },
+  "Toes-to-Bar": {
+    steps: ["Hang from the bar.", "Lift your legs and curl your pelvis up until your toes touch the bar.", "Lower under control."],
+    cues: ["Strict — pause at the bottom", "Press down on the bar with straight arms"],
+  },
+  "Hanging Windshield Wiper": {
+    steps: ["Raise your legs until your shins are near the bar.", "Rotate your legs to one side, then the other, like a wiper.", "Lower when your form goes."],
+    cues: ["Bend the knees to scale", "Shoulders stay square"],
+  },
+  "Dragon Flag": {
+    steps: ["Lie on a bench and grip it firmly behind your head.", "Roll up onto your shoulders with your body straight and vertical.", "Lower your rigid body as slowly as you can, stopping before your back arches; tuck to return."],
+    cues: ["Weight on the shoulders, never the neck", "Start with lowering only, knees tucked"],
+  },
+  "Tuck Front Lever Raise": {
+    steps: ["Hang with knees tucked.", "With straight arms, pull your hips up until your back is horizontal.", "Lower slowly."],
+    cues: ["Arms stay straight", "No swinging"],
+  },
+  "Tuck Front Lever Pull-up": {
+    steps: ["Hold a tuck front lever.", "Pull the bar toward your hips, keeping your back horizontal.", "Straighten your arms again."],
+    cues: ["Hips stay at bar height", "Small range at first"],
+  },
+  "Straight Bar Dip": {
+    steps: ["Support yourself on top of a bar with locked arms.", "Lean your chest over the bar and bend your elbows to lower it toward the bar.", "Press back to straight arms."],
+    cues: ["Elbows point back", "This is the top half of a muscle-up"],
+  },
+  "Korean Dip": {
+    steps: ["Sit on a bar or support yourself with it behind your hips, hands beside you.", "Lower by bending your elbows, hips dropping behind the bar.", "Press back up."],
+    cues: ["Needs very good shoulder extension — small range first", "Stop at any front-shoulder pain"],
+  },
+  "Negative Dip": {
+    steps: ["Jump or step into a locked-arm support on parallel bars.", "Lower as slowly as you can until your upper arms are about parallel.", "Step down and repeat."],
+    cues: ["Stop at a comfortable depth", "Shoulders stay down"],
+  },
+  "Weighted Dip": {
+    steps: ["Add load with a dip belt or a dumbbell between your feet.", "Dip to a comfortable depth.", "Press to locked arms."],
+    cues: ["Only after 10 clean bodyweight dips", "Small jumps in weight"],
+  },
+  "Elevated Pike Push-up": {
+    steps: ["Put your feet on a chair and walk your hands back until your hips are over your shoulders.", "Lower the top of your head toward the floor in front of your hands.", "Press back up."],
+    cues: ["Elbows about 45°, not flared", "Head travels forward, making a triangle with your hands"],
+  },
+  "Wall Walk": {
+    steps: ["Start in a push-up position with feet against a wall.", "Walk your feet up the wall while walking your hands back toward it.", "Go as far as you can control, then walk back down."],
+    cues: ["Never collapse — walk out", "Stop short of vertical until it's easy"],
+  },
+  "Freestanding Handstand": {
+    steps: ["Kick up gently from a lunge, hands shoulder-width.", "Stack hips over shoulders over hands and squeeze everything tight.", "Balance with your fingers; step or cartwheel out."],
+    cues: ["Learn to bail safely first", "Short attempts, lots of them"],
+  },
+  "Press to Handstand": {
+    steps: ["Stand in a wide straddle with hands on the floor.", "Lean your shoulders over your hands until your feet float, then lift your hips over your shoulders.", "Bring your legs together overhead."],
+    cues: ["Needs strong compression and open hamstrings", "Practise against a wall"],
+  },
+  "Tiger Bend": {
+    steps: ["From a handstand against a wall, lower your forearms to the floor one at a time or together.", "Shift forward and press back up to straight arms.", "Come down under control."],
+    cues: ["Extremely demanding on elbows and triceps", "Wall support only until it's solid"],
+  },
+  "Planche Lean": {
+    steps: ["Start in a push-up position, fingers turned slightly out.", "Lean your shoulders forward past your hands with locked elbows.", "Hold, rounding your upper back."],
+    cues: ["Elbows locked", "Lean a little further each week"],
+  },
+  "Tuck Planche Push-up": {
+    steps: ["Hold a tuck planche on parallettes.", "Bend your elbows to lower your shoulders, keeping your feet off the floor.", "Press back to straight arms."],
+    cues: ["Hips stay at shoulder height", "Tiny range at first"],
+  },
+  "Sphinx Push-up": {
+    steps: ["Start in a forearm plank with hands flat and ahead of your shoulders.", "Press through your palms to straighten your arms.", "Lower your forearms back down together."],
+    cues: ["From the knees first", "Elbows stay narrow"],
+  },
+  "Superman Push-up": {
+    steps: ["Lower into a push-up.", "Explode up so hands and feet leave the floor, reaching your arms forward.", "Land with soft elbows."],
+    cues: ["Only on a forgiving surface", "Master clap push-ups first"],
+  },
+  "T Push-up": {
+    steps: ["Do one push-up.", "At the top, rotate onto one hand and reach the other arm to the ceiling.", "Return and repeat to the other side."],
+    cues: ["Hips stay high in the T", "Feet can pivot or stack"],
+  },
+  "Knuckle Push-up": {
+    steps: ["Make fists and set them on a padded surface, shoulder-width.", "Do a push-up with wrists perfectly straight.", "Press back up."],
+    cues: ["Padded surface", "Weight on the first two knuckles"],
+  },
+  "Sliding Push-up": {
+    steps: ["Put one hand on a towel or slider on a smooth floor.", "As you lower, slide that hand out to the side.", "Pull it back in as you press up."],
+    cues: ["Slide only as far as you can pull back", "Slow"],
+  },
+  "Aztec Push-up": {
+    steps: ["Lower into a push-up.", "Explode up, piking your hips so your hands touch your toes in the air.", "Open out and land softly."],
+    cues: ["Elite plyometric", "Padded surface"],
+  },
+  "Typewriter Push-up": {
+    steps: ["Set your hands very wide and lower toward one hand.", "Staying low, shift across to the other hand.", "Press up from there."],
+    cues: ["Chest stays low during the travel", "Wide, turned-out hands"],
+  },
+  "Weighted Push-up": {
+    steps: ["Wear a loaded backpack high on your back, or have a partner place a plate there.", "Do a strict push-up.", "Keep your hips from sagging."],
+    cues: ["Only after 20 clean push-ups", "Load sits on the upper back"],
+  },
+  "Airborne Squat": {
+    steps: ["Stand on one leg with the other knee bent behind you.", "Lower until the back knee lightly touches the floor behind your standing heel.", "Drive back up."],
+    cues: ["Reach your arms forward", "Use a pad under the knee"],
+  },
+  "Single-Leg Wall Sit": {
+    steps: ["Set up in a wall sit, thighs parallel.", "Lift one foot and straighten that knee.", "Hold, then switch."],
+    cues: ["Sit higher to make it easier", "Back flat on the wall"],
+  },
+  "Hamstring Bridge": {
+    steps: ["Lie on your back with heels on the floor and knees only slightly bent.", "Dig your heels in and lift your hips.", "Lower slowly. Elevate your heels on a step to make it harder."],
+    cues: ["Feel hamstrings, not lower back", "Toes up"],
+  },
+  "Sliding Leg Curl": {
+    steps: ["Lie on your back with heels on towels or sliders, hips lifted.", "Slide your heels away until your legs are nearly straight.", "Curl them back in without dropping your hips."],
+    cues: ["Hips stay high", "Lowering only at first"],
+  },
+  "Spiderman Plank": {
+    steps: ["Hold a high or forearm plank.", "Bring one knee out and up toward the same-side elbow.", "Return and switch."],
+    cues: ["Hips stay level", "Slow"],
+  },
+  "Straight-Arm Side Plank": {
+    steps: ["From a high plank, rotate onto one hand, feet stacked or staggered.", "Lift your hips into a straight line.", "Hold, top arm up."],
+    cues: ["Hand under shoulder", "Use the forearm version if the wrist hurts"],
+  },
+  "Tuck Hollow Hold": {
+    steps: ["Lie on your back and press your low back into the floor.", "Lift your shoulders and tuck your knees over your hips, arms by your sides.", "Hold."],
+    cues: ["Low back stays down", "Extend one leg to progress"],
+  },
+  "Pike Compression": {
+    steps: ["Sit tall with legs straight, hands on the floor beside your knees.", "Lift both heels off the floor without leaning back.", "Lower."],
+    cues: ["Hands further forward = harder", "Expect cramps in the hip flexors at first"],
+  },
+  "Front Split": {
+    steps: ["From a low lunge, slide the front heel forward and the back knee back.", "Support your weight on your hands or blocks.", "Hold where the stretch is strong but calm."],
+    cues: ["Hips square to the front", "Never bounce"],
+  },
+  "Side Split": {
+    steps: ["Stand with feet wide and hands on the floor.", "Slide your feet apart, toes forward or up.", "Hold on your hands at your limit."],
+    cues: ["Keep weight on your hands", "Come out slowly"],
+  },
+  "Pancake Stretch": {
+    steps: ["Sit with legs wide and knees pointing up.", "Hinge forward from the hips with a long back.", "Hold."],
+    cues: ["Sit on a cushion if your back rounds", "Lead with your chest"],
+  },
+  "Half Burpee": {
+    steps: ["Squat and put your hands on the floor.", "Jump your feet back to a plank.", "Jump them back in and stand."],
+    cues: ["Hips don't sag in the plank", "Step instead of jump to make it low-impact"],
+  },
+  "Double Under": {
+    steps: ["Skip with single jumps to find a rhythm.", "Jump a little higher and spin the rope twice with your wrists before landing.", "Land softly and continue."],
+    cues: ["Wrists, not arms", "Stay tall — don't pike or tuck"],
+  },
+  "Butterfly Stretch": {
+    steps: ["Sit tall with the soles of your feet together.", "Let your knees drop toward the floor.", "Hold, or pulse gently for the dynamic version."],
+    cues: ["Sit on a cushion to keep your back long", "Don't push the knees down"],
+  },
+  "Wrist Extension Stretch": {
+    steps: ["On all fours, turn your hands so your fingers point toward your knees, palms down.", "Gently sit your hips back.", "Hold at a mild stretch."],
+    cues: ["Mild only", "Palms stay flat"],
+  },
+  "Wrist Flexion Stretch": {
+    steps: ["On all fours, place the backs of your hands on the floor, fingers toward your knees.", "Keep most of your weight on your knees.", "Hold at a gentle stretch."],
+    cues: ["Very little weight on the hands", "Skip if it pinches"],
+  },
+  "Standing Quad Stretch": {
+    steps: ["Stand holding a wall and bend one knee, catching the ankle behind you.", "Bring the heel toward your glute, knees together.", "Tuck your tailbone and hold."],
+    cues: ["Knee points at the floor", "Don't arch your back"],
+  },
+  "Lat Stretch": {
+    steps: ["Hold a doorframe or post at waist height with one hand.", "Sit your hips back and away, letting that arm lengthen.", "Hold, then switch."],
+    cues: ["Feel it down your side", "Relax the neck"],
+  },
+  "Upper Trap Stretch": {
+    steps: ["Sit or stand tall.", "Tilt one ear toward the shoulder while reaching the other hand toward the floor.", "Hold gently, then switch."],
+    cues: ["No pulling on your head", "Gentle"],
+  },
+  "Shoulder Pass-Through": {
+    steps: ["Hold a broomstick or towel with a very wide grip in front of your hips.", "With straight arms, lift it overhead and down behind you as far as is comfortable.", "Bring it back the same way."],
+    cues: ["Wide grip — narrow slowly over weeks", "Never force it past a pinch"],
+  },
+  "Ring Support Hold": {
+    steps: ["Jump to a support on the rings with straight arms.", "Keep the rings close to your hips and turn your palms slightly forward.", "Hold still."],
+    cues: ["Shaking is normal", "Shoulders pressed down"],
+  },
+  "Ring Dip": {
+    steps: ["Start in a ring support hold.", "Lower until your shoulders are just below your elbows, rings close to your body.", "Press up and turn the rings out at the top."],
+    cues: ["Own a 30-second support first", "Rings stay close"],
+  },
+  "Ring Row": {
+    steps: ["Hold the rings and lean back with a straight body.", "Pull your chest to your hands, turning your palms in.", "Lower with control."],
+    cues: ["Walk your feet forward to make it harder", "Body stays a plank"],
+  },
+  "Ring Pull-up": {
+    steps: ["Hang from the rings, palms forward.", "Pull up, letting the rings rotate so your palms face you at the top.", "Lower to a full hang."],
+    cues: ["Let the rings turn", "No swing"],
+  },
+  "Ring Fly": {
+    steps: ["Set the rings low and take a plank holding them, arms straight.", "Open your arms wide with a slight elbow bend, lowering your chest.", "Squeeze the rings back together."],
+    cues: ["Very demanding on shoulders — stand more upright first", "Small range"],
+  },
+  "Reverse Ring Fly": {
+    steps: ["Hold the rings and lean back slightly, arms straight in front.", "Open your arms out to a T, pulling your chest forward.", "Return slowly."],
+    cues: ["Stay fairly upright", "Squeeze the shoulder blades"],
+  },
+  "Ring Face Pull": {
+    steps: ["Lean back holding the rings, arms straight.", "Pull your hands to either side of your face with elbows high and wide.", "Return with control."],
+    cues: ["Elbows above wrists", "Great for shoulder health"],
+  },
+  "Ring Bicep Curl": {
+    steps: ["Lean back holding the rings, palms up, body straight.", "Bend only your elbows to bring your hands to your forehead.", "Straighten slowly."],
+    cues: ["Elbows stay high and still", "More upright = easier"],
+  },
+  "Ring Tricep Extension": {
+    steps: ["Face away from the anchor holding the rings, arms straight in front, leaning forward.", "Bend your elbows so your hands move toward your forehead.", "Press back to straight arms."],
+    cues: ["Elbows stay narrow", "More upright = easier"],
+  },
+  "Ring Rollout": {
+    steps: ["Kneel with hands in low rings in front of you.", "Reach your arms forward, letting your body lower as one piece.", "Pull back with your abs and lats."],
+    cues: ["Stop before your back arches", "Short range first"],
+  },
+  "Ring L-Sit": {
+    steps: ["Hold a ring support.", "Lift your legs straight out to hip height.", "Hold with the rings steady."],
+    cues: ["Tuck first", "Rings close to the hips"],
+  },
+  "Ring Muscle-up": {
+    steps: ["Hang from the rings in a false grip.", "Pull the rings to your chest, then roll your shoulders forward over your hands.", "Press out of the dip."],
+    cues: ["Keep the false grip throughout", "Rings stay close to the body in the transition"],
+  },
+  "Bulgarian Ring Dip": {
+    steps: ["Start in a ring support.", "Lower while letting the rings travel out wide and your elbows flare.", "Press back in and up."],
+    cues: ["Advanced shoulder loading — ring dips must be easy first", "Shallow depth"],
+  },
+  "Pelican Curl": {
+    steps: ["Hold low rings and lean forward with your arms bent, palms forward.", "Let your body fall forward slowly as your arms open behind you.", "Curl back to the start."],
+    cues: ["Very advanced for biceps and shoulders", "Feet stay on the floor"],
+  },
+  "Standing Ab Wheel Rollout": {
+    steps: ["Stand, fold forward, and set the wheel on the floor.", "Roll out until your body is nearly flat, hips not sagging.", "Pull back to standing."],
+    cues: ["Roll toward a wall to limit range", "Kneeling version must be easy"],
+  },
+  "Kettlebell Swing": {
+    steps: ["Stand over the bell, hinge, and hike it back between your legs.", "Snap your hips forward so the bell floats to chest height.", "Let it fall and guide it back between your legs."],
+    cues: ["It's a hinge, not a squat", "Arms are ropes — the hips do the work"],
+  },
+  "Kettlebell Deadlift": {
+    steps: ["Stand with the bell between your ankles.", "Hinge with a flat back and grip the handle.", "Stand tall, then set it down the same way."],
+    cues: ["Back flat", "Push the floor away"],
+  },
+  "Kettlebell High Pull": {
+    steps: ["Swing the bell with one hand.", "As it rises, pull your elbow back and high so the bell comes toward your shoulder.", "Punch it back out and let it swing down."],
+    cues: ["Elbow higher than wrist", "Light bell"],
+  },
+  "Kettlebell Snatch": {
+    steps: ["Swing the bell with one hand.", "Pull it up close to your body and punch your hand through so it lands softly overhead.", "Drop it back into the swing."],
+    cues: ["No banging the forearm — punch through earlier", "Learn the swing and high pull first"],
+  },
+  "Kettlebell Thruster": {
+    steps: ["Hold one or two bells at your shoulders.", "Squat, then drive up and use the momentum to press overhead.", "Lower the bells as you squat again."],
+    cues: ["Ribs down at the top", "One smooth motion"],
+  },
+  "Kettlebell Half Get-Up": {
+    steps: ["Lie on your back with the bell pressed up in one hand, same-side knee bent.", "Roll up onto the opposite elbow, then onto the hand.", "Reverse slowly."],
+    cues: ["Eyes on the bell", "Arm stays vertical"],
+  },
+  "Barbell Deadlift": {
+    steps: ["Stand with the bar over mid-foot, hinge, and grip it just outside your legs.", "Flatten your back, brace, and push the floor away until you stand tall.", "Lower the bar along your legs."],
+    cues: ["Back flat throughout", "The bar stays against your legs"],
+  },
+  "Barbell Row": {
+    steps: ["Hinge with a flat back, bar hanging at arm's length.", "Pull it to your lower ribs.", "Lower under control."],
+    cues: ["No jerking with the hips", "Neck long"],
+  },
+  "Barbell Bicep Curl": {
+    steps: ["Stand holding the bar with palms up, shoulder-width.", "Curl it to your shoulders without moving your elbows.", "Lower slowly."],
+    cues: ["No swinging", "Elbows at your sides"],
+  },
+  "Military Press": {
+    steps: ["Hold the bar at your collarbones, elbows slightly forward.", "Press it straight up, moving your head back then through.", "Lower to your collarbones."],
+    cues: ["Glutes and abs tight — no leaning back", "Dumbbells work the same way"],
+  },
+  "Front Squat": {
+    steps: ["Rest the bar on the front of your shoulders, elbows high.", "Squat with an upright torso.", "Drive up, keeping the elbows up."],
+    cues: ["Elbows up or the bar rolls", "Cross-arm grip if wrists are tight"],
+  },
+  "Barbell Bench Press": {
+    steps: ["Lie on a bench, eyes under the bar, hands a little wider than shoulders.", "Lower the bar to your mid-chest, elbows about 45°.", "Press back up."],
+    cues: ["Use a spotter or safeties", "Shoulder blades pinned back"],
+  },
+  "DB Lateral Raise": {
+    steps: ["Stand with light dumbbells at your sides.", "Raise them out to shoulder height, elbows soft.", "Lower slowly."],
+    cues: ["Stop at shoulder height", "Light weights"],
+  },
+  "DB Tricep Kickback": {
+    steps: ["Hinge forward with one hand on a bench, upper arm along your ribs.", "Straighten the elbow, pressing the dumbbell back.", "Bend it again without dropping the upper arm."],
+    cues: ["Upper arm stays still", "Light weight"],
+  },
+  "Trap Shrug": {
+    steps: ["Stand holding dumbbells or a bar.", "Lift your shoulders straight up toward your ears.", "Pause, then lower."],
+    cues: ["No rolling", "Arms stay straight"],
+  },
+  "Band-Assisted Dip": {
+    steps: ["Loop a band across the dip bars and kneel on it.", "Dip to a comfortable depth.", "Press back up."],
+    cues: ["Thinner band as you improve", "Controlled lowering"],
+  },
+  "Band-Assisted Push-up": {
+    steps: ["Loop a band around both arms just above the elbows, or anchor one overhead around your chest.", "Do a push-up — the band helps most at the bottom.", "Press up."],
+    cues: ["Full body line", "A higher incline does the same job"],
+  },
+  "Band Hamstring Curl": {
+    steps: ["Anchor a band low and loop it around one ankle; lie face down.", "Curl your heel toward your glute.", "Lower slowly."],
+    cues: ["Hips stay down", "Slow return"],
+  },
 };

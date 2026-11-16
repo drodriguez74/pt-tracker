@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
 import { CatIcon } from "./CatIcon";
-import { ALL_EXERCISES, exerciseCategoryMap } from "../data/exercises";
+import { ALL_EXERCISES, exerciseCategoryMap, findExercise, getProgressionPath } from "../data/exercises";
 import { EXERCISE_DEMOS } from "../data/exerciseDemos";
-import { askCoach } from "../utils/aiCoach";
-
-const API_KEY = import.meta.env.VITE_ANTHROPIC_API_KEY;
+import { askCoach, hasApiKey } from "../utils/aiCoach";
 
 function getAilmentCacheKey(exName, ailments) {
   return `pt-form-tips:${exName}:${[...ailments].sort().join(",")}`;
@@ -15,7 +13,7 @@ function AiFormTips({ demoEx, prefs, AILMENTS }) {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!prefs?.ailments?.length || !API_KEY) return;
+    if (!prefs?.ailments?.length || !hasApiKey()) return;
 
     const cacheKey = getAilmentCacheKey(demoEx.name, prefs.ailments);
     const cached = localStorage.getItem(cacheKey);
@@ -44,14 +42,14 @@ User: ${prefs.ageRange || "adult"}, Limitations: ${ailmentDescs}`,
     });
   }, [demoEx.name]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!prefs?.ailments?.length || !API_KEY) return null;
+  if (!prefs?.ailments?.length || !hasApiKey()) return null;
 
   return (
     <div style={{
       background: "var(--info-surface)", border: "1px solid #e85d2633",
       borderRadius: 10, padding: "12px 14px", marginBottom: 16,
     }}>
-      <div style={{ fontSize: 9, color: "#e85d26", letterSpacing: 3, textTransform: "uppercase", marginBottom: 8 }}>
+      <div style={{ fontSize: 11, color: "var(--accent)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 8 }}>
         Personalized for You
       </div>
       {loading ? (
@@ -62,8 +60,8 @@ User: ${prefs.ageRange || "adult"}, Limitations: ${ailmentDescs}`,
       ) : tip ? (
         tip.split("\n").filter(l => l.trim()).map((line, i) => (
           <div key={i} style={{ display: "flex", gap: 8, marginBottom: i < tip.split("\n").filter(l => l.trim()).length - 1 ? 7 : 0 }}>
-            <span style={{ color: "#e85d26", fontSize: 10, marginTop: 2, flexShrink: 0 }}>▸</span>
-            <span style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.45 }}>{line.replace(/^[•\-]\s*/, "")}</span>
+            <span style={{ color: "var(--accent)", fontSize: 11, marginTop: 2, flexShrink: 0 }}>▸</span>
+            <span style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.45 }}>{line.replace(/^[•-]\s*/, "")}</span>
           </div>
         ))
       ) : null}
@@ -77,12 +75,15 @@ export default function ExerciseDemoModal({ demoEx, setDemoEx, prefs, AILMENTS }
   const demo = EXERCISE_DEMOS[demoEx.name];
   const catKey = exerciseCategoryMap[demoEx.name];
   const catColor = ALL_EXERCISES[catKey]?.color || "#e85d26";
+  const path = getProgressionPath(demoEx.name);
+  const pathIdx = path ? path.steps.indexOf(demoEx.name) : -1;
   const ytQuery = encodeURIComponent(`${demoEx.name} exercise how to form`);
 
   return (
     <div
       onClick={() => setDemoEx(null)}
-      style={{ position: "fixed", inset: 0, background: "#000000cc", zIndex: 100, display: "flex", alignItems: "flex-end", justifyContent: "center" }}
+      role="dialog" aria-modal="true" aria-label={`${demoEx.name} details`}
+      style={{ position: "fixed", inset: 0, background: "#000000cc", zIndex: 250, display: "flex", alignItems: "flex-end", justifyContent: "center" }}
     >
       <div
         onClick={e => e.stopPropagation()}
@@ -100,13 +101,14 @@ export default function ExerciseDemoModal({ demoEx, setDemoEx, prefs, AILMENTS }
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 18 }}>
           <div style={{ flex: 1, paddingRight: 12 }}>
-            <div style={{ fontSize: 9, color: catColor, letterSpacing: 3, textTransform: "uppercase", marginBottom: 5, display: "flex", alignItems: "center", gap: 5 }}>
+            <div style={{ fontSize: 11, color: catColor, letterSpacing: 3, textTransform: "uppercase", marginBottom: 5, display: "flex", alignItems: "center", gap: 5 }}>
               <CatIcon icon={ALL_EXERCISES[catKey]?.icon} size={12} color={catColor} />{ALL_EXERCISES[catKey]?.label}
             </div>
             <div style={{ fontSize: 20, fontWeight: "bold", lineHeight: 1.2 }}>{demoEx.name}</div>
             <div style={{ fontSize: 11, color: "var(--muted)", marginTop: 5 }}>{demoEx.sets} · {demoEx.notes}</div>
           </div>
           <button
+            aria-label="Close"
             onClick={() => setDemoEx(null)}
             style={{ background: "var(--surface3)", border: "1px solid var(--border2)", borderRadius: 8, width: 32, height: 32, color: "var(--muted3)", fontSize: 16, cursor: "pointer", fontFamily: "inherit", flexShrink: 0 }}
           >✕</button>
@@ -115,7 +117,7 @@ export default function ExerciseDemoModal({ demoEx, setDemoEx, prefs, AILMENTS }
         {/* Caution callout */}
         {demoEx.caution?.length > 0 && (
           <div style={{ background: "var(--warn-surface)", border: "1px solid #f59e0b33", borderRadius: 10, padding: "10px 14px", marginBottom: 16 }}>
-            <div style={{ fontSize: 9, color: "#f59e0b", letterSpacing: 3, textTransform: "uppercase", marginBottom: 5 }}>Caution</div>
+            <div style={{ fontSize: 11, color: "#f59e0b", letterSpacing: 3, textTransform: "uppercase", marginBottom: 5 }}>Caution</div>
             <div style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.5 }}>
               May need modification if you have <span style={{ color: "#f59e0b" }}>{demoEx.caution.join(" or ")} issues</span>. See safer options below.
             </div>
@@ -141,22 +143,65 @@ export default function ExerciseDemoModal({ demoEx, setDemoEx, prefs, AILMENTS }
         {/* Form cues */}
         {demo?.cues && (
           <div style={{ background: "var(--cues-surface)", border: "1px solid var(--cues-border)", borderRadius: 10, padding: "12px 14px", marginTop: 6, marginBottom: 16 }}>
-            <div style={{ fontSize: 9, color: "#4ade80", letterSpacing: 3, textTransform: "uppercase", marginBottom: 10 }}>Form Cues</div>
+            <div style={{ fontSize: 11, color: "#4ade80", letterSpacing: 3, textTransform: "uppercase", marginBottom: 10 }}>Form Cues</div>
             {demo.cues.map((cue, i) => (
               <div key={i} style={{ display: "flex", gap: 8, marginBottom: i < demo.cues.length - 1 ? 8 : 0 }}>
-                <span style={{ color: "#4ade80", fontSize: 10, marginTop: 2, flexShrink: 0 }}>▸</span>
+                <span style={{ color: "#4ade80", fontSize: 11, marginTop: 2, flexShrink: 0 }}>▸</span>
                 <span style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.4 }}>{cue}</span>
               </div>
             ))}
           </div>
         )}
 
+        {/* No written steps (shouldn't happen — every library move has them) */}
+        {!demo && (
+          <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.55, marginBottom: 16 }}>{demoEx.notes}</div>
+        )}
+
+        {/* Progression path: easier ← this → harder */}
+        {path && (
+          <div style={{ background: "var(--surface2)", border: "1px solid var(--border)", borderRadius: 10, padding: "12px 14px", marginBottom: 16 }}>
+            <div style={{ fontSize: 11, color: catColor, letterSpacing: 3, textTransform: "uppercase", marginBottom: 4 }}>{path.label}</div>
+            <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 10 }}>
+              Step {pathIdx + 1} of {path.steps.length} · tap any step to see it
+            </div>
+            <ol aria-label={path.label} style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 6 }}>
+              {path.steps.map((name, i) => {
+                const current = i === pathIdx;
+                const step = findExercise(name);
+                return (
+                  <li key={name}>
+                    <button
+                      onClick={() => !current && step && setDemoEx(step)}
+                      aria-current={current ? "step" : undefined}
+                      disabled={current}
+                      style={{
+                        display: "flex", alignItems: "center", gap: 10, width: "100%", textAlign: "left",
+                        background: current ? `${catColor}22` : "var(--surface)",
+                        border: `1px solid ${current ? catColor : "var(--border)"}`,
+                        borderRadius: 8, padding: "9px 12px", fontFamily: "inherit",
+                        cursor: current ? "default" : "pointer", color: "var(--text)",
+                      }}
+                    >
+                      <span style={{ fontSize: 11, fontWeight: "bold", color: current ? catColor : "var(--muted3)", width: 16, flexShrink: 0 }}>{i + 1}</span>
+                      <span style={{ flex: 1, fontSize: 13, fontWeight: current ? "bold" : "normal" }}>{name}</span>
+                      <span style={{ fontSize: 11, color: "var(--muted)" }}>
+                        {current ? "You are here" : i < pathIdx ? "Easier" : "Harder"}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        )}
+
         {/* Safer options */}
         {demoEx.substitutes?.length > 0 && (
           <div style={{ background: "var(--warn-surface)", border: "1px solid #f59e0b33", borderRadius: 10, padding: "12px 14px", marginBottom: 16 }}>
-            <div style={{ fontSize: 9, color: "#f59e0b", letterSpacing: 3, textTransform: "uppercase", marginBottom: 10 }}>Safer Options</div>
+            <div style={{ fontSize: 11, color: "#f59e0b", letterSpacing: 3, textTransform: "uppercase", marginBottom: 10 }}>Safer Options</div>
             {demoEx.substitutes.map((subName, i) => {
-              const subEx = Object.values(ALL_EXERCISES).flatMap(c => c.exercises).find(e => e.name === subName);
+              const subEx = findExercise(subName);
               return (
                 <button
                   key={i}
@@ -182,7 +227,7 @@ export default function ExerciseDemoModal({ demoEx, setDemoEx, prefs, AILMENTS }
         {/* Free weight alternative */}
         {demoEx.freeWeightAlt && prefs?.gymType && prefs.gymType !== "bodyweight" && (
           <div style={{ background: "#1e3a5f22", border: "1px solid #3b82f633", borderRadius: 10, padding: "12px 14px", marginBottom: 16 }}>
-            <div style={{ fontSize: 9, color: "#3b82f6", letterSpacing: 3, textTransform: "uppercase", marginBottom: 10, display: "flex", alignItems: "center", gap: 6 }}>
+            <div style={{ fontSize: 11, color: "#3b82f6", letterSpacing: 3, textTransform: "uppercase", marginBottom: 10, display: "flex", alignItems: "center", gap: 6 }}>
               <span style={{ fontSize: 12 }}>🏋️</span> Free Weight Alternative
             </div>
             <div style={{
@@ -193,7 +238,7 @@ export default function ExerciseDemoModal({ demoEx, setDemoEx, prefs, AILMENTS }
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 14, fontWeight: "bold", color: "var(--text)", marginBottom: 3 }}>{demoEx.freeWeightAlt.name}</div>
                 <div style={{ fontSize: 11, color: "#3b82f6", marginBottom: 5, display: "flex", alignItems: "center", gap: 4 }}>
-                  <span style={{ fontSize: 10 }}>⚙</span> {demoEx.freeWeightAlt.equipment} · {demoEx.freeWeightAlt.sets}
+                  <span style={{ fontSize: 11 }}>⚙</span> {demoEx.freeWeightAlt.equipment} · {demoEx.freeWeightAlt.sets}
                 </div>
                 <div style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.45 }}>{demoEx.freeWeightAlt.notes}</div>
               </div>

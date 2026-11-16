@@ -1,288 +1,226 @@
 import { useReducer, useEffect, useRef, useCallback } from "react";
+import { reducer, initialState, restoreSession } from "./sessionReducer";
+import { loadStorage, saveStorage } from "../utils/storage";
+import { localDateStr } from "../utils/dates";
 
-const TOTAL_SETS = 3;
+const SESSION_KEY = "pt-session";
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-function getExerciseSeconds(ex) {
-  if (!ex?.sets) return null;
-  if (ex.sets.includes("/side") || ex.sets.includes("/dir")) return null;
-  const match = ex.sets.match(/x(\d+)s/);
-  return match ? parseInt(match[1], 10) : null;
-}
+// ─── Feedback helpers ─────────────────────────────────────────────────────────
 
 function vibrate(pattern = [10]) {
   navigator.vibrate?.(pattern);
 }
 
+// One shared AudioContext — browsers cap how many can exist.
+let audioCtx = null;
 function playChime(freq = 880, duration = 0.15) {
   try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
     osc.frequency.value = freq;
     osc.type = "sine";
-    gain.gain.setValueAtTime(0.4, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(audioCtx.destination);
     osc.start();
-    osc.stop(ctx.currentTime + duration);
-  } catch (_) {}
-}
-
-// ─── Reducer ──────────────────────────────────────────────────────────────────
-
-function reducer(state, action) {
-  switch (action.type) {
-    case "START_WORKOUT": {
-      const exercises = action.exercises;
-      const rest = action.restSeconds ?? 60;
-      return {
-        ...state,
-        phase: "exercise",
-        exercises,
-        exerciseIdx: 0,
-        setIdx: 0,
-        restSecondsLeft: rest,
-        restTotalSeconds: rest,
-        exerciseSecondsLeft: getExerciseSeconds(exercises[0]),
-        startedAt: Date.now(),
-        skipped: [],
-        repLog: {},
-      };
-    }
-
-    case "COMPLETE_SET": {
-      const { exercises, exerciseIdx, setIdx } = state;
-      const isLastSet = setIdx >= TOTAL_SETS - 1;
-      const isLastExercise = exerciseIdx >= exercises.length - 1;
-      const rest = action.restSeconds ?? state.restTotalSeconds ?? 60;
-      const repLog = action.reps != null
-        ? { ...state.repLog, [`${exerciseIdx}-${setIdx}`]: action.reps }
-        : state.repLog;
-
-      if (!isLastSet) {
-        return { ...state, repLog, phase: "resting", restSecondsLeft: rest, restTotalSeconds: rest, setIdx: setIdx + 1 };
-      }
-      if (!isLastExercise) {
-        return { ...state, repLog, phase: "resting", restSecondsLeft: rest, restTotalSeconds: rest, setIdx: 0, exerciseIdx: exerciseIdx + 1 };
-      }
-      return { ...state, repLog, phase: "done" };
-    }
-
-    case "REST_TICK": {
-      const next = state.restSecondsLeft - 1;
-      if (next <= 0) {
-        return {
-          ...state,
-          phase: "exercise",
-          restSecondsLeft: 0,
-          exerciseSecondsLeft: getExerciseSeconds(state.exercises[state.exerciseIdx]),
-        };
-      }
-      return { ...state, restSecondsLeft: next };
-    }
-
-    case "SKIP_REST":
-      return {
-        ...state,
-        phase: "exercise",
-        restSecondsLeft: 0,
-        exerciseSecondsLeft: getExerciseSeconds(state.exercises[state.exerciseIdx]),
-      };
-
-    case "EXERCISE_TICK": {
-      const next = state.exerciseSecondsLeft - 1;
-      return { ...state, exerciseSecondsLeft: Math.max(0, next) };
-    }
-
-    case "SKIP_EXERCISE": {
-      const { exercises, exerciseIdx } = state;
-      const isLast = exerciseIdx >= exercises.length - 1;
-      if (isLast) return { ...state, phase: "done" };
-      const nextIdx = exerciseIdx + 1;
-      const rest = action.restSeconds ?? state.restTotalSeconds ?? 60;
-      return {
-        ...state,
-        phase: "exercise",
-        exerciseIdx: nextIdx,
-        setIdx: 0,
-        restSecondsLeft: rest,
-        restTotalSeconds: rest,
-        exerciseSecondsLeft: getExerciseSeconds(exercises[nextIdx]),
-        skipped: [...state.skipped, exercises[exerciseIdx].name],
-      };
-    }
-
-    case "END_WORKOUT":
-      return { ...initialState };
-
-    default:
-      return state;
+    osc.stop(audioCtx.currentTime + duration);
+  } catch {
+    // audio unavailable — chimes are optional
   }
 }
 
-const initialState = {
-  phase: "idle",
-  exercises: [],
-  exerciseIdx: 0,
-  setIdx: 0,
-  restSecondsLeft: 60,
-  restTotalSeconds: 60,
-  exerciseSecondsLeft: null,
-  startedAt: null,
-  skipped: [],
-  repLog: {},
-};
+/**
+ * One second of silence as a WAV object URL. Looping it keeps a media session
+ * alive so earphone buttons reach us.
+ *
+ * It must have real duration: a zero-length clip with loop=true makes Chrome
+ * restart playback in a tight loop and freezes the whole page.
+ */
+let silenceUrl = null;
+export function buildSilentWav(seconds = 1, sampleRate = 8000) {
+  const samples = Math.floor(seconds * sampleRate);
+  const buf = new ArrayBuffer(44 + samples);
+  const v = new DataView(buf);
+  const ascii = (off, str) => { for (let i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i)); };
+  ascii(0, "RIFF"); v.setUint32(4, 36 + samples, true); ascii(8, "WAVE");
+  ascii(12, "fmt "); v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true);            // PCM
+  v.setUint16(22, 1, true);            // mono
+  v.setUint32(24, sampleRate, true);
+  v.setUint32(28, sampleRate, true);   // byte rate (1 byte per sample)
+  v.setUint16(32, 1, true);            // block align
+  v.setUint16(34, 8, true);            // bits per sample
+  ascii(36, "data"); v.setUint32(40, samples, true);
+  new Uint8Array(buf, 44).fill(128);   // 8-bit PCM silence is 128
+  return buf;
+}
+function getSilenceUrl() {
+  if (!silenceUrl) silenceUrl = URL.createObjectURL(new Blob([buildSilentWav()], { type: "audio/wav" }));
+  return silenceUrl;
+}
+
+const isActive = (phase) => phase === "exercise" || phase === "resting";
+
+function loadSavedSession() {
+  return restoreSession(loadStorage(SESSION_KEY, null), { today: localDateStr() }) ?? initialState;
+}
 
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 
-export function useWorkoutSession({ onComplete, restSeconds = 60 }) {
-  const [session, dispatch] = useReducer(reducer, initialState);
+/**
+ * @param onSetLogged (exercise, setIdx, reps) — called the moment a set is completed,
+ *                    so progress survives ending early, reloads, and app kills.
+ * @param onComplete  (session) — called once when the workout reaches "done".
+ */
+export function useWorkoutSession({ onSetLogged, onComplete, restSeconds = 60 }) {
+  const [session, dispatch] = useReducer(reducer, undefined, loadSavedSession);
+
+  // Latest values for callbacks that must stay stable (media keys, timers).
+  const sessionRef = useRef(session);
+  const callbacksRef = useRef({ onSetLogged, onComplete });
   const restSecondsRef = useRef(restSeconds);
-  useEffect(() => { restSecondsRef.current = restSeconds; }, [restSeconds]);
+  useEffect(() => {
+    sessionRef.current = session;
+    callbacksRef.current = { onSetLogged, onComplete };
+    restSecondsRef.current = restSeconds;
+  });
 
   const wakeLockRef = useRef(null);
   const silentAudioRef = useRef(null);
-  const restIntervalRef = useRef(null);
-  const exerciseIntervalRef = useRef(null);
 
-  // ── Rest timer ──────────────────────────────────────────────────────────────
-  useEffect(() => {
-    if (session.phase !== "resting") return;
-    restIntervalRef.current = setInterval(() => {
-      dispatch({ type: "REST_TICK" });
-    }, 1000);
-    return () => clearInterval(restIntervalRef.current);
-  }, [session.phase, session.restSecondsLeft === session.restTotalSeconds]);
+  // ── Public API ──────────────────────────────────────────────────────────────
+  const startWorkout = useCallback((exercises, setsDone) => {
+    dispatch({
+      type: "START_WORKOUT",
+      exercises: [...exercises],
+      setsDone,
+      restSeconds: restSecondsRef.current,
+      date: localDateStr(),
+      now: Date.now(),
+    });
+  }, []);
 
-  // Rest chimes
+  const completeSet = useCallback((reps) => {
+    const s = sessionRef.current;
+    if (s.phase !== "exercise") return;
+    callbacksRef.current.onSetLogged?.(s.exercises[s.exerciseIdx], s.setIdx, reps);
+    dispatch({ type: "COMPLETE_SET", restSeconds: restSecondsRef.current, now: Date.now() });
+  }, []);
+
+  const skipExercise = useCallback(() => {
+    vibrate([10, 40, 10]);
+    dispatch({ type: "SKIP_EXERCISE", now: Date.now() });
+  }, []);
+  const skipRest   = useCallback(() => dispatch({ type: "SKIP_REST", now: Date.now() }), []);
+  const endWorkout = useCallback(() => dispatch({ type: "END_WORKOUT" }), []);
+
+  // ── Persistence (resume after reload / app kill) ────────────────────────────
   useEffect(() => {
-    if (session.phase !== "resting") return;
-    if (session.restSecondsLeft === 3) playChime(660, 0.12);
-    if (session.restSecondsLeft === 0) playChime(880, 0.2);
+    if (isActive(session.phase)) saveStorage(SESSION_KEY, session);
+    else localStorage.removeItem(SESSION_KEY);
+    // Per-second countdown fields are derived from the *EndsAt timestamps, so
+    // only structural changes need to be written.
+  }, [session.phase, session.exerciseIdx, session.setIdx, session.restEndsAt, session.exerciseEndsAt, session.skipped]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ── Clock: one ticker for rest + timed holds ────────────────────────────────
+  const ticking = session.phase === "resting" || (session.phase === "exercise" && session.exerciseEndsAt !== null);
+  useEffect(() => {
+    if (!ticking) return;
+    const tick = () => dispatch({ type: "TICK", now: Date.now() });
+    const id = setInterval(tick, 250);
+    // Catch up immediately when the app returns to the foreground.
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, [ticking]);
+
+  // Rest warning chime
+  useEffect(() => {
+    if (session.phase === "resting" && session.restSecondsLeft === 3) playChime(660, 0.12);
   }, [session.restSecondsLeft, session.phase]);
 
-  // Chime + haptic when rest ends and exercise resumes
-  const prevPhase = useRef("idle");
+  // Chime + haptic on phase changes
+  const prevPhase = useRef(session.phase);
   useEffect(() => {
     if (prevPhase.current === "resting" && session.phase === "exercise") {
       playChime(880, 0.15);
       vibrate([30, 50, 30]);
+    } else if (prevPhase.current === "exercise" && session.phase === "resting") {
+      vibrate([15]);
     }
     prevPhase.current = session.phase;
   }, [session.phase]);
 
-  // ── Exercise countdown timer ────────────────────────────────────────────────
-  useEffect(() => {
-    if (session.phase !== "exercise" || session.exerciseSecondsLeft === null) {
-      clearInterval(exerciseIntervalRef.current);
-      return;
-    }
-    exerciseIntervalRef.current = setInterval(() => {
-      dispatch({ type: "EXERCISE_TICK" });
-    }, 1000);
-    return () => clearInterval(exerciseIntervalRef.current);
-  // Restart whenever we enter a new exercise or new set
-  }, [session.phase, session.exerciseIdx, session.setIdx]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Auto-complete when exercise timer reaches zero
+  // Auto-complete when a timed hold reaches zero
   useEffect(() => {
     if (session.phase !== "exercise" || session.exerciseSecondsLeft !== 0) return;
-    clearInterval(exerciseIntervalRef.current);
     playChime(880, 0.25);
     vibrate([40, 30, 40]);
-    dispatch({ type: "COMPLETE_SET" });
-  }, [session.exerciseSecondsLeft, session.phase]);
-
-  // Haptic on manual set completion
-  const prevSetIdx = useRef(0);
-  const prevExIdx = useRef(0);
-  useEffect(() => {
-    if (session.phase === "resting") {
-      if (session.setIdx !== prevSetIdx.current || session.exerciseIdx !== prevExIdx.current) {
-        vibrate([15]);
-      }
-    }
-    prevSetIdx.current = session.setIdx;
-    prevExIdx.current = session.exerciseIdx;
-  }, [session.phase, session.setIdx, session.exerciseIdx]);
+    completeSet();
+  }, [session.exerciseSecondsLeft, session.phase, completeSet]);
 
   // ── Screen Wake Lock ────────────────────────────────────────────────────────
-  const acquireWakeLock = useCallback(async () => {
-    if (!("wakeLock" in navigator)) return;
-    try {
-      wakeLockRef.current = await navigator.wakeLock.request("screen");
-    } catch (_) {}
-  }, []);
-
-  const releaseWakeLock = useCallback(async () => {
-    if (wakeLockRef.current) {
-      await wakeLockRef.current.release().catch(() => {});
-      wakeLockRef.current = null;
-    }
-  }, []);
-
+  const active = isActive(session.phase);
   useEffect(() => {
-    if (session.phase === "exercise" || session.phase === "resting") {
-      acquireWakeLock();
-    } else {
-      releaseWakeLock();
-    }
-  }, [session.phase, acquireWakeLock, releaseWakeLock]);
-
-  useEffect(() => {
-    const handler = () => {
-      if (document.visibilityState === "visible" &&
-          (session.phase === "exercise" || session.phase === "resting")) {
-        acquireWakeLock();
+    if (!active || !("wakeLock" in navigator)) return;
+    let cancelled = false;
+    const acquire = async () => {
+      try {
+        const lock = await navigator.wakeLock.request("screen");
+        if (cancelled) lock.release().catch(() => {});
+        else wakeLockRef.current = lock;
+      } catch {
+        // denied or unsupported — the workout still works
       }
     };
-    document.addEventListener("visibilitychange", handler);
-    return () => document.removeEventListener("visibilitychange", handler);
-  }, [session.phase, acquireWakeLock]);
+    const onVisible = () => { if (document.visibilityState === "visible") acquire(); };
+    acquire();
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      cancelled = true;
+      document.removeEventListener("visibilitychange", onVisible);
+      wakeLockRef.current?.release().catch(() => {});
+      wakeLockRef.current = null;
+    };
+  }, [active]);
 
   // ── Media Session (earphone buttons) ───────────────────────────────────────
   useEffect(() => {
-    if (!("mediaSession" in navigator)) return;
-
-    if (session.phase === "exercise" || session.phase === "resting") {
-      if (!silentAudioRef.current) {
-        const audio = new Audio(
-          "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA="
-        );
-        audio.loop = true;
-        audio.volume = 0.001;
-        audio.play().catch(() => {});
-        silentAudioRef.current = audio;
-      }
-      navigator.mediaSession.setActionHandler("nexttrack", () => dispatch({ type: "COMPLETE_SET" }));
-      navigator.mediaSession.setActionHandler("previoustrack", () => dispatch({ type: "SKIP_EXERCISE" }));
-    } else {
+    if (!active || !("mediaSession" in navigator)) return;
+    let audio = null;
+    try {
+      audio = new Audio(getSilenceUrl());
+      audio.loop = true;
+      audio.volume = 0.001;
+      audio.play()?.catch(() => {});
+      silentAudioRef.current = audio;
+    } catch {
+      // No audio — earphone buttons won't work, everything else does
+    }
+    navigator.mediaSession.setActionHandler("nexttrack", () => {
+      if (sessionRef.current.phase === "resting") skipRest();
+      else completeSet();
+    });
+    navigator.mediaSession.setActionHandler("previoustrack", skipExercise);
+    return () => {
       navigator.mediaSession.setActionHandler("nexttrack", null);
       navigator.mediaSession.setActionHandler("previoustrack", null);
-      if (silentAudioRef.current) {
-        silentAudioRef.current.pause();
-        silentAudioRef.current = null;
-      }
-    }
-  }, [session.phase]);
+      audio?.pause();
+      silentAudioRef.current = null;
+    };
+  }, [active, completeSet, skipExercise, skipRest]);
 
   // ── Completion callback ─────────────────────────────────────────────────────
   useEffect(() => {
-    if (session.phase === "done") onComplete(session);
+    if (session.phase === "done") callbacksRef.current.onComplete?.(session);
   }, [session.phase]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // ── Public API ──────────────────────────────────────────────────────────────
-  const startWorkout = useCallback((exercises) => {
-    dispatch({ type: "START_WORKOUT", exercises: [...exercises], restSeconds: restSecondsRef.current });
-  }, []);
-
-  const completeSet    = useCallback((reps) => dispatch({ type: "COMPLETE_SET", restSeconds: restSecondsRef.current, reps }), []);
-  const skipExercise   = useCallback(() => { vibrate([10, 40, 10]); dispatch({ type: "SKIP_EXERCISE", restSeconds: restSecondsRef.current }); }, []);
-  const skipRest       = useCallback(() => dispatch({ type: "SKIP_REST" }), []);
-  const endWorkout     = useCallback(() => dispatch({ type: "END_WORKOUT" }), []);
 
   return { session, startWorkout, completeSet, skipExercise, skipRest, endWorkout };
 }

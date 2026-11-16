@@ -1,8 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import { FiSend, FiX, FiTrash2 } from "react-icons/fi";
-import { PROGRESSION } from "../data/schedule";
+import { streamCoach, hasApiKey, describeCoachError, isAbortError } from "../utils/aiCoach";
+import { localDateStr } from "../utils/dates";
+import { getExercisesForDate, getLoggedDates } from "../utils/exercise";
+import { progressionForWeek } from "../utils/rotation";
 
-const API_KEY = import.meta.env.VITE_ANTHROPIC_API_KEY;
+const NO_KEY_MESSAGE = "No API key yet. Add your Anthropic API key in Settings → AI Coach to start chatting.";
 const STORAGE_KEY = "pt-coach-history";
 const MAX_HISTORY = 20;
 
@@ -15,9 +18,9 @@ const STARTERS = [
 
 // ── System prompt builder ──────────────────────────────────────────────────────
 
-function buildSystemPrompt({ prefs, missionDay, weekNumber, streak, dayData, dayExercises, completed, completedWorkoutDates, AILMENTS }) {
-  const todayStr = new Date().toISOString().split("T")[0];
-  const weekProg = PROGRESSION[Math.min(weekNumber, 3)];
+export function buildSystemPrompt({ prefs, missionDay, weekNumber, streak, dayData, dayExercises, completed, activities = [], AILMENTS }) {
+  const todayStr = localDateStr();
+  const weekProg = progressionForWeek(weekNumber);
 
   const ailmentLines = AILMENTS
     .filter(a => prefs.ailments.includes(a.key))
@@ -28,23 +31,19 @@ function buildSystemPrompt({ prefs, missionDay, weekNumber, streak, dayData, day
     ? "  Rest day."
     : dayExercises.map(ex => `  - ${ex.name} (${ex.sets}) — ${ex.notes}`).join("\n");
 
-  // Derive last 3 completed workout dates (excluding today)
-  const allDates = [...new Set(Object.keys(completed).map(k => k.split(":")[0]))]
-    .filter(d => d !== todayStr)
-    .sort()
-    .reverse()
-    .slice(0, 3);
-
-  const recentLines = allDates.length === 0
+  // Last 3 days with logged sets (excluding today)
+  const recentDates = getLoggedDates(completed).filter(d => d !== todayStr).slice(0, 3);
+  const recentLines = recentDates.length === 0
     ? "  No workouts logged yet."
-    : allDates.map(date => {
-        const exNames = [...new Set(
-          Object.keys(completed)
-            .filter(k => k.startsWith(date + ":") && completed[k])
-            .map(k => k.split(":")[1].replace(/-\d$/, ""))
-        )];
-        return `  - ${date}: ${exNames.join(", ")}`;
-      }).join("\n");
+    : recentDates.map(date => `  - ${date}: ${getExercisesForDate(completed, date).join(", ")}`).join("\n");
+
+  const todayDone = getExercisesForDate(completed, todayStr);
+
+  const activityLines = [...activities]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 5)
+    .map(a => `  - ${a.date}: ${a.label}${a.value ? ` ${a.value} ${a.unit}` : ""}${a.note ? ` (${a.note})` : ""}`)
+    .join("\n");
 
   return `You are a concise, practical military calisthenics coach inside PT Tracker — a low-impact bodyweight fitness app for adults.
 Keep every response to 2–4 sentences or a short bulleted list (max 5 items).
@@ -59,13 +58,18 @@ ${ailmentLines || "  None selected."}
 
 MISSION STATUS
 Day ${missionDay} · ${weekProg.label} — ${weekProg.sub}
-Streak: ${streak.current} day(s) | Best: ${streak.best} | Total workouts: ${streak.total}
+Streak: ${streak.current} active day(s) | Best: ${streak.best} | Total active days: ${streak.total}
 
 TODAY'S SCHEDULE — ${dayData?.day || "?"}: ${dayData?.focus || "Rest"}
 ${todayLines}
 
+Done so far today: ${todayDone.length ? todayDone.join(", ") : "nothing yet"}
+
 RECENT WORKOUTS (last 3)
-${recentLines}`;
+${recentLines}
+
+RECENT EXTRA ACTIVITIES (walks, runs, etc.)
+${activityLines || "  None logged."}`;
 }
 
 // ── Typing dots ───────────────────────────────────────────────────────────────
@@ -90,7 +94,7 @@ function TypingDots() {
 export default function CoachChat({
   isOpen, onClose,
   prefs, missionDay, weekNumber, streak,
-  dayData, dayExercises, completed, completedWorkoutDates,
+  dayData, dayExercises, completed, activities,
   AILMENTS,
 }) {
   const [messages, setMessages] = useState([]);
@@ -99,7 +103,6 @@ export default function CoachChat({
   const bottomRef = useRef(null);
   const inputRef = useRef(null);
   const abortRef = useRef(null);
-  const readerRef = useRef(null);
 
   // Load history on open
   useEffect(() => {
@@ -120,16 +123,14 @@ export default function CoachChat({
 
   // Persist on change
   useEffect(() => {
-    if (messages.length > 0) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-MAX_HISTORY)));
+    const real = messages.filter(m => !m.local && m.content);
+    if (real.length > 0) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(real.slice(-MAX_HISTORY)));
     }
   }, [messages]);
 
   function handleClose() {
-    if (loading) {
-      abortRef.current?.abort();
-      readerRef.current?.cancel().catch(() => {});
-    }
+    if (loading) abortRef.current?.abort();
     onClose();
   }
 
@@ -143,95 +144,50 @@ export default function CoachChat({
     if (!trimmed || loading) return;
     setInput("");
 
-    if (!API_KEY) {
-      setMessages(prev => [
-        ...prev,
-        { role: "user", content: trimmed },
-        { role: "assistant", content: "No API key configured. Add `VITE_ANTHROPIC_API_KEY` to your `.env` file and restart the dev server." },
-      ]);
+    const userMsg = { role: "user", content: trimmed };
+
+    if (!hasApiKey()) {
+      setMessages(prev => [...prev, userMsg, { role: "assistant", content: NO_KEY_MESSAGE, local: true }]);
       return;
     }
 
-    const userMsg = { role: "user", content: trimmed };
-    const placeholder = { role: "assistant", content: "" };
-    setMessages(prev => [...prev, userMsg, placeholder]);
+    // History sent to the API: real exchanges only (no local notices or empty turns).
+    const apiMessages = [...messages, userMsg]
+      .filter(m => !m.local && m.content)
+      .slice(-MAX_HISTORY)
+      .map(m => ({ role: m.role, content: m.content }));
+    // The API requires the first message to be from the user.
+    while (apiMessages.length && apiMessages[0].role !== "user") apiMessages.shift();
+
+    setMessages(prev => [...prev, userMsg, { role: "assistant", content: "" }]);
     setLoading(true);
 
     const controller = new AbortController();
     abortRef.current = controller;
 
-    const context = { prefs, missionDay, weekNumber, streak, dayData, dayExercises, completed, completedWorkoutDates, AILMENTS };
-    const systemPrompt = buildSystemPrompt(context);
-
-    // Build the API messages array (only prior messages, not the placeholder)
-    const apiMessages = [...messages, userMsg].map(m => ({ role: m.role, content: m.content }));
-
-    let accumulated = "";
+    const replaceLast = (msg) => setMessages(prev => [...prev.slice(0, -1), msg]);
 
     try {
-      const response = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        signal: controller.signal,
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": API_KEY,
-          "anthropic-version": "2023-06-01",
-          "anthropic-dangerous-direct-browser-access": "true",
-        },
-        body: JSON.stringify({
-          model: "claude-haiku-4-5-20251001",
-          max_tokens: 512,
-          stream: true,
-          system: systemPrompt,
-          messages: apiMessages,
-        }),
+      const system = buildSystemPrompt({
+        prefs, missionDay, weekNumber, streak, dayData, dayExercises,
+        completed, activities, AILMENTS,
       });
-
-      if (!response.ok) {
-        const err = await response.text().catch(() => response.statusText);
-        throw new Error(err);
-      }
-
-      const reader = response.body.getReader();
-      readerRef.current = reader;
-      const decoder = new TextDecoder();
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        const chunk = decoder.decode(value, { stream: true });
-        for (const line of chunk.split("\n")) {
-          if (!line.startsWith("data: ") || line === "data: [DONE]") continue;
-          try {
-            const parsed = JSON.parse(line.slice(6));
-            if (parsed.type === "content_block_delta" && parsed.delta?.type === "text_delta") {
-              accumulated += parsed.delta.text;
-              setMessages(prev => [
-                ...prev.slice(0, -1),
-                { role: "assistant", content: accumulated },
-              ]);
-            }
-          } catch {
-            // malformed SSE line — skip
-          }
-        }
-      }
+      await streamCoach({
+        system,
+        messages: apiMessages,
+        signal: controller.signal,
+        onText: (full) => replaceLast({ role: "assistant", content: full }),
+      });
     } catch (err) {
-      if (err.name === "AbortError") {
-        // Stream was cancelled — leave partial content as-is
+      if (isAbortError(err)) {
+        // Cancelled — keep any partial reply, drop an empty placeholder.
+        setMessages(prev => prev[prev.length - 1]?.content ? prev : prev.slice(0, -1));
       } else {
-        const errMsg = err.message?.includes("401")
-          ? "Invalid API key. Check your `VITE_ANTHROPIC_API_KEY` in `.env`."
-          : "Connection error. Try again in a moment.";
-        setMessages(prev => [
-          ...prev.slice(0, -1),
-          { role: "assistant", content: errMsg },
-        ]);
+        replaceLast({ role: "assistant", content: describeCoachError(err), local: true });
       }
     } finally {
       setLoading(false);
-      readerRef.current = null;
+      abortRef.current = null;
     }
   }
 
@@ -247,6 +203,7 @@ export default function CoachChat({
   return (
     <div
       onClick={handleClose}
+      role="dialog" aria-modal="true" aria-label="AI coach chat"
       style={{ position: "fixed", inset: 0, background: "#000000cc", zIndex: 100, display: "flex", alignItems: "flex-end", justifyContent: "center" }}
     >
       <div
@@ -266,17 +223,19 @@ export default function CoachChat({
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 18px 10px", borderBottom: "1px solid var(--border-subtle)", flexShrink: 0 }}>
           <div>
-            <div style={{ fontSize: 9, color: "#e85d26", letterSpacing: 3, textTransform: "uppercase" }}>AI Coach</div>
+            <div style={{ fontSize: 11, color: "var(--accent)", letterSpacing: 3, textTransform: "uppercase" }}>AI Coach</div>
             {prefs.name && <div style={{ fontSize: 11, color: "var(--muted)", marginTop: 2 }}>Hey, {prefs.name}</div>}
           </div>
           <div style={{ display: "flex", gap: 6 }}>
             {messages.length > 0 && (
               <button
+                aria-label="Clear chat history"
                 onClick={clearHistory}
                 style={{ background: "var(--surface3)", border: "1px solid var(--border2)", borderRadius: 8, width: 30, height: 30, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted3)" }}
               ><FiTrash2 size={13} /></button>
             )}
             <button
+              aria-label="Close chat"
               onClick={handleClose}
               style={{ background: "var(--surface3)", border: "1px solid var(--border2)", borderRadius: 8, width: 30, height: 30, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted3)", fontSize: 14 }}
             ><FiX size={14} /></button>
@@ -284,12 +243,12 @@ export default function CoachChat({
         </div>
 
         {/* Message list */}
-        <div style={{ flex: 1, overflowY: "auto", padding: "14px 16px", display: "flex", flexDirection: "column", gap: 10 }}>
+        <div aria-live="polite" style={{ flex: 1, overflowY: "auto", padding: "14px 16px", display: "flex", flexDirection: "column", gap: 10 }}>
 
           {/* Starter prompts */}
           {messages.length === 0 && (
             <div>
-              <div style={{ fontSize: 9, color: "var(--muted3)", letterSpacing: 2, textTransform: "uppercase", marginBottom: 10 }}>Suggested questions</div>
+              <div style={{ fontSize: 11, color: "var(--muted3)", letterSpacing: 2, textTransform: "uppercase", marginBottom: 10 }}>Suggested questions</div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 7 }}>
                 {STARTERS.map((s, i) => (
                   <button
@@ -308,18 +267,18 @@ export default function CoachChat({
           )}
 
           {/* Messages */}
-          {messages.map((msg, i) => (
+          {messages.filter(m => m.content).map((msg, i) => (
             <div key={i} style={{ display: "flex", justifyContent: msg.role === "user" ? "flex-end" : "flex-start" }}>
               <div style={{
                 maxWidth: "82%", padding: "10px 14px",
                 borderRadius: msg.role === "user" ? "18px 18px 4px 18px" : "18px 18px 18px 4px",
-                background: msg.role === "user" ? "#e85d26" : "var(--surface2)",
+                background: msg.role === "user" ? "var(--accent)" : "var(--surface2)",
                 color: msg.role === "user" ? "#fff" : "var(--text)",
                 border: msg.role === "user" ? "none" : "1px solid var(--border2)",
                 fontSize: 14, lineHeight: 1.55,
                 whiteSpace: "pre-wrap", wordBreak: "break-word",
               }}>
-                {msg.content || (msg.role === "assistant" && loading && i === messages.length - 1 ? null : msg.content)}
+                {msg.content}
               </div>
             </div>
           ))}
@@ -347,15 +306,17 @@ export default function CoachChat({
             onChange={e => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Ask your coach..."
+            aria-label="Message to coach"
             disabled={loading}
             style={{
               flex: 1, background: "var(--surface2)", border: "1px solid var(--border2)",
               borderRadius: 22, padding: "11px 16px",
               color: "var(--text)", fontSize: 14, fontFamily: "inherit",
-              outline: "none", opacity: loading ? 0.6 : 1,
+              opacity: loading ? 0.6 : 1,
             }}
           />
           <button
+            aria-label="Send message"
             onClick={() => sendMessage()}
             disabled={loading || !input.trim()}
             style={{

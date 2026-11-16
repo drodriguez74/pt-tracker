@@ -1,5 +1,5 @@
 import { CatIcon } from "../components/CatIcon";
-import { ALL_EXERCISES, categories, exerciseCategoryMap } from "../data/exercises";
+import { categories, exerciseCategoryMap } from "../data/exercises";
 
 const DIFFICULTY = {
   beginner:     { label: "Beginner",     color: "#22c55e" },
@@ -40,6 +40,7 @@ function CategoryGrid({ selectedCat, setSelectedCat }) {
         return (
           <button
             key={cat.key}
+            aria-pressed={active}
             onClick={() => setSelectedCat(cat.key)}
             style={{
               background: active ? cat.color + "18" : "var(--surface)",
@@ -47,7 +48,6 @@ function CategoryGrid({ selectedCat, setSelectedCat }) {
               borderRadius: 12, padding: "13px 12px",
               cursor: "pointer", textAlign: "left", fontFamily: "inherit",
               boxShadow: active ? `0 0 12px ${cat.color}22` : "none",
-              outline: "none",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
@@ -88,7 +88,7 @@ function ExerciseCard({ ex, catColor, warn, setDemoEx }) {
         border: `1px solid ${warn ? "#f59e0b44" : "var(--border)"}`,
         borderLeft: `3px solid ${accentColor}`,
         borderRadius: 11, padding: "12px 14px", marginBottom: 8,
-        cursor: "pointer", fontFamily: "inherit", outline: "none",
+        cursor: "pointer", fontFamily: "inherit",
       }}
     >
       {/* Name + difficulty badge */}
@@ -97,7 +97,7 @@ function ExerciseCard({ ex, catColor, warn, setDemoEx }) {
           {ex.name}
         </span>
         <span style={{
-          fontSize: 9, flexShrink: 0, textTransform: "uppercase", letterSpacing: 0.5,
+          fontSize: 11, flexShrink: 0, textTransform: "uppercase", letterSpacing: 0.5,
           background: d.color + "22", border: `1px solid ${d.color}44`,
           borderRadius: 4, padding: "2px 6px", color: d.color,
         }}>
@@ -122,13 +122,13 @@ function ExerciseCard({ ex, catColor, warn, setDemoEx }) {
             {ex.notes}
           </span>
         </div>
-        <span style={{ fontSize: 10, color: "var(--muted3)", flexShrink: 0, letterSpacing: 0.3 }}>
+        <span style={{ fontSize: 11, color: "var(--muted3)", flexShrink: 0, letterSpacing: 0.3 }}>
           How to →
         </span>
       </div>
 
       {warn && (
-        <div style={{ marginTop: 5, fontSize: 10, color: "#f59e0b", letterSpacing: 0.3 }}>
+        <div style={{ marginTop: 5, fontSize: 11, color: "#f59e0b", letterSpacing: 0.3 }}>
           ⚠ Modify if needed
         </div>
       )}
@@ -142,7 +142,7 @@ function SectionLabel({ icon, color, label, count }) {
   return (
     <div style={{
       display: "flex", alignItems: "center", gap: 7,
-      fontSize: 9, color: color || "var(--muted)",
+      fontSize: 11, color: color || "var(--muted)",
       letterSpacing: 3, textTransform: "uppercase",
       marginTop: 12, marginBottom: 8,
     }}>
@@ -197,13 +197,13 @@ export default function LibraryTab({
           const c = d.color || "var(--muted)";
           const label = d.key === "all" ? "All" : d.key.charAt(0).toUpperCase() + d.key.slice(1);
           return (
-            <button key={d.key} onClick={() => setDifficultyFilter(d.key)} style={{
+            <button key={d.key} aria-pressed={active} onClick={() => setDifficultyFilter(d.key)} style={{
               padding: "5px 12px", borderRadius: 20,
               border: `1px solid ${active ? c : "var(--border2)"}`,
               background: active ? c + "22" : "transparent",
               color: active ? c : "var(--muted3)",
-              fontSize: 10, letterSpacing: 0.5, fontFamily: "inherit",
-              cursor: "pointer", outline: "none",
+              fontSize: 11, letterSpacing: 0.5, fontFamily: "inherit",
+              cursor: "pointer",
             }}>
               {label}
             </button>
@@ -223,8 +223,18 @@ export default function LibraryTab({
           count={`${filteredExercises.length} exercises`}
         />
       ) : (
-        <div style={{ fontSize: 9, color: "var(--muted)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 12 }}>
+        <div style={{ fontSize: 11, color: "var(--muted)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 12 }}>
           {filteredExercises.length} result{filteredExercises.length !== 1 ? "s" : ""} for &ldquo;{search}&rdquo;
+        </div>
+      )}
+
+      {!search && activeCat?.libraryNote && (
+        <div role="note" style={{
+          fontSize: 12, color: "var(--muted)", lineHeight: 1.5, marginBottom: 12,
+          padding: "10px 12px", borderRadius: 10,
+          background: "var(--warn-surface)", border: "1px solid #f59e0b44",
+        }}>
+          {activeCat.libraryNote}
         </div>
       )}
 

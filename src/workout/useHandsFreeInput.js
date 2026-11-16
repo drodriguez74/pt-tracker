@@ -67,13 +67,13 @@ export function useHandsFreeInput({ phase, onCompleteSet, onSkipExercise, onSkip
       // Only auto-restart if voice is still enabled and workout is active
       if (voiceEnabledRef.current && ["exercise", "resting"].includes(phaseRef.current)) {
         setTimeout(() => {
-          try { r.start(); setVoiceActive(true); } catch (_) {}
+          try { r.start(); setVoiceActive(true); } catch { /* recognition not ready or already stopped */ }
         }, 250);
       }
     };
 
-    return () => { try { r.abort(); } catch (_) {} };
-  }, [voiceSupported, trigger]); // eslint-disable-line react-hooks/exhaustive-deps
+    return () => { try { r.abort(); } catch { /* recognition not ready or already stopped */ } };
+  }, [voiceSupported, trigger]);
 
   // Start / stop recognition based on voiceEnabled + phase
   useEffect(() => {
@@ -82,9 +82,9 @@ export function useHandsFreeInput({ phase, onCompleteSet, onSkipExercise, onSkip
     const inActivePhase = phase === "exercise" || phase === "resting";
     if (voiceEnabled && inActivePhase) {
       setMicError(null);
-      try { r.start(); setVoiceActive(true); } catch (_) {}
+      try { r.start(); setVoiceActive(true); } catch { /* recognition not ready or already stopped */ }
     } else {
-      try { r.abort(); } catch (_) {}
+      try { r.abort(); } catch { /* recognition not ready or already stopped */ }
       setVoiceActive(false);
     }
   }, [voiceEnabled, phase]);
@@ -139,7 +139,7 @@ export function useHandsFreeInput({ phase, onCompleteSet, onSkipExercise, onSkip
     try {
       const perm = await DeviceMotionEvent.requestPermission();
       if (perm === "granted") setupKnock();
-    } catch (_) {}
+    } catch { /* recognition not ready or already stopped */ }
   }, [setupKnock]);
 
   return {

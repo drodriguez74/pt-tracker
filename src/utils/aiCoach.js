@@ -1,28 +1,87 @@
-const MODEL = "claude-haiku-4-5-20251001";
+// The single place the coach model is chosen.
+export const COACH_MODEL = "claude-haiku-4-5-20251001";
 
-export async function askCoach(systemPrompt, userMessage, maxTokens = 300) {
-  const key = import.meta.env.VITE_ANTHROPIC_API_KEY;
-  if (!key) return null;
+// The key is entered in Settings and lives only in this browser's localStorage.
+// It is never read from build-time env vars, so it can't end up in the bundle.
+const API_KEY_STORAGE = "pt-api-key";
+
+export function getApiKey() {
   try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": key,
-        "anthropic-version": "2023-06-01",
-        "anthropic-dangerous-direct-browser-access": "true",
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        max_tokens: maxTokens,
-        system: systemPrompt,
-        messages: [{ role: "user", content: userMessage }],
-      }),
+    return localStorage.getItem(API_KEY_STORAGE) || "";
+  } catch {
+    return "";
+  }
+}
+
+export function setApiKey(key) {
+  const trimmed = (key || "").trim();
+  if (trimmed) localStorage.setItem(API_KEY_STORAGE, trimmed);
+  else localStorage.removeItem(API_KEY_STORAGE);
+}
+
+export function hasApiKey() {
+  return getApiKey().length > 0;
+}
+
+// The SDK is loaded on first use so it stays out of the initial bundle.
+let Anthropic = null;
+
+async function getClient() {
+  const apiKey = getApiKey();
+  if (!apiKey) return null;
+  if (!Anthropic) Anthropic = (await import("@anthropic-ai/sdk")).default;
+  // Direct browser access is intentional: this is a single-user app and the
+  // key is the user's own, supplied at runtime.
+  return new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
+}
+
+function textOf(message) {
+  return message.content.filter(b => b.type === "text").map(b => b.text).join("");
+}
+
+/** User-facing message for a failed coach request. */
+export function describeCoachError(error) {
+  if (!Anthropic) return "Couldn't load the coach. Check your connection and try again.";
+  if (error instanceof Anthropic.AuthenticationError) return "Invalid API key. Update it in Settings → AI Coach.";
+  if (error instanceof Anthropic.RateLimitError) return "Rate limited. Try again in a moment.";
+  if (error instanceof Anthropic.APIConnectionError) return "Connection error. Check your network and try again.";
+  if (error instanceof Anthropic.APIError) return `The coach is unavailable right now (error ${error.status ?? "unknown"}).`;
+  return "Something went wrong. Try again in a moment.";
+}
+
+/** One-shot question. Resolves to the reply text, or null if unavailable. */
+export async function askCoach(systemPrompt, userMessage, maxTokens = 300) {
+  try {
+    const client = await getClient();
+    if (!client) return null;
+    const message = await client.messages.create({
+      model: COACH_MODEL,
+      max_tokens: maxTokens,
+      system: systemPrompt,
+      messages: [{ role: "user", content: userMessage }],
     });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data.content?.[0]?.text ?? null;
+    return textOf(message) || null;
   } catch {
     return null;
   }
+}
+
+/**
+ * Streaming chat. Calls onText(fullTextSoFar) as text arrives and resolves to
+ * the final text. Throws on failure; aborting via `signal` throws
+ * Anthropic.APIUserAbortError.
+ */
+export async function streamCoach({ system, messages, maxTokens = 512, signal, onText }) {
+  const client = await getClient();
+  if (!client) throw new Error("No API key configured.");
+  const stream = client.messages.stream(
+    { model: COACH_MODEL, max_tokens: maxTokens, system, messages },
+    { signal },
+  );
+  stream.on("text", (_delta, snapshot) => onText?.(snapshot));
+  return textOf(await stream.finalMessage());
+}
+
+export function isAbortError(error) {
+  return (Anthropic && error instanceof Anthropic.APIUserAbortError) || error?.name === "AbortError";
 }

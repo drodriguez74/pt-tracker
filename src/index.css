@@ -6,6 +6,7 @@
 
 /* ── Dark mode (default) ─────────────────────────────────────────────────── */
 :root {
+  --accent:          #e85d26;
   --bg:              #080808;
   --header-bg:       #0d0d0d;
   --surface0:        #111111;
@@ -86,6 +87,23 @@
 body {
   background: var(--bg);
   font-family: 'Barlow Condensed', sans-serif;
+}
+
+/* Visible keyboard focus everywhere; no ring for mouse/touch. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 ::-webkit-scrollbar {

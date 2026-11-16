@@ -1,20 +1,7 @@
 import { useState, useRef, useCallback } from "react";
 import { useHandsFreeInput } from "./useHandsFreeInput";
+import { getExerciseSeconds, parseTargetReps, getSetCount } from "../utils/exercise";
 
-const TOTAL_SETS = 3;
-
-function getExerciseSeconds(ex) {
-  if (!ex?.sets) return null;
-  if (ex.sets.includes("/side") || ex.sets.includes("/dir")) return null;
-  const match = ex.sets.match(/x(\d+)s/);
-  return match ? parseInt(match[1], 10) : null;
-}
-
-function parseTargetReps(sets) {
-  if (!sets || /x\d+s/.test(sets)) return null; // timed exercise — no rep count
-  const m = sets.match(/x(\d+)/);
-  return m ? parseInt(m[1], 10) : null;
-}
 
 // ─── Rep Counter ──────────────────────────────────────────────────────────────
 
@@ -22,7 +9,8 @@ function RepCounter({ targetReps, onConfirm }) {
   const [count, setCount] = useState(targetReps);
   return (
     <div
-      onClick={() => onConfirm(count)}
+      onClick={() => onConfirm(targetReps)}
+      role="dialog" aria-modal="true" aria-label="Reps completed"
       style={{
         position: "fixed", inset: 0, background: "#000000cc", zIndex: 300,
         display: "flex", alignItems: "center", justifyContent: "center", padding: 24,
@@ -36,12 +24,13 @@ function RepCounter({ targetReps, onConfirm }) {
           width: "100%", maxWidth: 300, textAlign: "center",
         }}
       >
-        <div style={{ fontSize: 9, letterSpacing: 3, color: "var(--muted3)", textTransform: "uppercase", marginBottom: 20 }}>
+        <div style={{ fontSize: 11, letterSpacing: 3, color: "var(--muted3)", textTransform: "uppercase", marginBottom: 20 }}>
           Reps completed
         </div>
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 24, marginBottom: 28 }}>
           <button
+            aria-label="One fewer rep"
             onClick={() => setCount(c => Math.max(1, c - 1))}
             style={{
               width: 52, height: 52, borderRadius: "50%", flexShrink: 0,
@@ -51,13 +40,14 @@ function RepCounter({ targetReps, onConfirm }) {
           >−</button>
 
           <div>
-            <div style={{ fontSize: 72, fontWeight: 900, lineHeight: 1, color: "var(--text)" }}>{count}</div>
+            <div aria-live="polite" style={{ fontSize: 72, fontWeight: 900, lineHeight: 1, color: "var(--text)" }}>{count}</div>
             {count !== targetReps && (
-              <div style={{ fontSize: 10, color: "var(--muted3)", marginTop: 4 }}>target {targetReps}</div>
+              <div style={{ fontSize: 11, color: "var(--muted3)", marginTop: 4 }}>target {targetReps}</div>
             )}
           </div>
 
           <button
+            aria-label="One more rep"
             onClick={() => setCount(c => c + 1)}
             style={{
               width: 52, height: 52, borderRadius: "50%", flexShrink: 0,
@@ -71,7 +61,7 @@ function RepCounter({ targetReps, onConfirm }) {
           onClick={() => onConfirm(count)}
           style={{
             width: "100%", padding: "18px", borderRadius: 14,
-            border: "none", background: "#e85d26",
+            border: "none", background: "var(--accent)",
             color: "#fff", fontSize: 16, fontWeight: "bold",
             fontFamily: "inherit", cursor: "pointer", letterSpacing: 0.5,
           }}
@@ -156,7 +146,7 @@ function ExerciseTimer({ secondsLeft, total }) {
         <div style={{ fontSize: 22, fontWeight: "bold", color: urgent ? "#ef4444" : "var(--text)", lineHeight: 1, transition: "color 0.3s" }}>
           {secondsLeft}
         </div>
-        <div style={{ fontSize: 9, color: "var(--muted)", letterSpacing: 1 }}>sec</div>
+        <div style={{ fontSize: 11, color: "var(--muted)", letterSpacing: 1 }}>sec</div>
       </div>
     </div>
   );
@@ -176,7 +166,7 @@ function RestScreen({ secondsLeft, totalSeconds, onSkip, nextExercise, nextSet }
       alignItems: "center", justifyContent: "center", padding: "0 28px",
     }}>
       <div style={{
-        fontSize: 9, letterSpacing: 4, color: "var(--muted)",
+        fontSize: 11, letterSpacing: 4, color: "var(--muted)",
         textTransform: "uppercase", marginBottom: 28,
       }}>
         Rest
@@ -193,7 +183,7 @@ function RestScreen({ secondsLeft, totalSeconds, onSkip, nextExercise, nextSet }
           <circle cx="98" cy="98" r={r} fill="none" stroke="var(--border2)" strokeWidth="6" />
           <circle
             cx="98" cy="98" r={r} fill="none"
-            stroke={urgent ? "#ef4444" : "#e85d26"} strokeWidth="6"
+            stroke={urgent ? "#ef4444" : "var(--accent)"} strokeWidth="6"
             strokeDasharray={`${circ}`}
             strokeDashoffset={`${circ * (1 - pct / 100)}`}
             strokeLinecap="round"
@@ -221,14 +211,14 @@ function RestScreen({ secondsLeft, totalSeconds, onSkip, nextExercise, nextSet }
           textAlign: "center", marginBottom: 28,
           animation: "fadeUp 0.4s ease",
         }}>
-          <div style={{ fontSize: 9, color: "var(--muted3)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 6 }}>
+          <div style={{ fontSize: 11, color: "var(--muted3)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 6 }}>
             Next up
           </div>
           <div style={{ fontSize: 18, fontWeight: "bold", color: "var(--text)", marginBottom: 4 }}>
             {nextExercise.name}
           </div>
           <div style={{ fontSize: 11, color: "var(--muted)" }}>
-            Set {nextSet + 1} of {TOTAL_SETS} · {nextExercise.sets}
+            Set {nextSet + 1} of {getSetCount(nextExercise)} · {nextExercise.sets}
           </div>
         </div>
       )}
@@ -251,8 +241,10 @@ function DoneScreen({ session, onClose, onViewDemo }) {
   const elapsed = session.startedAt
     ? Math.round((Date.now() - session.startedAt) / 60000)
     : 0;
-  const completedExercises = session.exercises.filter(ex => !session.skipped.includes(ex.name));
-  const totalSets = completedExercises.length * TOTAL_SETS;
+  const completedExercises = session.exercises.filter(
+    (ex, i) => !session.skipped.includes(ex.name) && (session.setsDone[i] ?? 0) > 0
+  );
+  const totalSets = session.setsDone.reduce((sum, n) => sum + n, 0);
 
   return (
     <div style={{
@@ -261,7 +253,7 @@ function DoneScreen({ session, onClose, onViewDemo }) {
       <div style={{ fontSize: 56, marginBottom: 10, animation: "fadeUp 0.5s ease" }}>🎖️</div>
 
       <div style={{
-        fontSize: 10, letterSpacing: 4, color: "#4ade80",
+        fontSize: 11, letterSpacing: 4, color: "#4ade80",
         textTransform: "uppercase", marginBottom: 8,
         animation: "fadeUp 0.5s 0.1s ease both",
       }}>
@@ -292,14 +284,14 @@ function DoneScreen({ session, onClose, onViewDemo }) {
             borderRadius: 12, padding: "14px 8px", textAlign: "center",
           }}>
             <div style={{ fontSize: 26, fontWeight: 900, color: s.color, lineHeight: 1 }}>{s.value}</div>
-            <div style={{ fontSize: 9, color: "var(--muted)", letterSpacing: 1, marginTop: 5, textTransform: "uppercase" }}>{s.label}</div>
+            <div style={{ fontSize: 11, color: "var(--muted)", letterSpacing: 1, marginTop: 5, textTransform: "uppercase" }}>{s.label}</div>
           </div>
         ))}
       </div>
 
       {/* Exercise list */}
       <div style={{ width: "100%", textAlign: "left", marginBottom: 24, animation: "fadeUp 0.5s 0.25s ease both" }}>
-        <div style={{ fontSize: 9, color: "var(--muted3)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 10 }}>
+        <div style={{ fontSize: 11, color: "var(--muted3)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 10 }}>
           Exercises Completed
         </div>
         {completedExercises.map((ex, i) => (
@@ -332,7 +324,7 @@ function DoneScreen({ session, onClose, onViewDemo }) {
         onClick={onClose}
         style={{
           width: "100%", padding: "18px",
-          borderRadius: 14, border: "none", background: "#e85d26",
+          borderRadius: 14, border: "none", background: "var(--accent)",
           color: "#fff", fontSize: 16, fontWeight: "bold",
           fontFamily: "inherit", cursor: "pointer", letterSpacing: 1,
         }}
@@ -358,8 +350,12 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
   const targetReps = parseTargetReps(ex?.sets);
 
   const accentColor = dayData?.color || "#e85d26";
-  const isLastSet = session.setIdx === TOTAL_SETS - 1;
-  const isLastExercise = session.exerciseIdx === session.exercises.length - 1;
+  const setCount = getSetCount(ex);
+  const isLastSet = session.setIdx >= setCount - 1;
+  // Last exercise = nothing after this one still has sets to do
+  const isLastExercise = !session.exercises.some(
+    (e, i) => i > session.exerciseIdx && (session.setsDone[i] ?? 0) < getSetCount(e)
+  );
 
   // Voice/knock path: auto-log target reps without showing the overlay
   const completeSetHandsFree = useCallback(() => {
@@ -410,6 +406,7 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
       }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
           <button
+            aria-label={session.phase === "done" ? "Close" : "End workout"}
             onClick={() => session.phase === "done" ? onEnd() : setConfirmExit(true)}
             style={{
               background: "none", border: "none", color: "var(--muted)",
@@ -443,7 +440,7 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
                 background: "#4ade8018", border: "1px solid #4ade8044",
               }}>
                 <span style={{ fontSize: 11 }}>✊</span>
-                <span style={{ fontSize: 9, letterSpacing: 1.5, textTransform: "uppercase", color: "#4ade80" }}>double-knock</span>
+                <span style={{ fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase", color: "#4ade80" }}>double-knock</span>
               </div>
             )}
             {knockNeedsPermission && (
@@ -453,8 +450,8 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
                   display: "flex", alignItems: "center", gap: 5,
                   padding: "4px 10px", borderRadius: 20,
                   background: "#e85d2618", border: "1px solid #e85d2644",
-                  fontSize: 9, letterSpacing: 1.5, textTransform: "uppercase",
-                  color: "#e85d26", cursor: "pointer", fontFamily: "inherit",
+                  fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase",
+                  color: "var(--accent)", cursor: "pointer", fontFamily: "inherit",
                 }}
               >
                 ✊ enable tap
@@ -475,7 +472,7 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
               >
                 <span style={{ fontSize: 11 }}>{micError === "blocked" ? "🚫" : "🎙"}</span>
                 <span style={{
-                  fontSize: 9, letterSpacing: 1.5, textTransform: "uppercase",
+                  fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase",
                   color: micError === "blocked" ? "#ef4444" : voiceEnabled ? "#4ade80" : "var(--muted3)",
                 }}>
                   {micError === "blocked" ? "blocked" : voiceEnabled ? (voiceActive ? "listening" : "starting…") : "voice off"}
@@ -514,7 +511,7 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
             {ex?.caution?.length > 0 && (
               <div style={{
                 display: "inline-block", margin: "0 auto 16px",
-                fontSize: 9, letterSpacing: 1, textTransform: "uppercase",
+                fontSize: 11, letterSpacing: 1, textTransform: "uppercase",
                 background: "#f59e0b22", border: "1px solid #f59e0b55",
                 borderRadius: 6, padding: "3px 10px", color: "#f59e0b",
               }}>
@@ -524,7 +521,7 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
 
             {/* Exercise counter */}
             <div style={{
-              fontSize: 10, letterSpacing: 3, color: "var(--muted)",
+              fontSize: 11, letterSpacing: 3, color: "var(--muted)",
               textTransform: "uppercase", marginBottom: 14,
             }}>
               Exercise {session.exerciseIdx + 1} of {session.exercises.length}
@@ -540,8 +537,8 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
               </div>
               {onViewDemo && ex && (
                 <button
-                  onTouchEnd={e => { e.stopPropagation(); onViewDemo(ex); }}
                   onClick={e => { e.stopPropagation(); onViewDemo(ex); }}
+                  aria-label={`How to do ${ex.name}`}
                   style={{
                     width: 32, height: 32, borderRadius: "50%", flexShrink: 0,
                     border: "1px solid var(--border2)", background: "var(--surface2)",
@@ -566,7 +563,7 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
             {/* Set progress dots */}
             <SetDots
               completedCount={session.setIdx}
-              total={TOTAL_SETS}
+              total={setCount}
               color={accentColor}
             />
 
@@ -579,7 +576,7 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
                   <span style={{ color: "var(--text)", fontWeight: "bold", fontSize: 14 }}>
                     {session.setIdx + 1}
                   </span>{" "}
-                  of {TOTAL_SETS} · hold until zero
+                  of {setCount} · hold until zero
                 </div>
               </>
             ) : (
@@ -588,14 +585,14 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
                 <span style={{ color: "var(--text)", fontWeight: "bold", fontSize: 18 }}>
                   {session.setIdx + 1}
                 </span>{" "}
-                of {TOTAL_SETS}
+                of {setCount}
               </div>
             )}
           </div>
 
           {/* Swipe hint */}
           <div style={{
-            textAlign: "center", fontSize: 9, color: "var(--muted3)",
+            textAlign: "center", fontSize: 11, color: "var(--muted3)",
             letterSpacing: 1, marginBottom: 14,
           }}>
             ← skip · complete →
@@ -625,7 +622,7 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
               ? (isLastSet && isLastExercise ? "Finish Workout" : "Done Early →")
               : isLastSet
                 ? isLastExercise ? "Finish Workout" : "Done — Next Exercise →"
-                : `Complete Set ${session.setIdx + 1} of ${TOTAL_SETS}`}
+                : `Complete Set ${session.setIdx + 1} of ${setCount}`}
           </button>
 
           {/* Skip */}
@@ -658,7 +655,7 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
           transform: "translate(-50%, -50%)",
           background: "#000000dd", backdropFilter: "blur(8px)",
           border: "1px solid #e85d2666",
-          color: "#e85d26", padding: "14px 28px",
+          color: "var(--accent)", padding: "14px 28px",
           borderRadius: 14, fontSize: 18, fontWeight: 900,
           letterSpacing: 1, pointerEvents: "none",
           zIndex: 10, animation: "fadeUp 0.2s ease",
@@ -672,6 +669,7 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
       {confirmExit && (
         <div
           onClick={() => setConfirmExit(false)}
+          role="dialog" aria-modal="true" aria-label="End workout?"
           style={{
             position: "fixed", inset: 0, background: "#000000bb",
             zIndex: 300, display: "flex", alignItems: "center",
@@ -688,7 +686,7 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
           >
             <div style={{ fontSize: 18, fontWeight: "bold", marginBottom: 8 }}>End workout?</div>
             <div style={{ fontSize: 13, color: "var(--muted)", marginBottom: 24 }}>
-              Your progress so far will be saved.
+              Sets you've completed are already saved. You can pick up where you left off later today.
             </div>
             <div style={{ display: "flex", gap: 10 }}>
               <button
@@ -705,7 +703,7 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
                 onClick={onEnd}
                 style={{
                   flex: 1, padding: "14px", borderRadius: 10,
-                  border: "none", background: "#e85d26",
+                  border: "none", background: "var(--accent)",
                   color: "#fff", fontSize: 14, fontWeight: "bold",
                   fontFamily: "inherit", cursor: "pointer",
                 }}
