@@ -73,8 +73,8 @@ function loadSavedSession() {
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 
 /**
- * @param onSetLogged (exercise, setIdx, reps) — called the moment a set is completed,
- *                    so progress survives ending early, reloads, and app kills.
+ * @param onSetLogged (exercise, setIdx, reps, date) — called the moment a set is completed,
+ *                    with the day the session started, so progress survives ending early, reloads, and app kills.
  * @param onComplete  (session) — called once when the workout reaches "done".
  */
 export function useWorkoutSession({ onSetLogged, onComplete, restSeconds = 60 }) {
@@ -109,7 +109,7 @@ export function useWorkoutSession({ onSetLogged, onComplete, restSeconds = 60 })
   const completeSet = useCallback((reps) => {
     const s = sessionRef.current;
     if (s.phase !== "exercise") return;
-    callbacksRef.current.onSetLogged?.(s.exercises[s.exerciseIdx], s.setIdx, reps);
+    callbacksRef.current.onSetLogged?.(s.exercises[s.exerciseIdx], s.setIdx, reps, s.date);
     dispatch({ type: "COMPLETE_SET", restSeconds: restSecondsRef.current, now: Date.now() });
   }, []);
 

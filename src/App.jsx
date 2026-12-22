@@ -111,22 +111,23 @@ export default function App() {
 
   // Each set is saved the moment it's completed, so ending early, reloading,
   // or the OS killing the app never loses progress.
-  const handleSetLogged = useCallback((ex, setIdx, reps) => {
-    setCompleted(p => ({ ...p, [setKey(localDateStr(), ex.name, setIdx)]: reps ?? true }));
+  // A workout belongs to the day it started, even if it runs past midnight.
+  const handleSetLogged = useCallback((ex, setIdx, reps, date) => {
+    setCompleted(p => ({ ...p, [setKey(date ?? localDateStr(), ex.name, setIdx)]: reps ?? true }));
   }, [setCompleted]);
 
   const handleWorkoutComplete = useCallback((finished) => {
     if (!finished.setsDone.some(n => n > 0)) return;
-    const today = localDateStr();
+    const date = finished.date ?? localDateStr();
     if (finished.exercises.every(e => e.gentle)) {
       // A gentle session keeps the streak alive but is not a mission workout.
       const minutes = Math.max(1, Math.round((Date.now() - finished.startedAt) / 60000));
       setActivities(prev => [{
-        id: Date.now().toString(), date: today, type: "stretch", emoji: "🧘",
+        id: Date.now().toString(), date, type: "stretch", emoji: "🧘",
         label: finished.label || "Gentle session", value: String(minutes), unit: "min", note: "",
       }, ...prev]);
     } else {
-      markWorkoutDate(today);
+      markWorkoutDate(date);
     }
   }, [markWorkoutDate, setActivities]);
 

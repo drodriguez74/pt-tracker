@@ -99,7 +99,7 @@ See [AI Setup](#ai-setup) below to enable these features.
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 24 (see `.nvmrc`)
 - npm 9+
 
 ### Install & run
@@ -138,7 +138,7 @@ All AI features degrade gracefully — if no key is set, they simply don't appea
 All data lives in the browser's `localStorage`. **Settings → Data** has:
 
 - **Export backup** — downloads `pt-tracker-backup-YYYY-MM-DD.json` with all history, preferences, and caches (not the API key)
-- **Import backup…** — replaces everything on the device with a backup file, after a confirmation
+- **Import backup…** — replaces everything on the device with a backup file, after a confirmation. Damaged or unsupported files are rejected before anything changes, and a failed write restores the previous data
 
 Use it to move between devices or as insurance against cleared browser data.
 
@@ -151,6 +151,7 @@ npm run dev     # dev server
 npm test        # unit + integration tests (Vitest)
 npm run lint    # ESLint
 npm run build   # production build
+npm run verify  # lint, test and build
 ```
 
 `scripts/qa-tap-through.mjs` is a real-browser smoke test (headless Chrome, touch emulation) that taps through every screen and checks the page stays responsive — see the header of the file for how to run it. Run it before deploying; it catches browser-only failures the unit tests can't.
@@ -241,6 +242,7 @@ pt-tracker/
 │   ├── index.css                   # CSS variables (theme, --accent), focus styles, keyframes
 │   ├── components/
 │   │   ├── CoachChat.jsx           # AI Coach chat sheet
+│   │   ├── ErrorBoundary.jsx       # Crash screen with backup export
 │   │   ├── ExerciseDemoModal.jsx   # Exercise demo + AI form tips
 │   │   ├── Onboarding.jsx          # First-run flow
 │   │   ├── Toast.jsx               # Streak notification toast
@@ -256,6 +258,7 @@ pt-tracker/
 │   ├── tabs/                       # Library, Schedule, Progress, Settings
 │   ├── utils/
 │   │   ├── aiCoach.js              # Anthropic client: API key, one-shot + streaming
+│   │   ├── backupSchema.js         # Shape checks for imported backups
 │   │   ├── dates.js                # Local-date helpers (the only place dates are formatted)
 │   │   ├── exercise.js             # Set parsing, progression, completed-set log helpers
 │   │   ├── rotation.js             # Weekly exercise rotation + gym mode

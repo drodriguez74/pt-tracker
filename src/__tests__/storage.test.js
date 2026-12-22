@@ -27,7 +27,8 @@ describe("backup", () => {
 
   it("round-trips, replacing existing data but keeping the API key", () => {
     localStorage.setItem("pt-completed", '{"old":true}');
-    localStorage.setItem("pt-activities", "[1]");
+    const activities = '[{"id":"1","date":"2026-11-12","type":"walk","label":"Walk"}]';
+    localStorage.setItem("pt-activities", activities);
     const backup = JSON.parse(JSON.stringify(exportData()));
 
     localStorage.setItem("pt-completed", '{"newer":true}');
@@ -37,7 +38,7 @@ describe("backup", () => {
 
     importData(backup);
     expect(localStorage.getItem("pt-completed")).toBe('{"old":true}');
-    expect(localStorage.getItem("pt-activities")).toBe("[1]");
+    expect(localStorage.getItem("pt-activities")).toBe(activities);
     expect(localStorage.getItem("pt-coach-history")).toBeNull();
     expect(localStorage.getItem("pt-api-key")).toBe("sk-ant-secret");
     expect(localStorage.getItem("unrelated")).toBe("x");
