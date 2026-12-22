@@ -89,7 +89,7 @@ describe("form tip cache", () => {
 describe("weekly summary cache", () => {
   const tab = (ailments) => (
     <ProgressTab
-      streak={{ current: 1, best: 1, total: 1 }} workoutsCompleted={1} missionDay={1} weekNumber={0}
+      streak={{ current: 1, best: 1, total: 1 }} workoutsCompleted={1} missionActiveDays={1} missionDay={1} weekNumber={0}
       completedWorkoutDates={["2026-11-12"]} completed={{}} activities={[]} activeAilments={[]}
       prefs={{ ailments }} restartMission={() => {}} setActiveTab={() => {}}
     />
