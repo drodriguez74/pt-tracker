@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AILMENTS } from "../data/exercises";
 import { AGE_RANGES, GYM_TYPES } from "../data/schedule";
 import { getApiKey, setApiKey } from "../utils/aiCoach";
-import { localDateStr } from "../utils/dates";
-import { exportData, importData, validateBackup } from "../utils/storage";
+import { downloadBackup, importData, validateBackup } from "../utils/storage";
 
 function SectionHeader({ label }) {
   return (
@@ -119,13 +118,7 @@ function DataSection() {
   const [status, setStatus] = useState(null);   // { ok, text }
 
   function handleExport() {
-    const blob = new Blob([JSON.stringify(exportData(), null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `pt-tracker-backup-${localDateStr()}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadBackup();
     setStatus({ ok: true, text: "Backup downloaded." });
   }
 
@@ -145,7 +138,13 @@ function DataSection() {
   }
 
   function confirmImport() {
-    importData(pending.backup);
+    try {
+      importData(pending.backup);
+    } catch (err) {
+      setPending(null);
+      setStatus({ ok: false, text: err.message });
+      return;
+    }
     window.location.reload(); // re-read everything from storage
   }
 

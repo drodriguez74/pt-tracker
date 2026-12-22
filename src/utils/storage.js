@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { addDays, localDateStr } from "./dates";
+import { isValidEntry } from "./backupSchema";
 
 export function loadStorage(key, fallback) {
   try {
@@ -31,6 +32,7 @@ export function usePersistentState(key, fallback, migrate) {
 // ── Backup / restore ──────────────────────────────────────────────────────────
 
 const PREFIX = "pt-";
+const BACKUP_VERSION = 1;
 // Never exported: the API key is a secret, the session is transient.
 const EXCLUDED = new Set(["pt-api-key", "pt-session"]);
 
@@ -40,7 +42,18 @@ export function exportData() {
     const key = localStorage.key(i);
     if (key.startsWith(PREFIX) && !EXCLUDED.has(key)) data[key] = localStorage.getItem(key);
   }
-  return { app: "pt-tracker", version: 1, exportedAt: new Date().toISOString(), data };
+  return { app: "pt-tracker", version: BACKUP_VERSION, exportedAt: new Date().toISOString(), data };
+}
+
+/** Saves a backup file through the browser's download flow. */
+export function downloadBackup() {
+  const blob = new Blob([JSON.stringify(exportData(), null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `pt-tracker-backup-${localDateStr()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 /** Validates a backup object; returns the number of keys or throws. */
@@ -52,20 +65,41 @@ export function validateBackup(backup) {
   if (!entries.every(([k, v]) => k.startsWith(PREFIX) && typeof v === "string")) {
     throw new Error("Backup file is malformed.");
   }
+  if (backup.version !== BACKUP_VERSION) {
+    throw new Error("This backup's format version isn't supported by this app.");
+  }
+  const damaged = entries.find(([k, v]) => !EXCLUDED.has(k) && !isValidEntry(k, v));
+  if (damaged) throw new Error(`Backup file is damaged (${damaged[0]}). Nothing was changed.`);
   return entries.length;
 }
 
-/** Replaces all app data (except the API key) with the backup's contents. */
-export function importData(backup) {
-  validateBackup(backup);
-  const stale = [];
+/** Every app key except the API key, which import never touches. */
+function replaceableKeys() {
+  const keys = [];
   for (let i = 0; i < localStorage.length; i++) {
     const key = localStorage.key(i);
-    if (key.startsWith(PREFIX) && key !== "pt-api-key") stale.push(key);
+    if (key.startsWith(PREFIX) && key !== "pt-api-key") keys.push(key);
   }
-  stale.forEach(k => localStorage.removeItem(k));
-  for (const [k, v] of Object.entries(backup.data)) {
-    if (!EXCLUDED.has(k)) localStorage.setItem(k, v);
+  return keys;
+}
+
+function replaceAll(entries) {
+  replaceableKeys().forEach(k => localStorage.removeItem(k));
+  for (const [k, v] of entries) localStorage.setItem(k, v);
+}
+
+/**
+ * Replaces all app data (except the API key) with the backup's contents.
+ * If writing fails, the previous data is put back.
+ */
+export function importData(backup) {
+  validateBackup(backup);
+  const previous = replaceableKeys().map(k => [k, localStorage.getItem(k)]);
+  try {
+    replaceAll(Object.entries(backup.data).filter(([k]) => !EXCLUDED.has(k)));
+  } catch {
+    replaceAll(previous);
+    throw new Error("Couldn't save the backup on this device. Your data is unchanged.");
   }
 }
 

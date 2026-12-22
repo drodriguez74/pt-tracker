@@ -125,7 +125,8 @@ export default function ExerciseDemoModal({ demoEx, setDemoEx, prefs, AILMENTS }
         )}
 
         {/* AI personalized tips */}
-        <AiFormTips demoEx={demoEx} prefs={prefs} AILMENTS={AILMENTS} />
+        {/* key: a fresh instance per exercise, so tips never carry over */}
+        <AiFormTips key={demoEx.name} demoEx={demoEx} prefs={prefs} AILMENTS={AILMENTS} />
 
         {/* Steps */}
         {demo?.steps.map((step, i) => (
