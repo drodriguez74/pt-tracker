@@ -13,6 +13,8 @@ import App from "../App";
 import ErrorBoundary from "../components/ErrorBoundary";
 import ExerciseDemoModal from "../components/ExerciseDemoModal";
 import { AILMENTS, findExercise } from "../data/exercises";
+import { calcStreak } from "../data/schedule";
+import { buildDayExercises } from "../utils/rotation";
 
 const click = (name) => fireEvent.click(screen.getByRole("button", { name }));
 const stored = (key) => JSON.parse(localStorage.getItem(key) || "null");
@@ -105,5 +107,62 @@ describe("error boundary", () => {
     click("Export backup");
     expect(blob).toBeTruthy();
     expect(screen.getByRole("button", { name: "Reload" })).toBeTruthy();
+  });
+});
+
+describe("viewing another day of the week", () => {
+  const TODAY = "2026-11-12";  // Thursday, mission day 8 (second mission week)
+  const MONDAY = "2026-11-09"; // mission day 5 (still the first mission week)
+  const monday = buildDayExercises("MON", { rotationWeek: 0, gymType: "bodyweight" });
+  const logged = (date, ex, sets) =>
+    Object.fromEntries(Array.from({ length: sets }, (_, i) => [`${date}:${ex.name}-${i}`, true]));
+  const card = (name) => screen.getByRole("button", { name: (n) => n.startsWith(`${name}, `) && n.endsWith("open details") });
+
+  function open(completed) {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "Date"] });
+    vi.setSystemTime(new Date(2026, 10, 12, 10, 0, 0));
+    localStorage.setItem("pt-onboarded", "true");
+    localStorage.setItem("pt-mission-start", "2026-11-05");
+    localStorage.setItem("pt-completed", JSON.stringify(completed));
+    render(<App />);
+  }
+
+  it("shows that day's own log, using the plan of its mission week", () => {
+    open({ ...logged(MONDAY, monday[0], 3), ...logged(MONDAY, monday[1], 1) });
+    click(/^MON, /);
+    expect(card(monday[0].name).getAttribute("aria-label")).toContain(", done");
+    expect(card(monday[1].name).textContent).toContain("1/3");
+    expect(screen.getByText("Week 1 · Build the habit")).toBeTruthy();
+  });
+
+  it("does not show today's sets as done on another day", () => {
+    open(Object.assign({}, ...monday.map((ex) => logged(TODAY, ex, 4))));
+    click(/^MON, /);
+    expect(screen.queryAllByRole("button", { name: /, done — open details$/ })).toHaveLength(0);
+  });
+
+  it("lists sets logged that day that are not in the plan", () => {
+    open(logged(MONDAY, { name: "Dead Hang" }, 2));
+    click(/^MON, /);
+    expect(screen.getByText(/Also logged: Dead Hang/)).toBeTruthy();
+  });
+});
+
+describe("activities on future days", () => {
+  it("cannot be logged", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "Date"] });
+    vi.setSystemTime(new Date(2026, 10, 12, 10, 0, 0));
+    localStorage.setItem("pt-onboarded", "true");
+    localStorage.setItem("pt-mission-start", "2026-11-12");
+    render(<App />);
+    click(/^SAT, /);
+    expect(screen.queryByRole("button", { name: "+ Log Activity" })).toBeNull();
+    click(/^MON, /);
+    expect(screen.getByRole("button", { name: "+ Log Activity" })).toBeTruthy();
+  });
+
+  it("already saved ones don't count toward the streak until their day", () => {
+    expect(calcStreak(["2026-11-14"], { today: "2026-11-12" })).toEqual({ current: 0, best: 0, total: 0 });
+    expect(calcStreak(["2026-11-12", "2026-11-14"], { today: "2026-11-12" })).toEqual({ current: 1, best: 1, total: 1 });
   });
 });

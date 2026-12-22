@@ -4,7 +4,7 @@ import { ALL_EXERCISES, WARMUP_PRESETS, findExercise } from "../data/exercises";
 import { weekSchedule, DAY_ABBRS } from "../data/schedule";
 import { hasApiKey } from "../utils/aiCoach";
 import { getWeekDates } from "../utils/dates";
-import { getSetCount, isExerciseDone, setKey, setsDoneCount } from "../utils/exercise";
+import { getExercisesForDate, getSetCount, isExerciseDone, setKey, setsDoneCount } from "../utils/exercise";
 import LogActivitySheet from "../components/schedule/LogActivitySheet";
 import RecoveryWarning from "../components/schedule/RecoveryWarning";
 import PreWorkoutBrief from "../components/schedule/PreWorkoutBrief";
@@ -39,6 +39,12 @@ export default function ScheduleTab({
   const selectedDayIdx = weekSchedule.findIndex(d => d.day === selectedDay);
   const selectedDayStr = thisWeekDates[selectedDayIdx] ?? todayStr;
   const dayActivities = (activities ?? []).filter(a => a.date === selectedDayStr);
+  const isFuture = selectedDayStr > todayStr;
+  // A past day's log can include moves that aren't in the plan shown (swaps,
+  // make-up sessions, changed settings) — list them so nothing looks lost.
+  const unplanned = selectedDayStr < todayStr
+    ? getExercisesForDate(completed, selectedDayStr).filter(name => !dayExercises.some(ex => ex.name === name))
+    : [];
 
   const anySetLogged = dayExercises.some(ex => setsDoneCount(completed, todayStr, ex) > 0);
 
@@ -296,7 +302,9 @@ export default function ScheduleTab({
         />
       ) : (
         dayExercises.map((ex, idx) => {
-          const allDone = isExerciseDone(completed, todayStr, ex);
+          const allDone = isExerciseDone(completed, selectedDayStr, ex);
+          const setsLogged = Array.from({ length: getSetCount(ex) }, (_, i) => i)
+            .filter(i => completed[setKey(selectedDayStr, ex.name, i)]).length;
           const warn = hasCaution(ex);
 
           return (
@@ -387,6 +395,8 @@ export default function ScheduleTab({
                   </div>
                 ) : allDone ? (
                   <span style={{ fontSize: 15, color: "#4ade80", flexShrink: 0 }}>✓</span>
+                ) : setsLogged > 0 ? (
+                  <span style={{ fontSize: 12, color: "var(--muted)", flexShrink: 0 }}>{setsLogged}/{getSetCount(ex)} sets</span>
                 ) : null}
               </div>
 
@@ -460,29 +470,39 @@ export default function ScheduleTab({
         })
       )}
 
+      {unplanned.length > 0 && (
+        <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 8, lineHeight: 1.5 }}>
+          Also logged: {unplanned.join(", ")}
+        </div>
+      )}
+
       {/* ── Extra Activities ── */}
       <div style={{ marginTop: 20, marginBottom: 4 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
           <div style={{ fontSize: 11, color: "var(--muted3)", letterSpacing: 3, textTransform: "uppercase" }}>
             Extra Activities
           </div>
-          <button
-            onClick={() => setLogSheetOpen(true)}
-            style={{
-              display: "flex", alignItems: "center", gap: 5,
-              padding: "5px 12px", borderRadius: 20,
-              border: "1px solid #10b98144", background: "transparent",
-              color: "#10b981", fontSize: 11, fontFamily: "inherit",
-              cursor: "pointer", letterSpacing: 0.5,
-            }}
-          >
-            + Log Activity
-          </button>
+          {!isFuture && (
+            <button
+              onClick={() => setLogSheetOpen(true)}
+              style={{
+                display: "flex", alignItems: "center", gap: 5,
+                padding: "5px 12px", borderRadius: 20,
+                border: "1px solid #10b98144", background: "transparent",
+                color: "#10b981", fontSize: 11, fontFamily: "inherit",
+                cursor: "pointer", letterSpacing: 0.5,
+              }}
+            >
+              + Log Activity
+            </button>
+          )}
         </div>
 
         {dayActivities.length === 0 ? (
           <div style={{ fontSize: 11, color: "var(--muted3)", padding: "2px 0 6px" }}>
-            Log a walk, run, stretch, or anything extra you did today.
+            {isFuture
+              ? "You can log activities once the day arrives."
+              : "Log a walk, run, stretch, or anything extra you did."}
           </div>
         ) : (
           dayActivities.map(a => (
