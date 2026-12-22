@@ -1,3 +1,5 @@
+import { writeStorage } from "./storage";
+
 // The single place the coach model is chosen.
 export const COACH_MODEL = "claude-haiku-4-5-20251001";
 
@@ -12,6 +14,7 @@ export function promptKey(...parts) {
 // The key is entered in Settings and lives only in this browser's localStorage.
 // It is never read from build-time env vars, so it can't end up in the bundle.
 const API_KEY_STORAGE = "pt-api-key";
+const TIMEOUT_MS = 30_000;
 
 export function getApiKey() {
   try {
@@ -23,7 +26,7 @@ export function getApiKey() {
 
 export function setApiKey(key) {
   const trimmed = (key || "").trim();
-  if (trimmed) localStorage.setItem(API_KEY_STORAGE, trimmed);
+  if (trimmed) writeStorage(API_KEY_STORAGE, trimmed);
   else localStorage.removeItem(API_KEY_STORAGE);
 }
 
@@ -40,7 +43,7 @@ async function getClient() {
   if (!Anthropic) Anthropic = (await import("@anthropic-ai/sdk")).default;
   // Direct browser access is intentional: this is a single-user app and the
   // key is the user's own, supplied at runtime.
-  return new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
+  return new Anthropic({ apiKey, dangerouslyAllowBrowser: true, timeout: TIMEOUT_MS, maxRetries: 1 });
 }
 
 function textOf(message) {
@@ -57,7 +60,10 @@ export function describeCoachError(error) {
   return "Something went wrong. Try again in a moment.";
 }
 
-/** One-shot question. Resolves to the reply text, or null if unavailable. */
+/**
+ * One-shot question. Resolves to the reply text, or null without an API key.
+ * Rejects with a message that can be shown to the user.
+ */
 export async function askCoach(systemPrompt, userMessage, maxTokens = 300) {
   try {
     const client = await getClient();
@@ -68,9 +74,12 @@ export async function askCoach(systemPrompt, userMessage, maxTokens = 300) {
       system: systemPrompt,
       messages: [{ role: "user", content: userMessage }],
     });
-    return textOf(message) || null;
-  } catch {
-    return null;
+    const text = textOf(message);
+    if (!text) throw new Error("empty reply");
+    return text;
+  } catch (error) {
+    console.error("Coach request failed:", error);
+    throw new Error(describeCoachError(error));
   }
 }
 

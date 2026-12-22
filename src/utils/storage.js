@@ -11,12 +11,43 @@ export function loadStorage(key, fallback) {
   }
 }
 
-export function saveStorage(key, value) {
+// Keys whose latest write failed. The UI warns while there are any.
+const failedKeys = new Set();
+const listeners = new Set();
+const notify = () => listeners.forEach(listener => listener());
+
+export function subscribeSaveFailures(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+export const hasSaveFailure = () => failedKeys.size > 0;
+export function dismissSaveFailure() {
+  failedKeys.clear();
+  notify();
+}
+
+/** Writes a string. Never throws: a failure is logged and reported instead. */
+export function writeStorage(key, raw) {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
+    localStorage.setItem(key, raw);
+    if (failedKeys.delete(key)) notify();
+    return true;
+  } catch (error) {
     // quota exceeded or storage unavailable — keep running from memory
+    console.error(`Couldn't save ${key}:`, error);
+    failedKeys.add(key);
+    notify();
+    return false;
   }
+}
+
+export function saveStorage(key, value) {
+  return writeStorage(key, JSON.stringify(value));
+}
+
+/** Asks the browser not to evict our data when the device runs low on space. */
+export function requestPersistentStorage() {
+  navigator.storage?.persist?.().catch(() => {});
 }
 
 /** useState that mirrors itself to localStorage as JSON. */
@@ -47,6 +78,7 @@ export function exportData() {
 
 /** Saves a backup file through the browser's download flow. */
 export function downloadBackup() {
+  writeStorage("pt-last-backup", localDateStr());
   const blob = new Blob([JSON.stringify(exportData(), null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");

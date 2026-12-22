@@ -15,7 +15,8 @@ import { weekSchedule, DAY_ABBRS, TARGET_WORKOUTS, DEFAULT_PREFS, calcStreak } f
 import { localDateStr, addDays, daysBetween, getWeekDates } from "./utils/dates";
 import { getSetCount, isExerciseDone, setKey, setsDoneCount } from "./utils/exercise";
 import { applySwaps, buildDayExercises, buildGentleSession, progressionForWeek, safeSubstitute } from "./utils/rotation";
-import { loadStorage, usePersistentState, pruneDatedKeys } from "./utils/storage";
+import { loadStorage, usePersistentState, pruneDatedKeys, requestPersistentStorage, saveStorage, writeStorage } from "./utils/storage";
+import { BackupReminder, SaveFailureBanner } from "./components/StorageNotices";
 
 // Pre-v1 data stored sets without a date prefix — stamp those with today.
 function migrateCompleted(raw) {
@@ -61,10 +62,11 @@ export default function App() {
   const [swapState, setSwapState] = usePersistentState("pt-swaps", { date: null, map: {} });
 
   useEffect(() => { pruneDatedKeys(); }, []);
+  useEffect(() => { if (onboarded) requestPersistentStorage(); }, [onboarded]);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("pt-theme", JSON.stringify(theme));
+    saveStorage("pt-theme", theme);
   }, [theme]);
 
   // ── Computed values ────────────────────────────────────────────────────────
@@ -219,13 +221,13 @@ export default function App() {
   const undoSwap = (ex) => setSwap(ex.swappedFrom, ex.autoSwapped ? false : undefined);
 
   const startMission = (startDate = localDateStr()) => {
-    localStorage.setItem("pt-mission-start", startDate);
+    writeStorage("pt-mission-start", startDate);
     setMissionStartDate(startDate);
   };
 
   const completeOnboarding = () => {
     startMission();
-    localStorage.setItem("pt-onboarded", "true");
+    writeStorage("pt-onboarded", "true");
     setOnboarded(true);
     setActiveTab("schedule");
   };
@@ -289,11 +291,14 @@ export default function App() {
 
   if (!onboarded) {
     return (
-      <Onboarding
-        prefs={prefs} setPrefs={setPrefs}
-        toggleAilment={toggleAilment}
-        onComplete={completeOnboarding}
-      />
+      <>
+        <SaveFailureBanner />
+        <Onboarding
+          prefs={prefs} setPrefs={setPrefs}
+          toggleAilment={toggleAilment}
+          onComplete={completeOnboarding}
+        />
+      </>
     );
   }
 
@@ -301,6 +306,7 @@ export default function App() {
   if (session.phase !== "idle") {
     return (
       <>
+        <SaveFailureBanner />
         <ActiveWorkoutView
         session={session}
         dayData={session.label ? { focus: session.label, color: "#14b8a6" } : dayData}
@@ -317,6 +323,8 @@ export default function App() {
 
   return (
     <div className="app-shell" style={{ minHeight: "100vh", background: "var(--bg)", color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", maxWidth: 480, margin: "0 auto" }}>
+
+      <SaveFailureBanner />
 
       {/* ── Header ── */}
       <div style={{ background: "var(--header-bg)", borderBottom: "1px solid var(--border)", padding: "14px var(--content-px)", position: "sticky", top: 0, zIndex: 20 }}>
@@ -353,6 +361,9 @@ export default function App() {
             filteredExercises={filteredExercises}
             inputStyle={inputStyle}
           />
+        )}
+        {activeTab === "schedule" && (
+          <BackupReminder todayStr={todayStr} recordCount={completedWorkoutDates.length + activities.length} />
         )}
         {activeTab === "schedule" && (
           <ScheduleTab

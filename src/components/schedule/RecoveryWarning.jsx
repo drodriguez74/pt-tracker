@@ -2,6 +2,7 @@ import { useState } from "react";
 import { exerciseCategoryMap } from "../../data/exercises";
 import { addDays } from "../../utils/dates";
 import { getExercisesForDate } from "../../utils/exercise";
+import { writeStorage } from "../../utils/storage";
 
 const MUSCLE_GROUPS = {
   pushVariations: "push", dipsTriCeps: "push",
@@ -58,7 +59,7 @@ export default function RecoveryWarning({ completed, dayExercises, todayStr }) {
   if (dismissed || !warnings.length) return null;
 
   function dismiss() {
-    localStorage.setItem(`pt-warn-dismissed:${todayStr}`, "true");
+    writeStorage(`pt-warn-dismissed:${todayStr}`, "true");
     setDismissed(true);
   }
 
