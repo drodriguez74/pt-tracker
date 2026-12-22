@@ -140,7 +140,7 @@ All data lives in the browser's `localStorage`. **Settings → Data** has:
 - **Export backup** — downloads `pt-tracker-backup-YYYY-MM-DD.json` with all history, preferences, and caches (not the API key)
 - **Import backup…** — replaces everything on the device with a backup file, after a confirmation. Damaged or unsupported files are rejected before anything changes, and a failed write restores the previous data
 
-Use it to move between devices or as insurance against cleared browser data.
+Use it to move between devices or as insurance against cleared browser data. The app asks the browser to keep its storage, reminds you to export every two weeks, and warns you if a save fails.
 
 ---
 
@@ -204,6 +204,10 @@ Conventions worth knowing:
 | `pt-mission-start` | `string` | ISO date mission began |
 | `pt-completed-dates` | `string[]` | Local dates of completed workout days |
 | `pt-activities` | `array` | Extra activities (walk, run, …) |
+| `pt-theme` | `string` | `dark` or `light` |
+| `pt-onboarded` | `string` | Set once the first-run flow is done |
+| `pt-last-backup` | `string` | Local date of the last backup export |
+| `pt-backup-snooze` | `string` | Local date the backup reminder was put off |
 | `pt-session` | `object` | In-progress workout, for resume; cleared when it ends |
 | `pt-swaps` | `object` | Today's manual exercise swaps `{ date, map }` |
 | `pt-api-key` | `string` | Anthropic API key; never exported |
@@ -242,6 +246,8 @@ pt-tracker/
 │   ├── index.css                   # CSS variables (theme, --accent), focus styles, keyframes
 │   ├── components/
 │   │   ├── CoachChat.jsx           # AI Coach chat sheet
+│   │   ├── CoachError.jsx          # Inline AI failure message
+│   │   ├── StorageNotices.jsx      # Save-failure warning, backup reminder
 │   │   ├── ErrorBoundary.jsx       # Crash screen with backup export
 │   │   ├── ExerciseDemoModal.jsx   # Exercise demo + AI form tips
 │   │   ├── Onboarding.jsx          # First-run flow

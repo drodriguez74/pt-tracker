@@ -4,6 +4,8 @@ import { askCoach, hasApiKey, promptKey } from "../utils/aiCoach";
 import { addDays, formatDayLabel, getWeekDates, localDateStr, parseDateStr } from "../utils/dates";
 import { progressionForWeek } from "../utils/rotation";
 import { computeRadarScores, RADAR_AXES } from "../utils/radar";
+import { saveStorage } from "../utils/storage";
+import CoachError from "../components/CoachError";
 
 const NARRATIVE_KEY = "pt-weekly-narrative";
 
@@ -401,6 +403,7 @@ function HeatGrid({ completedDates, activities }) {
 function WeeklyNarrative({ prefs, streak, workoutsCompleted, missionDay, weekNumber, completedWorkoutDates }) {
   const [narrative, setNarrative] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     if (!hasApiKey() || workoutsCompleted === 0) return;
@@ -433,13 +436,15 @@ Total workouts: ${workoutsCompleted}
 This week: ${thisWeekCount} workout(s), last week: ${lastWeekCount}
 Ailments: ${prefs?.ailments?.length ? prefs.ailments.join(", ") : "none"}`,
       200
-    ).then(text => {
-      if (text) {
-        localStorage.setItem(NARRATIVE_KEY, JSON.stringify({ date: todayStr, profile, text }));
+    )
+      .then(text => {
+        if (!text) return;
+        saveStorage(NARRATIVE_KEY, { date: todayStr, profile, text });
         setNarrative(text);
-      }
-      setLoading(false);
-    });
+        setError(null);
+      })
+      .catch(err => setError(err.message))
+      .finally(() => setLoading(false));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!hasApiKey() || (workoutsCompleted === 0 && !loading)) return null;
@@ -462,6 +467,8 @@ Ailments: ${prefs?.ailments?.length ? prefs.ailments.join(", ") : "none"}`,
             }} />
           ))}
         </div>
+      ) : error ? (
+        <CoachError message={error} />
       ) : (
         <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.6, margin: 0 }}>{narrative}</p>
       )}

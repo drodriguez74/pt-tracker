@@ -3,9 +3,11 @@ import { AILMENTS } from "../../data/exercises";
 import { askCoach, promptKey } from "../../utils/aiCoach";
 import { addDays } from "../../utils/dates";
 import { getExercisesForDate } from "../../utils/exercise";
+import { writeStorage } from "../../utils/storage";
+import CoachError from "../CoachError";
 
 export default function PreWorkoutBrief({ dayExercises, dayData, prefs, completed, todayStr }) {
-  const [reply, setReply] = useState(null); // { key, text }
+  const [reply, setReply] = useState(null); // { key, text } or { key, error }
   const [pendingKey, setPendingKey] = useState(null);
   const [dismissed, setDismissed] = useState(false);
 
@@ -26,6 +28,7 @@ User: ${prefs?.ageRange || "adult"}${ailmentDescs ? `, limitations: ${ailmentDes
   // Keyed on the whole prompt: advice for other limitations or moves is never shown.
   const cacheKey = `pt-brief:${todayStr}:${promptKey(system, message)}`;
   const brief = reply?.key === cacheKey ? reply.text : null;
+  const error = reply?.key === cacheKey ? reply.error : null;
   const loading = pendingKey === cacheKey;
 
   function fetchBrief() {
@@ -33,18 +36,20 @@ User: ${prefs?.ageRange || "adult"}${ailmentDescs ? `, limitations: ${ailmentDes
     if (cached) { setReply({ key: cacheKey, text: cached }); return; }
 
     setPendingKey(cacheKey);
-    askCoach(system, message, 250).then(text => {
-      if (text) {
-        localStorage.setItem(cacheKey, text);
+    setReply(null);
+    askCoach(system, message, 250)
+      .then(text => {
+        if (!text) return;
+        writeStorage(cacheKey, text);
         setReply({ key: cacheKey, text });
-      }
-      setPendingKey(current => (current === cacheKey ? null : current));
-    });
+      })
+      .catch(err => setReply({ key: cacheKey, error: err.message }))
+      .finally(() => setPendingKey(current => (current === cacheKey ? null : current)));
   }
 
   if (dismissed) return null;
 
-  if (!brief && !loading) {
+  if (!brief && !loading && !error) {
     return (
       <button
         onClick={fetchBrief}
@@ -85,6 +90,8 @@ User: ${prefs?.ageRange || "adult"}${ailmentDescs ? `, limitations: ${ailmentDes
             }} />
           ))}
         </div>
+      ) : error ? (
+        <CoachError message={error} onRetry={fetchBrief} />
       ) : (
         brief?.split("\n").filter(l => l.trim()).map((line, i, arr) => (
           <div key={i} style={{ display: "flex", gap: 8, marginBottom: i < arr.length - 1 ? 6 : 0 }}>

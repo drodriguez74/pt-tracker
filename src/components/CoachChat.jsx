@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { FiSend, FiX, FiTrash2 } from "react-icons/fi";
 import { streamCoach, hasApiKey, describeCoachError, isAbortError } from "../utils/aiCoach";
 import { localDateStr } from "../utils/dates";
+import { saveStorage } from "../utils/storage";
 import { getExercisesForDate, getLoggedDates } from "../utils/exercise";
 import { progressionForWeek } from "../utils/rotation";
 
@@ -125,7 +126,7 @@ export default function CoachChat({
   useEffect(() => {
     const real = messages.filter(m => !m.local && m.content);
     if (real.length > 0) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(real.slice(-MAX_HISTORY)));
+      saveStorage(STORAGE_KEY, real.slice(-MAX_HISTORY));
     }
   }, [messages]);
 

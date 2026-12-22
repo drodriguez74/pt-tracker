@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { CatIcon } from "./CatIcon";
+import CoachError from "./CoachError";
 import { ALL_EXERCISES, exerciseCategoryMap, findExercise, getProgressionPath } from "../data/exercises";
 import { EXERCISE_DEMOS } from "../data/exerciseDemos";
 import { askCoach, hasApiKey, promptKey } from "../utils/aiCoach";
@@ -8,6 +9,7 @@ import { loadStorage, saveStorage } from "../utils/storage";
 function AiFormTips({ demoEx, prefs, AILMENTS }) {
   const [tip, setTip] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     if (!prefs?.ailments?.length || !hasApiKey()) return;
@@ -31,13 +33,15 @@ User: ${prefs.ageRange || "adult"}, Limitations: ${ailmentDescs}`;
     if (cached?.fingerprint === fingerprint) { setTip(cached.text); return; }
 
     setLoading(true);
-    askCoach(system, message, 200).then(text => {
-      if (text) {
+    askCoach(system, message, 200)
+      .then(text => {
+        if (!text) return;
         saveStorage(cacheKey, { fingerprint, text });
         setTip(text);
-      }
-      setLoading(false);
-    });
+        setError(null);
+      })
+      .catch(err => setError(err.message))
+      .finally(() => setLoading(false));
   }, [demoEx.name]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!prefs?.ailments?.length || !hasApiKey()) return null;
@@ -55,6 +59,8 @@ User: ${prefs.ageRange || "adult"}, Limitations: ${ailmentDescs}`;
           <div style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--muted3)", animation: "breathe 1.2s ease-in-out infinite" }} />
           Generating tips for your profile...
         </div>
+      ) : error ? (
+        <CoachError message={error} />
       ) : tip ? (
         tip.split("\n").filter(l => l.trim()).map((line, i) => (
           <div key={i} style={{ display: "flex", gap: 8, marginBottom: i < tip.split("\n").filter(l => l.trim()).length - 1 ? 7 : 0 }}>

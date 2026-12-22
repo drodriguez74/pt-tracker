@@ -38,6 +38,8 @@ const CHECKS = {
     isObject(s) && (s.date === null || isDate(s.date)) && valuesOf((v) => v === false || isString(v))(s.map)),
   "pt-theme": json(isString),
   "pt-mission-start": isDate, // stored as a bare string, not JSON
+  "pt-last-backup": isDate,
+  "pt-backup-snooze": isDate,
   "pt-coach-history": json(arrayOf((m) => isObject(m) && isString(m.role) && isString(m.content))),
   "pt-weekly-narrative": json((n) => isObject(n) && isDate(n.date) && isString(n.text)),
 };

@@ -22,7 +22,7 @@ Client-only React PWA. No backend; all data is in the browser's localStorage.
 - Library-only categories are never scheduled or suggested.
 
 ## Data and secrets
-- New storage access goes through `utils/storage.js` (older direct calls remain).
+- Write through `writeStorage`/`saveStorage` in `utils/storage.js`, so failures are shown to the user.
 - Validate anything loaded or imported before using it.
 - A new or changed storage key needs its check in `utils/backupSchema.js`, or imports may reject or miss it.
 - Never read API keys from `import.meta.env`, and never log them.
