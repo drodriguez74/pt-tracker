@@ -109,7 +109,7 @@ function SetDots({ completedCount, total, color }) {
             fontFamily: "var(--display)", fontSize: 24, fontWeight: 700,
             background: isDone ? "var(--done)" : "transparent",
             border: `${isCurrent ? 3 : 2}px solid ${isDone ? "var(--done)" : isCurrent ? color : "var(--border3)"}`,
-            color: isDone ? "var(--bg)" : isCurrent ? "var(--text)" : "var(--muted)",
+            color: isDone ? "var(--on-done)" : isCurrent ? "var(--text)" : "var(--muted)",
           }}>
             {isDone ? "✓" : i + 1}
           </div>
@@ -132,7 +132,7 @@ function ExerciseTimer({ secondsLeft, total }) {
         <circle cx="43" cy="43" r={r} fill="none" stroke="var(--border2)" strokeWidth="5" />
         <circle
           cx="43" cy="43" r={r} fill="none"
-          stroke={urgent ? "var(--danger)" : "var(--done)"} strokeWidth="5"
+          stroke={urgent ? "var(--danger)" : "var(--teal)"} strokeWidth="5"
           strokeDasharray={circ}
           strokeDashoffset={circ * (1 - pct)}
           strokeLinecap="round"
@@ -265,8 +265,8 @@ function DoneScreen({ session, onClose, onViewDemo }) {
       }}>
         {[
           { label: "Exercises", value: completedExercises.length, color: "var(--accent-text)" },
-          { label: "Minutes",   value: elapsed || "<1",           color: "var(--text)" },
-          { label: "Sets",      value: totalSets,                 color: "var(--done)" },
+          { label: "Minutes",   value: elapsed || "<1",           color: "var(--violet)" },
+          { label: "Sets",      value: totalSets,                 color: "var(--teal)" },
         ].map(s => (
           <div key={s.label} style={{
             flex: 1, background: "var(--surface2)",
@@ -339,7 +339,7 @@ export default function ActiveWorkoutView({ session, dayData, onCompleteSet, onS
   const isTimed = session.exerciseSecondsLeft !== null && timerTotal !== null;
   const targetReps = parseTargetReps(ex?.sets);
 
-  const accentColor = "var(--accent)"; // orange is the action colour, whatever the day
+  const accentColor = dayData?.color || "var(--accent)";
   const setCount = getSetCount(ex);
   const isLastSet = session.setIdx >= setCount - 1;
   // Last exercise = nothing after this one still has sets to do

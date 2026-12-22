@@ -50,13 +50,13 @@ export default function RestDayView({
             if (!doneNames.length) return null;
             return (
               <div style={{
-                background: "color-mix(in srgb, var(--done) 9%, transparent)", border: "1px solid color-mix(in srgb, var(--done) 27%, transparent)",
+                background: "color-mix(in srgb, var(--teal) 9%, transparent)", border: "1px solid color-mix(in srgb, var(--teal) 27%, transparent)",
                 borderRadius: 13, padding: "16px 18px", marginBottom: 12,
               }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
                   <div style={{ fontFamily: "var(--display)", fontSize: 28 }}>✅</div>
                   <div>
-                    <div style={{ fontSize: 17, fontWeight: "bold", color: "var(--done)", marginBottom: 2 }}>
+                    <div style={{ fontSize: 17, fontWeight: "bold", color: "var(--teal)", marginBottom: 2 }}>
                       Rest day workout done
                     </div>
                     <div style={{ fontSize: 13, color: "var(--muted)" }}>
@@ -80,7 +80,7 @@ export default function RestDayView({
           })()}
 
           <div style={{
-            background: "var(--info-surface)", border: "1px solid color-mix(in srgb, var(--done) 20%, transparent)",
+            background: "var(--info-surface)", border: "1px solid color-mix(in srgb, var(--teal) 20%, transparent)",
             borderRadius: 13, padding: "16px 18px", marginBottom: 12,
             display: "flex", alignItems: "center", gap: 12,
           }}>
@@ -92,14 +92,14 @@ export default function RestDayView({
             </div>
           </div>
 
-          <div style={{ fontSize: 13, color: "var(--done)", marginBottom: 10 }}>
+          <div style={{ fontSize: 13, color: "var(--teal)", marginBottom: 10 }}>
             Recommended Mobility — 5–10 min
           </div>
 
           {REST_DAY_MOBILITY.map((item, idx) => (
             <div key={idx} style={{
               background: "var(--surface)", border: "1px solid var(--border)",
-              borderLeft: "3px solid var(--done)",
+              borderLeft: "3px solid var(--teal)",
               borderRadius: 11, padding: "12px 14px", marginBottom: 8,
             }}>
               <div style={{ fontSize: 15, fontWeight: "bold", color: "var(--text)", marginBottom: 5 }}>{item.name}</div>
@@ -107,7 +107,7 @@ export default function RestDayView({
                 <span style={{
                   background: "var(--surface3)", border: "1px solid var(--border3)",
                   borderRadius: 5, padding: "2px 8px",
-                  fontSize: 13, fontWeight: "bold", color: "var(--done)", flexShrink: 0,
+                  fontSize: 13, fontWeight: "bold", color: "var(--teal)", flexShrink: 0,
                 }}>{item.sets}</span>
                 <span style={{ fontSize: 13, color: "var(--muted)" }}>{item.notes}</span>
               </div>
@@ -327,7 +327,7 @@ export default function RestDayView({
                     ▶ Start · {selCount} exercise{selCount !== 1 ? "s" : ""}
                   </button>
                   {selCount > 0 && (
-                    <div style={{ fontSize: 13, color: "var(--done)", textAlign: "center", marginTop: 6 }}>
+                    <div style={{ fontSize: 13, color: "var(--teal)", textAlign: "center", marginTop: 6 }}>
                       ✓ Counts toward your mission
                     </div>
                   )}

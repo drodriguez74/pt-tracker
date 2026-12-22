@@ -276,7 +276,7 @@ function WeeklyFeed({ completedWorkoutDates, activities }) {
                 <ActivityIcon type={a.type} size={18} />
                 <span style={{ fontSize: 15, color: "var(--muted)" }}>
                   {a.label}
-                  {a.value && <span style={{ color: "var(--done)" }}> · {a.value} {a.unit}</span>}
+                  {a.value && <span style={{ color: "var(--teal)" }}> · {a.value} {a.unit}</span>}
                   {a.note && <span style={{ color: "var(--muted3)" }}> · {a.note}</span>}
                 </span>
               </div>
@@ -357,7 +357,7 @@ function HeatGrid({ completedDates, activities }) {
                 } else if (cell.isDone) {
                   bg = "var(--accent)"; border = "none"; shadow = "0 0 7px color-mix(in srgb, var(--accent) 44%, transparent)";
                 } else if (hasActivity) {
-                  bg = "var(--done)"; border = "none"; shadow = "0 0 5px color-mix(in srgb, var(--done) 33%, transparent)";
+                  bg = "var(--teal)"; border = "none"; shadow = "0 0 5px color-mix(in srgb, var(--teal) 33%, transparent)";
                 } else if (cell.isTraining) {
                   bg = "color-mix(in srgb, var(--accent) 8%, transparent)"; border = "1px solid color-mix(in srgb, var(--accent) 19%, transparent)"; shadow = "none";
                 } else {
@@ -385,7 +385,7 @@ function HeatGrid({ completedDates, activities }) {
       <div style={{ display: "flex", gap: 10, marginTop: 12, justifyContent: "flex-end", alignItems: "center", flexWrap: "wrap" }}>
         {[
           { bg: "var(--accent)", shadow: "0 0 6px color-mix(in srgb, var(--accent) 38%, transparent)", label: "Workout" },
-          { bg: "var(--done)", shadow: "0 0 4px color-mix(in srgb, var(--done) 31%, transparent)", label: "Activity" },
+          { bg: "var(--teal)", shadow: "0 0 4px color-mix(in srgb, var(--teal) 31%, transparent)", label: "Activity" },
           { bg: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 19%, transparent)", label: "Scheduled" },
           { bg: "var(--surface2)", border: "1px solid var(--border)", label: "Rest" },
         ].map(({ bg, border, shadow, label }) => (
@@ -519,8 +519,8 @@ export default function ProgressTab({
           {/* Best + Total */}
           <div style={{ display: "flex", gap: 6 }}>
             {[
-              { label: "Best",  value: streak.best,  color: "var(--text)" },
-              { label: "Total", value: streak.total, color: "var(--done)" },
+              { label: "Best",  value: streak.best,  color: "var(--violet)" },
+              { label: "Total", value: streak.total, color: "var(--teal)" },
             ].map(s => (
               <div key={s.label} style={{
                 flex: 1, background: "var(--surface)",

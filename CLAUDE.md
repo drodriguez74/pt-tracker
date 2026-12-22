@@ -23,7 +23,7 @@ Client-only React PWA. No backend; all data is in the browser's localStorage.
 
 ## UI
 - Colours come from the tokens in `src/index.css` (both themes). For see-through versions use `tint()` from `utils/tint.js`; never append hex alpha.
-- Orange is for actions, green for done, yellow for caution.
+- Orange is the accent, each training day has its own colour (`data/schedule.js`), green means done.
 - Controls are at least 44px; reading text is 13px or more, in sentence case.
 
 ## Data and secrets

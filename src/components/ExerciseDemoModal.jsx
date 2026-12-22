@@ -232,21 +232,21 @@ export default function ExerciseDemoModal({ demoEx, setDemoEx, prefs, AILMENTS }
 
         {/* Free weight alternative */}
         {demoEx.freeWeightAlt && prefs?.gymType && prefs.gymType !== "bodyweight" && (
-          <div style={{ background: "color-mix(in srgb, var(--muted) 13%, transparent)", border: "1px solid color-mix(in srgb, var(--muted) 20%, transparent)", borderRadius: 10, padding: "12px 14px", marginBottom: 16 }}>
-            <div style={{ fontSize: 13, color: "var(--muted)", marginBottom: 10, display: "flex", alignItems: "center", gap: 6 }}>
+          <div style={{ background: "color-mix(in srgb, var(--blue) 13%, transparent)", border: "1px solid color-mix(in srgb, var(--blue) 20%, transparent)", borderRadius: 10, padding: "12px 14px", marginBottom: 16 }}>
+            <div style={{ fontSize: 13, color: "var(--blue)", marginBottom: 10, display: "flex", alignItems: "center", gap: 6 }}>
               <span style={{ fontSize: 14 }}>🏋️</span> Free Weight Alternative
             </div>
             <div style={{
               display: "flex", alignItems: "flex-start", justifyContent: "space-between",
-              background: "var(--surface)", border: "1px solid color-mix(in srgb, var(--muted) 20%, transparent)",
+              background: "var(--surface)", border: "1px solid color-mix(in srgb, var(--blue) 20%, transparent)",
               borderRadius: 8, padding: "11px 13px",
             }}>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 16, fontWeight: "bold", color: "var(--text)", marginBottom: 3 }}>{demoEx.freeWeightAlt.name}</div>
-                <div style={{ fontSize: 13, color: "var(--muted)", marginBottom: 5, display: "flex", alignItems: "center", gap: 4 }}>
+                <div style={{ fontSize: 13, color: "var(--blue)", marginBottom: 5, display: "flex", alignItems: "center", gap: 4 }}>
                   <span style={{ fontSize: 13 }}>⚙</span> {demoEx.freeWeightAlt.equipment} · {demoEx.freeWeightAlt.sets}
                 </div>
-                <div style={{ fontSize: 14, color: "var(--muted)", lineHeight: 1.45 }}>{demoEx.freeWeightAlt.notes}</div>
+                <div style={{ fontSize: 14, color: "var(--blue)", lineHeight: 1.45 }}>{demoEx.freeWeightAlt.notes}</div>
               </div>
             </div>
           </div>
