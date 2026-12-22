@@ -32,6 +32,13 @@ const STREAK_MILESTONES = [3, 7, 14, 30];
 
 // ─── App ──────────────────────────────────────────────────────────────────────
 
+function getGreeting() {
+  const h = new Date().getHours();
+  if (h < 12) return "Good morning";
+  if (h < 17) return "Good afternoon";
+  return "Good evening";
+}
+
 export default function App() {
   const [theme, setTheme] = useState(() => {
     const t = loadStorage("pt-theme", "dark");
@@ -284,7 +291,7 @@ export default function App() {
     width: "100%", boxSizing: "border-box",
     background: "var(--surface0)", border: "1px solid var(--border2)",
     borderRadius: 10, padding: "10px 14px",
-    color: "var(--text)", fontSize: 14, fontFamily: "inherit",
+    color: "var(--text)", fontSize: 16, fontFamily: "inherit",
   };
 
   // ── Render ─────────────────────────────────────────────────────────────────
@@ -309,12 +316,13 @@ export default function App() {
         <SaveFailureBanner />
         <ActiveWorkoutView
         session={session}
-        dayData={session.label ? { focus: session.label, color: "#14b8a6" } : dayData}
+        dayData={session.label ? { focus: session.label, color: "var(--accent)" } : dayData}
         onCompleteSet={completeSet}
         onSkipExercise={skipExercise}
         onSkipRest={skipRest}
         onEnd={endWorkout}
         onViewDemo={setDemoEx}
+        hasCaution={hasCaution}
         />
         <ExerciseDemoModal demoEx={demoEx} setDemoEx={setDemoEx} prefs={prefs} AILMENTS={AILMENTS} />
       </>
@@ -322,7 +330,7 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell" style={{ minHeight: "100vh", background: "var(--bg)", color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", maxWidth: 480, margin: "0 auto" }}>
+    <div className="app-shell" style={{ minHeight: "100vh", background: "var(--bg)", color: "var(--text)", fontFamily: "var(--body)", maxWidth: "var(--shell)", margin: "0 auto" }}>
 
       <SaveFailureBanner />
 
@@ -330,23 +338,33 @@ export default function App() {
       <div style={{ background: "var(--header-bg)", borderBottom: "1px solid var(--border)", padding: "14px var(--content-px)", position: "sticky", top: 0, zIndex: 20 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div>
-            {prefs.name && (
-              <div style={{ fontSize: 11, letterSpacing: 4, color: "var(--accent)", textTransform: "uppercase", marginBottom: 2 }}>
-                🪖 {prefs.name}
-              </div>
-            )}
-            <div style={{ fontSize: 20, fontWeight: "bold", letterSpacing: -0.3, lineHeight: 1 }}>Military Calisthenics</div>
+            <div style={{ fontSize: 14, color: "var(--muted)", marginBottom: 2 }}>
+              {getGreeting()}{prefs.name ? `, ${prefs.name}` : ""}
+            </div>
+            <div style={{ fontFamily: "var(--display)", fontSize: 22, fontWeight: 700, lineHeight: 1 }}>Operation Fit</div>
           </div>
+          <div style={{ display: "flex", gap: 8, flexShrink: 0 }}>
+          <button
+            aria-label="Open AI coach"
+            onClick={() => setCoachOpen(true)}
+            style={{
+              background: "var(--surface2)", border: "1px solid var(--border2)",
+              borderRadius: 10, width: 44, height: 44, cursor: "pointer",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              color: "var(--text)",
+            }}
+          ><FiMessageSquare size={18} /></button>
           <button
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             onClick={() => setTheme(t => t === "dark" ? "light" : "dark")}
             style={{
               background: "var(--surface2)", border: "1px solid var(--border2)",
-              borderRadius: 10, width: 36, height: 36, cursor: "pointer",
+              borderRadius: 10, width: 44, height: 44, cursor: "pointer",
               display: "flex", alignItems: "center", justifyContent: "center",
               color: "var(--muted)", flexShrink: 0,
             }}
-          >{theme === "dark" ? <FiSun size={16} /> : <FiMoon size={16} />}</button>
+          >{theme === "dark" ? <FiSun size={18} /> : <FiMoon size={18} />}</button>
+          </div>
         </div>
       </div>
 
@@ -416,7 +434,7 @@ export default function App() {
       {/* ── Bottom Nav ── */}
       <nav aria-label="Main" style={{
         position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)",
-        width: "100%", maxWidth: 480,
+        width: "100%", maxWidth: "var(--shell)",
         background: "var(--header-bg)", borderTop: "1px solid var(--border)",
         display: "flex", zIndex: 50,
         paddingBottom: "max(8px, env(safe-area-inset-bottom))",
@@ -443,8 +461,7 @@ export default function App() {
               }} />
               <Icon size={20} color={active ? "var(--accent)" : "var(--muted)"} />
               <span style={{
-                fontSize: 11, letterSpacing: 0.5, textTransform: "uppercase",
-                color: active ? "var(--accent)" : "var(--muted)",
+                fontSize: 13,                color: active ? "var(--accent-text)" : "var(--muted)",
                 fontFamily: "inherit",
               }}>{label}</span>
             </button>
@@ -458,26 +475,6 @@ export default function App() {
       {/* Toast */}
       {toast && <Toast message={toast} onDone={() => setToast(null)} />}
 
-      {/* ── AI Coach FAB ── */}
-      <div style={{
-        position: "fixed", bottom: 76, left: "50%", transform: "translateX(-50%)",
-        width: "100%", maxWidth: 480, pointerEvents: "none", zIndex: 60,
-      }}>
-        <button
-          aria-label="Open AI coach"
-          onClick={() => setCoachOpen(true)}
-          style={{
-            position: "absolute", right: 18, bottom: 0,
-            width: 52, height: 52, borderRadius: "50%",
-            background: "var(--accent)", border: "none",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            boxShadow: "0 4px 20px #e85d2666", cursor: "pointer",
-            pointerEvents: "auto",
-          }}
-        >
-          <FiMessageSquare size={22} color="#fff" />
-        </button>
-      </div>
 
       {/* ── AI Coach Chat ── */}
       <CoachChat

@@ -262,6 +262,24 @@ describe("movement details and swaps", () => {
     expect(screen.getByText(new RegExp(`Swapped in · was ${original.replace(/[()]/g, "\\$&")}`))).toBeTruthy();
   });
 
+  it("warns during a workout only about areas you listed", () => {
+    const warningsSeen = (ailments) => {
+      cleanup();
+      seed();
+      localStorage.setItem("pt-prefs", JSON.stringify({ ailments, gymType: "bodyweight", restDuration: 30, autoSwap: false }));
+      render(<App />);
+      click(/Start Workout/);
+      let seen = 0;
+      for (let i = 0; i < 8; i++) {
+        if (screen.queryByText(/^Take care/)) seen++;
+        click("Skip Exercise");
+      }
+      return seen;
+    };
+    expect(warningsSeen([])).toBe(0);
+    expect(warningsSeen(["wrists", "shoulders"])).toBeGreaterThan(0);
+  });
+
   it("turning auto-swap off brings back the original plan with Modify badges", () => {
     seed();
     localStorage.setItem("pt-prefs", JSON.stringify({ ailments: ["wrists", "shoulders"], gymType: "bodyweight", restDuration: 30, autoSwap: false }));

@@ -7,8 +7,7 @@ import { downloadBackup, importData, validateBackup } from "../utils/storage";
 function SectionHeader({ label }) {
   return (
     <div style={{
-      fontSize: 11, color: "var(--muted3)", letterSpacing: 3,
-      textTransform: "uppercase", marginTop: 24, marginBottom: 8,
+      fontSize: 13, color: "var(--muted3)",      marginTop: 24, marginBottom: 8,
     }}>{label}</div>
   );
 }
@@ -16,7 +15,7 @@ function SectionHeader({ label }) {
 function Card({ children, danger }) {
   return (
     <div style={{
-      background: danger ? "#1a080822" : "var(--surface)",
+      background: danger ? "color-mix(in srgb, var(--danger) 13%, transparent)" : "var(--surface)",
       border: `1px solid ${danger ? "var(--danger-border)" : "var(--border)"}`,
       borderRadius: 13, overflow: "hidden",
     }}>
@@ -33,7 +32,7 @@ function Row({ children, style }) {
   );
 }
 
-const labelStyle = { fontSize: 11, color: "var(--muted3)", letterSpacing: 1, textTransform: "uppercase", marginBottom: 8 };
+const labelStyle = { fontSize: 13, color: "var(--muted3)", marginBottom: 8 };
 
 /** Destructive action that needs a second tap within a few seconds. */
 function ConfirmButton({ label, confirmLabel = "Tap again to confirm", onConfirm, style }) {
@@ -46,7 +45,7 @@ function ConfirmButton({ label, confirmLabel = "Tap again to confirm", onConfirm
   return (
     <button
       onClick={() => { if (armed) { setArmed(false); onConfirm(); } else setArmed(true); }}
-      style={{ ...style, ...(armed ? { background: "#ef4444", color: "#fff", borderColor: "#ef4444" } : null) }}
+      style={{ ...style, ...(armed ? { background: "var(--danger)", color: "var(--bg)", borderColor: "var(--danger)" } : null) }}
     >{armed ? confirmLabel : label}</button>
   );
 }
@@ -74,10 +73,10 @@ function ApiKeySection({ inputStyle }) {
         <label htmlFor="api-key" style={{ ...labelStyle, display: "block" }}>Anthropic API Key</label>
         {saved ? (
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div style={{ flex: 1, fontSize: 13, fontFamily: "monospace", color: "var(--text)" }}>{masked}</div>
+            <div style={{ flex: 1, fontSize: 15, fontFamily: "monospace", color: "var(--text)" }}>{masked}</div>
             <button onClick={remove} style={{
               padding: "8px 14px", borderRadius: 9, border: "1px solid var(--border2)",
-              background: "transparent", color: "var(--muted)", fontSize: 12,
+              background: "transparent", color: "var(--muted)", fontSize: 14,
               fontFamily: "inherit", cursor: "pointer",
             }}>Remove</button>
           </div>
@@ -95,13 +94,13 @@ function ApiKeySection({ inputStyle }) {
             <button onClick={save} disabled={!draft.trim()} style={{
               padding: "0 16px", borderRadius: 10, border: "none",
               background: draft.trim() ? "var(--accent)" : "var(--surface3)",
-              color: draft.trim() ? "#fff" : "var(--muted3)",
-              fontSize: 13, fontWeight: "bold", fontFamily: "inherit",
+              color: draft.trim() ? "var(--on-accent)" : "var(--muted3)",
+              fontSize: 15, fontWeight: "bold", fontFamily: "inherit",
               cursor: draft.trim() ? "pointer" : "default", flexShrink: 0,
             }}>Save</button>
           </div>
         )}
-        <div style={{ fontSize: 11, color: "var(--muted)", marginTop: 10, lineHeight: 1.5 }}>
+        <div style={{ fontSize: 13, color: "var(--muted)", marginTop: 10, lineHeight: 1.5 }}>
           Enables coach chat, form tips, the pre-workout brief, and the weekly summary.
           The key is stored only on this device and is never included in backups.
         </div>
@@ -151,14 +150,14 @@ function DataSection() {
   const btn = {
     flex: 1, padding: "10px 0", borderRadius: 9,
     border: "1px solid var(--border2)", background: "transparent",
-    color: "var(--text)", fontSize: 13, fontFamily: "inherit", cursor: "pointer",
+    color: "var(--text)", fontSize: 15, fontFamily: "inherit", cursor: "pointer",
   };
 
   return (
     <Card>
       <Row style={{ borderBottom: "none" }}>
-        <div style={{ fontSize: 13, fontWeight: "bold", marginBottom: 3 }}>Backup &amp; Restore</div>
-        <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.4, marginBottom: 12 }}>
+        <div style={{ fontSize: 15, fontWeight: "bold", marginBottom: 3 }}>Backup &amp; Restore</div>
+        <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.4, marginBottom: 12 }}>
           Your history lives only in this browser. Export a backup file now and then, or to move to another device.
         </div>
         <div style={{ display: "flex", gap: 8 }}>
@@ -167,19 +166,19 @@ function DataSection() {
           <input ref={fileRef} type="file" accept="application/json,.json" onChange={handleFile} hidden />
         </div>
         {pending && (
-          <div role="alert" style={{ marginTop: 12, padding: "10px 12px", borderRadius: 9, background: "var(--warn-surface)", border: "1px solid #f59e0b44" }}>
-            <div style={{ fontSize: 12, color: "var(--text)", lineHeight: 1.5, marginBottom: 10 }}>
+          <div role="alert" style={{ marginTop: 12, padding: "10px 12px", borderRadius: 9, background: "var(--warn-surface)", border: "1px solid color-mix(in srgb, var(--warn) 27%, transparent)" }}>
+            <div style={{ fontSize: 14, color: "var(--text)", lineHeight: 1.5, marginBottom: 10 }}>
               Replace <strong>all current data</strong> on this device with <strong>{pending.name}</strong>
               {pending.backup.exportedAt ? ` (exported ${pending.backup.exportedAt.slice(0, 10)})` : ""}? This can't be undone.
             </div>
             <div style={{ display: "flex", gap: 8 }}>
               <button onClick={() => setPending(null)} style={btn}>Cancel</button>
-              <button onClick={confirmImport} style={{ ...btn, border: "none", background: "#f59e0b", color: "#000", fontWeight: "bold" }}>Replace data</button>
+              <button onClick={confirmImport} style={{ ...btn, border: "none", background: "var(--warn)", color: "var(--bg)", fontWeight: "bold" }}>Replace data</button>
             </div>
           </div>
         )}
         {status && (
-          <div role="status" style={{ fontSize: 12, marginTop: 10, color: status.ok ? "#4ade80" : "#ef4444" }}>{status.text}</div>
+          <div role="status" style={{ fontSize: 14, marginTop: 10, color: status.ok ? "var(--done)" : "var(--danger)" }}>{status.text}</div>
         )}
       </Row>
     </Card>
@@ -208,7 +207,7 @@ export default function SettingsTab({
           />
         </Row>
         <Row style={{ borderBottom: "none" }}>
-          <div style={{ fontSize: 11, color: "var(--muted3)", letterSpacing: 1, textTransform: "uppercase", marginBottom: 10 }}>Age Range</div>
+          <div style={{ fontSize: 13, color: "var(--muted3)", marginBottom: 10 }}>Age Range</div>
           <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>
             {AGE_RANGES.map(range => {
               const active = prefs.ageRange === range;
@@ -216,9 +215,9 @@ export default function SettingsTab({
                 <button key={range} aria-pressed={active} onClick={() => setPrefs(p => ({ ...p, ageRange: active ? "" : range }))} style={{
                   padding: "8px 16px", borderRadius: 20, border: "1px solid",
                   borderColor: active ? "var(--accent)" : "var(--border2)",
-                  background: active ? "#e85d2622" : "transparent",
-                  color: active ? "var(--accent)" : "var(--muted3)",
-                  fontSize: 13, fontFamily: "inherit", cursor: "pointer",
+                  background: active ? "color-mix(in srgb, var(--accent) 13%, transparent)" : "transparent",
+                  color: active ? "var(--accent-text)" : "var(--muted3)",
+                  fontSize: 15, fontFamily: "inherit", cursor: "pointer",
                 }}>{range}</button>
               );
             })}
@@ -230,7 +229,7 @@ export default function SettingsTab({
       <SectionHeader label="Workout" />
       <Card>
         <Row>
-          <div style={{ fontSize: 11, color: "var(--muted3)", letterSpacing: 1, textTransform: "uppercase", marginBottom: 10 }}>Gym Setup</div>
+          <div style={{ fontSize: 13, color: "var(--muted3)", marginBottom: 10 }}>Gym Setup</div>
           <div role="radiogroup" aria-label="Gym setup" style={{ display: "flex", flexDirection: "column", gap: 7 }}>
             {GYM_TYPES.map(gym => {
               const active = (prefs.gymType ?? "bodyweight") === gym.key;
@@ -243,7 +242,7 @@ export default function SettingsTab({
                     display: "flex", alignItems: "center", gap: 12,
                     padding: "10px 14px", borderRadius: 10, border: "1px solid",
                     borderColor: active ? "var(--accent)" : "var(--border2)",
-                    background: active ? "#e85d2622" : "transparent",
+                    background: active ? "color-mix(in srgb, var(--accent) 13%, transparent)" : "transparent",
                     cursor: "pointer", fontFamily: "inherit", textAlign: "left",
                     transition: "border-color 0.15s, background 0.15s",
                   }}
@@ -257,21 +256,21 @@ export default function SettingsTab({
                     {active && <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#fff" }} />}
                   </div>
                   <div>
-                    <div style={{ fontSize: 13, fontWeight: active ? "bold" : "normal", color: active ? "var(--accent)" : "var(--text)" }}>{gym.label}</div>
-                    <div style={{ fontSize: 11, color: "var(--muted)", marginTop: 1 }}>{gym.note}</div>
+                    <div style={{ fontSize: 15, fontWeight: active ? "bold" : "normal", color: active ? "var(--accent-text)" : "var(--text)" }}>{gym.label}</div>
+                    <div style={{ fontSize: 13, color: "var(--muted)", marginTop: 1 }}>{gym.note}</div>
                   </div>
                 </button>
               );
             })}
           </div>
           {(prefs.gymType ?? "bodyweight") !== "bodyweight" && (
-            <div style={{ fontSize: 11, color: "var(--muted2)", marginTop: 10, padding: "8px 10px", background: "var(--surface2)", borderRadius: 8, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 13, color: "var(--muted2)", marginTop: 10, padding: "8px 10px", background: "var(--surface2)", borderRadius: 8, lineHeight: 1.5 }}>
 Weighted alternatives replace bodyweight moves in your workouts where one exists.
             </div>
           )}
         </Row>
         <Row style={{ borderBottom: "none" }}>
-          <div style={{ fontSize: 11, color: "var(--muted3)", letterSpacing: 1, textTransform: "uppercase", marginBottom: 10 }}>Rest Between Sets</div>
+          <div style={{ fontSize: 13, color: "var(--muted3)", marginBottom: 10 }}>Rest Between Sets</div>
           <div style={{ display: "flex", gap: 7 }}>
             {[
               { value: 30,  label: "30s" },
@@ -288,9 +287,9 @@ Weighted alternatives replace bodyweight moves in your workouts where one exists
                   style={{
                     flex: 1, padding: "10px 0", borderRadius: 20, border: "1px solid",
                     borderColor: active ? "var(--accent)" : "var(--border2)",
-                    background: active ? "#e85d2622" : "transparent",
-                    color: active ? "var(--accent)" : "var(--muted3)",
-                    fontSize: 13, fontFamily: "inherit", cursor: "pointer",
+                    background: active ? "color-mix(in srgb, var(--accent) 13%, transparent)" : "transparent",
+                    color: active ? "var(--accent-text)" : "var(--muted3)",
+                    fontSize: 15, fontFamily: "inherit", cursor: "pointer",
                     fontWeight: active ? "bold" : "normal",
                   }}
                 >{opt.label}</button>
@@ -302,8 +301,8 @@ Weighted alternatives replace bodyweight moves in your workouts where one exists
 
       {/* ── Physical Limitations ── */}
       <SectionHeader label="Physical Limitations" />
-      <div style={{ fontSize: 11, color: "var(--muted2)", marginBottom: 12, lineHeight: 1.5 }}>
-        Conflicting exercises will show a <span style={{ color: "#f59e0b" }}>Modify</span> badge with safer alternatives.
+      <div style={{ fontSize: 13, color: "var(--muted2)", marginBottom: 12, lineHeight: 1.5 }}>
+        Conflicting exercises will show a <span style={{ color: "var(--warn)" }}>Modify</span> badge with safer alternatives.
       </div>
       <Card>
         {AILMENTS.map((a, idx) => {
@@ -324,16 +323,16 @@ Weighted alternatives replace bodyweight moves in your workouts where one exists
             >
               <div style={{
                 width: 20, height: 20, borderRadius: 6, flexShrink: 0,
-                border: `2px solid ${active ? "#f59e0b" : "var(--border3)"}`,
-                background: active ? "#f59e0b" : "transparent",
+                border: `2px solid ${active ? "var(--warn)" : "var(--border3)"}`,
+                background: active ? "var(--warn)" : "transparent",
                 display: "flex", alignItems: "center", justifyContent: "center",
                 transition: "background 0.15s, border-color 0.15s",
               }}>
-                {active && <span style={{ fontSize: 11, color: "#000", fontWeight: "bold" }}>✓</span>}
+                {active && <span style={{ fontSize: 13, color: "var(--bg)", fontWeight: "bold" }}>✓</span>}
               </div>
               <div>
-                <div style={{ fontSize: 14, fontWeight: "bold", color: active ? "#f59e0b" : "var(--text)", marginBottom: 2 }}>{a.label}</div>
-                <div style={{ fontSize: 11, color: "var(--muted)" }}>{a.note}</div>
+                <div style={{ fontSize: 16, fontWeight: "bold", color: active ? "var(--warn)" : "var(--text)", marginBottom: 2 }}>{a.label}</div>
+                <div style={{ fontSize: 13, color: "var(--muted)" }}>{a.note}</div>
               </div>
             </div>
           );
@@ -351,8 +350,8 @@ Weighted alternatives replace bodyweight moves in your workouts where one exists
             style={{ display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }}
           >
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 13, fontWeight: "bold", marginBottom: 3 }}>Auto-swap flagged exercises</div>
-              <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.4 }}>
+              <div style={{ fontSize: 15, fontWeight: "bold", marginBottom: 3 }}>Auto-swap flagged exercises</div>
+              <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.4 }}>
                 Replace anything that conflicts with your limitations with its safer option automatically. You can undo any swap from the workout.
               </div>
             </div>
@@ -385,8 +384,8 @@ Weighted alternatives replace bodyweight moves in your workouts where one exists
         <Row style={{ borderBottom: "none" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
-              <div style={{ fontSize: 13, fontWeight: "bold", marginBottom: 3 }}>Restart 30-Day Mission</div>
-              <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.4 }}>
+              <div style={{ fontSize: 15, fontWeight: "bold", marginBottom: 3 }}>Restart 30-Day Mission</div>
+              <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.4 }}>
                 Begins again at week 1. Your history and streak are kept.
               </div>
             </div>
@@ -395,9 +394,9 @@ Weighted alternatives replace bodyweight moves in your workouts where one exists
               onConfirm={restartMission}
               style={{
                 padding: "9px 16px", borderRadius: 9, marginLeft: 12,
-                border: "1px solid #e85d2666", background: "#e85d2614",
-                color: "var(--accent)", fontSize: 12, fontFamily: "inherit",
-                cursor: "pointer", letterSpacing: 0.5, flexShrink: 0,
+                border: "1px solid color-mix(in srgb, var(--accent) 40%, transparent)", background: "color-mix(in srgb, var(--accent) 8%, transparent)",
+                color: "var(--accent-text)", fontSize: 14, fontFamily: "inherit",
+                cursor: "pointer", flexShrink: 0,
                 fontWeight: "bold",
               }}
             />
@@ -411,8 +410,8 @@ Weighted alternatives replace bodyweight moves in your workouts where one exists
         <Row style={{ borderBottom: "none" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
-              <div style={{ fontSize: 13, fontWeight: "bold", color: "#ef4444", marginBottom: 3 }}>Reset Workout Progress</div>
-              <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.4 }}>
+              <div style={{ fontSize: 15, fontWeight: "bold", color: "var(--danger)", marginBottom: 3 }}>Reset Workout Progress</div>
+              <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.4 }}>
                 Clears all logged sets and completed days. Keeps profile.
               </div>
             </div>
@@ -421,9 +420,9 @@ Weighted alternatives replace bodyweight moves in your workouts where one exists
               onConfirm={resetProgress}
               style={{
                 padding: "9px 16px", borderRadius: 9, marginLeft: 12,
-                border: "1px solid var(--danger-border)", background: "#ef444414",
-                color: "#ef4444", fontSize: 12, fontFamily: "inherit",
-                cursor: "pointer", letterSpacing: 0.5, flexShrink: 0,
+                border: "1px solid var(--danger-border)", background: "color-mix(in srgb, var(--danger) 8%, transparent)",
+                color: "var(--danger)", fontSize: 14, fontFamily: "inherit",
+                cursor: "pointer", flexShrink: 0,
                 fontWeight: "bold",
               }}
             />

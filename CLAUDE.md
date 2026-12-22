@@ -21,6 +21,11 @@ Client-only React PWA. No backend; all data is in the browser's localStorage.
 - Every exercise needs an entry in `data/exerciseDemos.js`.
 - Library-only categories are never scheduled or suggested.
 
+## UI
+- Colours come from the tokens in `src/index.css` (both themes). For see-through versions use `tint()` from `utils/tint.js`; never append hex alpha.
+- Orange is for actions, green for done, yellow for caution.
+- Controls are at least 44px; reading text is 13px or more, in sentence case.
+
 ## Data and secrets
 - Write through `writeStorage`/`saveStorage` in `utils/storage.js`, so failures are shown to the user.
 - Validate anything loaded or imported before using it.

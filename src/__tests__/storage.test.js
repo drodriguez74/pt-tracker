@@ -46,7 +46,7 @@ describe("backup", () => {
 
   it("rejects files that aren't backups, without touching data", () => {
     localStorage.setItem("pt-completed", '{"keep":true}');
-    expect(() => importData({ hello: "world" })).toThrow(/Not a PT Tracker backup/);
+    expect(() => importData({ hello: "world" })).toThrow(/Not an Operation Fit backup/);
     expect(() => validateBackup({ app: "pt-tracker", data: { evil: "x" } })).toThrow(/malformed/);
     expect(() => validateBackup({ app: "pt-tracker", data: { "pt-x": 5 } })).toThrow(/malformed/);
     expect(localStorage.getItem("pt-completed")).toBe('{"keep":true}');

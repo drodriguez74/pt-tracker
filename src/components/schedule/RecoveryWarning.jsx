@@ -64,24 +64,17 @@ export default function RecoveryWarning({ completed, dayExercises, todayStr }) {
   }
 
   return (
-    <div style={{
-      background: "var(--warn-surface)", border: "1px solid #f59e0b44",
-      borderLeft: "3px solid #f59e0b",
-      borderRadius: 10, padding: "12px 14px", marginBottom: 8,
-      position: "relative",
+    <details style={{
+      background: "var(--warn-surface)", border: "1px solid var(--caution-border)",
+      borderRadius: 10, padding: "0 14px", marginBottom: 8,
     }}>
-      <button
-        aria-label="Dismiss recovery warning"
-        onClick={dismiss}
-        style={{ position: "absolute", top: 8, right: 10, background: "none", border: "none", color: "var(--muted3)", cursor: "pointer", fontSize: 14, lineHeight: 1, padding: 0 }}
-      >✕</button>
-      <div style={{ fontSize: 11, color: "#f59e0b", letterSpacing: 3, textTransform: "uppercase", marginBottom: 8 }}>
-        Recovery Heads-Up
-      </div>
+      <summary style={{ fontSize: 15, color: "var(--warn)" }}>
+        {warnings.length === 1 ? "1 recovery note" : `${warnings.length} recovery notes`}
+      </summary>
       {warnings.map((w, i) => (
         <div key={i} style={{ display: "flex", gap: 8, marginBottom: i < warnings.length - 1 ? 6 : 0 }}>
-          <span style={{ color: "#f59e0b", fontSize: 11, marginTop: 2, flexShrink: 0 }}>▸</span>
-          <span style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.45 }}>
+          <span style={{ color: "var(--warn)", fontSize: 13, marginTop: 2, flexShrink: 0 }}>▸</span>
+          <span style={{ fontSize: 14, color: "var(--muted)", lineHeight: 1.45 }}>
             {w.type === "overlap"
               ? <><span style={{ color: "var(--text)", fontWeight: "bold" }}>{MUSCLE_LABELS[w.group]}</span> muscles hit yesterday ({w.examples}) — reduce volume or sub easier variants</>
               : <><span style={{ color: "var(--text)", fontWeight: "bold" }}>{w.streak} training days</span> in a row — consider lighter effort today</>
@@ -89,6 +82,11 @@ export default function RecoveryWarning({ completed, dayExercises, todayStr }) {
           </span>
         </div>
       ))}
-    </div>
+      <button
+        aria-label="Dismiss recovery warning"
+        onClick={dismiss}
+        style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 14, fontFamily: "inherit", textDecoration: "underline", padding: 0 }}
+      >Hide for today</button>
+    </details>
   );
 }

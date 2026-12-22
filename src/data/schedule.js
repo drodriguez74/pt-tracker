@@ -25,12 +25,12 @@ export const PROGRESSION = [
 // - catCounts drives how many exercises per category (replaces hardcoded slice(0,3))
 // - warmup key maps to WARMUP_PRESETS
 export const weekSchedule = [
-  { day: "MON", focus: "Upper Body",      color: "#e85d26",      cats: ["pushVariations", "dipsTriCeps"],                    catCounts: [3, 2], warmup: "upper" },
-  { day: "TUE", focus: "Core + Lower",   color: "#22c55e",      cats: ["core", "lowerBody"],                               catCounts: [3, 3], warmup: "lower" },
+  { day: "MON", focus: "Upper Body",      color: "var(--text)", cats: ["pushVariations", "dipsTriCeps"],                    catCounts: [3, 2], warmup: "upper" },
+  { day: "TUE", focus: "Core + Lower",   color: "var(--text)", cats: ["core", "lowerBody"],                               catCounts: [3, 3], warmup: "lower" },
   { day: "WED", focus: "Rest",            color: "var(--muted)", cats: [] },
-  { day: "THU", focus: "Full Body",       color: "#8b5cf6",      cats: ["pushVariations", "pullVariations", "lowerBody", "core"], catCounts: [2, 2, 2, 2], warmup: "full" },
-  { day: "FRI", focus: "Back + Cardio",  color: "#0ea5e9",      cats: ["back", "cardioConditioning"],                      catCounts: [4, 3], warmup: "lower" },
-  { day: "SAT", focus: "Core + Mobility",color: "#10b981",      cats: ["core", "mobilityWarmup"],                          catCounts: [3, 3] },
+  { day: "THU", focus: "Full Body",       color: "var(--text)", cats: ["pushVariations", "pullVariations", "lowerBody", "core"], catCounts: [2, 2, 2, 2], warmup: "full" },
+  { day: "FRI", focus: "Back + Cardio",  color: "var(--text)", cats: ["back", "cardioConditioning"],                      catCounts: [4, 3], warmup: "lower" },
+  { day: "SAT", focus: "Core + Mobility",color: "var(--text)", cats: ["core", "mobilityWarmup"],                          catCounts: [3, 3] },
   { day: "SUN", focus: "Rest",            color: "var(--muted)", cats: [] },
 ];
 
