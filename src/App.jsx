@@ -12,7 +12,7 @@ import ProgressTab from "./tabs/ProgressTab";
 import SettingsTab from "./tabs/SettingsTab";
 import { ALL_EXERCISES, AILMENTS } from "./data/exercises";
 import { weekSchedule, DAY_ABBRS, TARGET_WORKOUTS, DEFAULT_PREFS, calcStreak } from "./data/schedule";
-import { localDateStr, daysBetween } from "./utils/dates";
+import { localDateStr, daysBetween, getWeekDates } from "./utils/dates";
 import { getSetCount, isExerciseDone, setKey, setsDoneCount } from "./utils/exercise";
 import { applySwaps, buildDayExercises, buildGentleSession, progressionForWeek, safeSubstitute } from "./utils/rotation";
 import { loadStorage, usePersistentState, pruneDatedKeys } from "./utils/storage";
@@ -72,7 +72,6 @@ export default function App() {
   const todayStr = localDateStr();
   const missionDay = missionStartDate ? Math.max(1, daysBetween(missionStartDate, todayStr) + 1) : 1;
   const weekNumber = Math.floor((missionDay - 1) / 7);
-  const weekProg = progressionForWeek(weekNumber);
   const gymType = prefs.gymType;
 
   const dayData = weekSchedule.find(d => d.day === selectedDay);
@@ -81,12 +80,19 @@ export default function App() {
   const autoSwap = prefs.autoSwap ?? true;
   const manualSwaps = swapState.date === todayStr ? swapState.map : null;
 
+  // The selected tab is a day of this calendar week. Mission weeks start on any
+  // weekday, so that day may belong to a different mission week than today.
+  const selectedDateStr = getWeekDates(0)[weekSchedule.findIndex(d => d.day === selectedDay)];
+  const selectedWeek = missionStartDate
+    ? Math.floor(Math.max(0, daysBetween(missionStartDate, selectedDateStr)) / 7)
+    : 0;
+
   const dayExercises = useMemo(
-    () => applySwaps(buildDayExercises(selectedDay, { rotationWeek: weekNumber, gymType }), {
-      ailments, autoSwap, progressionWeek: weekNumber,
+    () => applySwaps(buildDayExercises(selectedDay, { rotationWeek: selectedWeek, gymType }), {
+      ailments, autoSwap, progressionWeek: selectedWeek,
       manual: (isTodaySelected && manualSwaps) || {},
     }),
-    [selectedDay, weekNumber, gymType, ailments, autoSwap, manualSwaps, isTodaySelected]
+    [selectedDay, selectedWeek, gymType, ailments, autoSwap, manualSwaps, isTodaySelected]
   );
 
   // Exercises for another day's session (make-up / train-ahead). The rotation is
@@ -101,7 +107,7 @@ export default function App() {
     [weekNumber, gymType, ailments, autoSwap]
   );
 
-  const dayDone = dayExercises.filter(e => isExerciseDone(completed, todayStr, e)).length;
+  const dayDone = dayExercises.filter(e => isExerciseDone(completed, selectedDateStr, e)).length;
 
   // ── Workout session ────────────────────────────────────────────────────────
 
@@ -346,7 +352,7 @@ export default function App() {
             selectedDay={selectedDay} setSelectedDay={setSelectedDay}
             dayData={dayData} dayExercises={dayExercises} dayDone={dayDone}
             todayStr={todayStr} completed={completed}
-            missionStartDate={missionStartDate} weekProg={weekProg}
+            missionStartDate={missionStartDate} weekProg={progressionForWeek(selectedWeek)}
             hasCaution={hasCaution} toggleSet={toggleSet}
             getSwapFor={getSwapFor} swapExercise={swapExercise} undoSwap={undoSwap}
             startGentleSession={startGentleSession}

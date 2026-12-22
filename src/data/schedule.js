@@ -60,10 +60,11 @@ function onlyRestDaysBetween(from, to, isRestDay) {
 
 /**
  * Streak of active days. Scheduled rest days never break a streak (and don't
- * add to it) — only missing a scheduled training day does.
+ * add to it) — only missing a scheduled training day does. Dates after `today`
+ * are ignored.
  */
 export function calcStreak(dates, { today = localDateStr(), isRestDay = isScheduledRestDay } = {}) {
-  const sorted = [...new Set(dates)].sort();
+  const sorted = [...new Set(dates)].filter(d => d <= today).sort();
   if (!sorted.length) return { current: 0, best: 0, total: 0 };
   let streak = 1, best = 1;
   for (let i = 1; i < sorted.length; i++) {
@@ -71,6 +72,6 @@ export function calcStreak(dates, { today = localDateStr(), isRestDay = isSchedu
     if (streak > best) best = streak;
   }
   const last = sorted[sorted.length - 1];
-  const alive = last >= today || onlyRestDaysBetween(last, today, isRestDay);
+  const alive = last === today || onlyRestDaysBetween(last, today, isRestDay);
   return { current: alive ? streak : 0, best, total: sorted.length };
 }
