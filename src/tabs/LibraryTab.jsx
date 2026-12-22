@@ -3,14 +3,14 @@ import { categories, exerciseCategoryMap } from "../data/exercises";
 import { tint } from "../utils/tint";
 
 const DIFFICULTY = {
-  beginner:     { label: "Beginner",     color: "var(--done)" },
+  beginner:     { label: "Beginner",     color: "var(--green)" },
   intermediate: { label: "Intermediate", color: "var(--warn)" },
   advanced:     { label: "Advanced",     color: "var(--danger)" },
 };
 
 const DIFF_FILTERS = [
   { key: "all" },
-  { key: "beginner",     color: "var(--done)" },
+  { key: "beginner",     color: "var(--green)" },
   { key: "intermediate", color: "var(--warn)" },
   { key: "advanced",     color: "var(--danger)" },
 ];
@@ -24,7 +24,7 @@ function DiffBar({ exercises }) {
   const total = (b + i + a) || 1;
   return (
     <div style={{ display: "flex", height: 3, borderRadius: 2, overflow: "hidden", width: "100%", gap: 1 }}>
-      {b > 0 && <div style={{ flex: b / total, background: "color-mix(in srgb, var(--done) 47%, transparent)" }} />}
+      {b > 0 && <div style={{ flex: b / total, background: "color-mix(in srgb, var(--green) 47%, transparent)" }} />}
       {i > 0 && <div style={{ flex: i / total, background: "color-mix(in srgb, var(--warn) 47%, transparent)" }} />}
       {a > 0 && <div style={{ flex: a / total, background: "color-mix(in srgb, var(--danger) 47%, transparent)" }} />}
     </div>

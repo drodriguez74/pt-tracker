@@ -112,7 +112,7 @@ export default function ScheduleTab({
                 {isRest && !restDayWorked ? (
                   <div style={{ width: 14, height: 2, borderRadius: 1, background: "var(--border2)" }} />
                 ) : isDone || restDayWorked ? (
-                  <div style={{ width: 6, height: 6, borderRadius: "50%", background: restDayWorked ? "var(--done)" : d.color }} />
+                  <div style={{ width: 6, height: 6, borderRadius: "50%", background: restDayWorked ? "var(--teal)" : d.color }} />
                 ) : (
                   <div style={{
                     width: 6, height: 6, borderRadius: "50%",
@@ -128,7 +128,7 @@ export default function ScheduleTab({
       {/* ── What's on ── */}
       <div style={{ marginBottom: 12 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12 }}>
-          <h1 style={{ fontFamily: "var(--display)", fontSize: 32, fontWeight: 700, lineHeight: 1.05 }}>
+          <h1 style={{ fontFamily: "var(--display)", fontSize: 32, fontWeight: 700, lineHeight: 1.05, color: dayData?.color }}>
             {dayData?.focus}
           </h1>
           {dayExercises.length > 0 && (
@@ -229,7 +229,8 @@ export default function ScheduleTab({
               style={{
                 background: allDone ? "var(--success-surface)" : warn ? "var(--warn-surface)" : "var(--surface)",
                 border: `1px solid ${allDone ? "var(--done-border)" : warn ? "color-mix(in srgb, var(--warn) 27%, transparent)" : "var(--border)"}`,
-                                borderRadius: 11, marginBottom: 8, padding: "13px 14px",
+                                borderLeft: `3px solid ${allDone ? "var(--done)" : warn ? "var(--warn)" : dayData?.color || "var(--border)"}`,
+                borderRadius: 11, marginBottom: 8, padding: "13px 14px",
                 cursor: "pointer", userSelect: "none",
                 animation: justCompleted === ex.name ? "completePop 0.5s ease" : "none",
               }}
@@ -257,7 +258,7 @@ export default function ScheduleTab({
 
                 <span style={{
                   fontFamily: "var(--display)", fontSize: 22, fontWeight: 700, flexShrink: 0,
-                  color: warn ? "var(--warn)" : allDone ? "var(--done)" : "var(--muted)",
+                  color: warn ? "var(--warn)" : allDone ? "var(--done)" : dayData?.color || "var(--muted)",
                 }}>
                   {allDone && !isToday ? "✓ " : ""}{ex.sets}
                 </span>
@@ -285,7 +286,7 @@ export default function ScheduleTab({
                           flex: 1, height: 48, padding: 0, borderRadius: 6,
                           fontFamily: "var(--display)", fontSize: 22, fontWeight: 700,
                           background: done ? "var(--done)" : "transparent",
-                          color: done ? "var(--bg)" : "var(--muted)",
+                          color: done ? "var(--on-done)" : "var(--muted)",
                           border: `2px solid ${done ? "var(--done)" : "var(--border3)"}`,
                           cursor: "pointer",
                           transition: "background 0.15s, border-color 0.15s",
@@ -381,8 +382,8 @@ export default function ScheduleTab({
               style={{
                 display: "flex", alignItems: "center", gap: 5,
                 padding: "5px 12px", borderRadius: 20,
-                border: "1px solid color-mix(in srgb, var(--done) 27%, transparent)", background: "transparent",
-                color: "var(--done)", fontSize: 13, fontFamily: "inherit",
+                border: "1px solid color-mix(in srgb, var(--teal) 27%, transparent)", background: "transparent",
+                color: "var(--teal)", fontSize: 13, fontFamily: "inherit",
                 cursor: "pointer",              }}
             >
               + Log Activity
@@ -400,7 +401,7 @@ export default function ScheduleTab({
           dayActivities.map(a => (
             <div key={a.id} style={{
               background: "var(--surface)", border: "1px solid var(--border)",
-              borderLeft: "3px solid var(--done)",
+              borderLeft: "3px solid var(--teal)",
               borderRadius: 11, padding: "11px 14px", marginBottom: 8,
               display: "flex", alignItems: "center", gap: 10,
             }}>
@@ -409,7 +410,7 @@ export default function ScheduleTab({
                 <div style={{ fontSize: 15, fontWeight: "bold", color: "var(--text)" }}>
                   {a.label}
                   {a.value && (
-                    <span style={{ fontWeight: "normal", color: "var(--done)" }}> · {a.value} {a.unit}</span>
+                    <span style={{ fontWeight: "normal", color: "var(--teal)" }}> · {a.value} {a.unit}</span>
                   )}
                 </div>
                 {a.note && (

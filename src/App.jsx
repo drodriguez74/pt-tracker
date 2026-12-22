@@ -316,7 +316,7 @@ export default function App() {
         <SaveFailureBanner />
         <ActiveWorkoutView
         session={session}
-        dayData={session.label ? { focus: session.label, color: "var(--accent)" } : dayData}
+        dayData={session.label ? { focus: session.label, color: "var(--session)" } : dayData}
         onCompleteSet={completeSet}
         onSkipExercise={skipExercise}
         onSkipRest={skipRest}
