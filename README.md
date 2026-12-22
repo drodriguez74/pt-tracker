@@ -209,9 +209,9 @@ Conventions worth knowing:
 | `pt-api-key` | `string` | Anthropic API key; never exported |
 | `pt-prefs` | `object` | `{ name, ageRange, ailments[], gymType, restDuration }` |
 | `pt-coach-history` | `array` | Last 20 AI Coach messages |
-| `pt-form-tips:*` | `string` | Cached AI form cues per exercise + ailment combination |
-| `pt-weekly-narrative` | `object` | Cached weekly progress narrative `{ date, text }` |
-| `pt-brief:*` | `string` | Cached daily pre-workout brief (pruned after 7 days) |
+| `pt-form-tips:*` | `string` | Cached AI form cues, one per exercise; redone when the prompt changes |
+| `pt-weekly-narrative` | `object` | Cached weekly progress narrative `{ date, profile, text }`; redone daily or on profile change |
+| `pt-brief:*` | `string` | Cached pre-workout brief per day and prompt (pruned after 7 days) |
 | `pt-warn-dismissed:*` | `string` | Per-day dismissal state for recovery warning (pruned after 7 days) |
 
 ---
@@ -260,6 +260,7 @@ pt-tracker/
 │   │   ├── aiCoach.js              # Anthropic client: API key, one-shot + streaming
 │   │   ├── backupSchema.js         # Shape checks for imported backups
 │   │   ├── dates.js                # Local-date helpers (the only place dates are formatted)
+│   │   ├── radar.js                # Muscle-group balance scores
 │   │   ├── exercise.js             # Set parsing, progression, completed-set log helpers
 │   │   ├── rotation.js             # Weekly exercise rotation + gym mode
 │   │   └── storage.js              # localStorage, backup/restore, cache pruning

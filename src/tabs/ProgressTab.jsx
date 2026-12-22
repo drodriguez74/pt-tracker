@@ -1,50 +1,15 @@
 import { useState, useEffect, useMemo } from "react";
 import { weekSchedule, DAY_ABBRS, TARGET_WORKOUTS } from "../data/schedule";
-import { askCoach, hasApiKey } from "../utils/aiCoach";
+import { askCoach, hasApiKey, promptKey } from "../utils/aiCoach";
 import { addDays, formatDayLabel, getWeekDates, localDateStr, parseDateStr } from "../utils/dates";
 import { progressionForWeek } from "../utils/rotation";
+import { computeRadarScores, RADAR_AXES } from "../utils/radar";
 
 const NARRATIVE_KEY = "pt-weekly-narrative";
 
 // ── Constants ──────────────────────────────────────────────────────────────────
 
-const CAT_TO_AXIS = {
-  pushVariations: "Push", dipsTriCeps: "Push",
-  pullVariations: "Pull", back: "Pull",
-  lowerBody: "Legs",
-  core: "Core",
-  cardioConditioning: "Cardio",
-  mobilityWarmup: "Mobility",
-};
-const RADAR_AXES = ["Push", "Pull", "Legs", "Core", "Cardio", "Mobility"];
 const HEAT_WEEKS = 16;
-
-const ACTIVITY_TYPE_TO_AXIS = {
-  run: "Cardio", walk: "Cardio", bike: "Cardio", swim: "Cardio", sport: "Cardio",
-  yoga: "Mobility", stretch: "Mobility",
-};
-
-// ── Helpers ────────────────────────────────────────────────────────────────────
-
-function computeRadarScores(completedDates, activities = []) {
-  const scores = Object.fromEntries(RADAR_AXES.map(l => [l, 0]));
-  for (const dateStr of completedDates) {
-    const abbr = DAY_ABBRS[parseDateStr(dateStr).getDay()];
-    const day = weekSchedule.find(w => w.day === abbr);
-    if (!day) continue;
-    for (const cat of day.cats) {
-      const axis = CAT_TO_AXIS[cat];
-      if (axis) scores[axis]++;
-    }
-    // Warmup presets on weekday workouts include mobility movements — credit Mobility
-    if (day.warmup) scores["Mobility"]++;
-  }
-  for (const a of activities) {
-    const axis = ACTIVITY_TYPE_TO_AXIS[a.type];
-    if (axis) scores[axis]++;
-  }
-  return scores;
-}
 
 // ── Mission Ring ───────────────────────────────────────────────────────────────
 
@@ -441,9 +406,11 @@ function WeeklyNarrative({ prefs, streak, workoutsCompleted, missionDay, weekNum
     if (!hasApiKey() || workoutsCompleted === 0) return;
 
     const todayStr = localDateStr();
+    // Once a day; progress numbers may move on, but a profile change can't wait.
+    const profile = promptKey(prefs?.name ?? "", prefs?.ageRange ?? "", [...(prefs?.ailments ?? [])].sort().join(","));
     try {
       const cached = JSON.parse(localStorage.getItem(NARRATIVE_KEY) || "null");
-      if (cached?.date === todayStr) { setNarrative(cached.text); return; }
+      if (cached?.date === todayStr && cached.profile === profile) { setNarrative(cached.text); return; }
     } catch { /* stale */ }
 
     setLoading(true);
@@ -468,7 +435,7 @@ Ailments: ${prefs?.ailments?.length ? prefs.ailments.join(", ") : "none"}`,
       200
     ).then(text => {
       if (text) {
-        localStorage.setItem(NARRATIVE_KEY, JSON.stringify({ date: todayStr, text }));
+        localStorage.setItem(NARRATIVE_KEY, JSON.stringify({ date: todayStr, profile, text }));
         setNarrative(text);
       }
       setLoading(false);
@@ -504,12 +471,12 @@ Ailments: ${prefs?.ailments?.length ? prefs.ailments.join(", ") : "none"}`,
 
 export default function ProgressTab({
   streak, missionComplete, workoutsCompleted, missionDay,
-  completedWorkoutDates, activeAilments, prefs, weekNumber,
+  completedWorkoutDates, completed, activeAilments, prefs, weekNumber,
   restartMission, setActiveTab, activities,
 }) {
   const radarScores = useMemo(
-    () => computeRadarScores(completedWorkoutDates, activities ?? []),
-    [completedWorkoutDates, activities]
+    () => computeRadarScores({ completed, completedWorkoutDates, activities: activities ?? [] }),
+    [completed, completedWorkoutDates, activities]
   );
 
   return (
@@ -607,7 +574,7 @@ export default function ProgressTab({
           background: "var(--surface)", border: "1px solid var(--border)",
           borderRadius: 13, padding: "20px 16px", display: "flex", justifyContent: "center",
         }}>
-          {completedWorkoutDates.length === 0 ? (
+          {Object.values(radarScores).every(n => n === 0) ? (
             <div style={{ fontSize: 12, color: "var(--muted3)", padding: "36px 0", textAlign: "center" }}>
               Complete your first workout to see balance data.
             </div>

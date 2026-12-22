@@ -1,6 +1,14 @@
 // The single place the coach model is chosen.
 export const COACH_MODEL = "claude-haiku-4-5-20251001";
 
+/** Short fingerprint of everything that shapes a reply, for cache keys. */
+export function promptKey(...parts) {
+  const text = [COACH_MODEL, ...parts].join("\u0000");
+  let hash = 0x811c9dc5; // FNV-1a
+  for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
+  return (hash >>> 0).toString(36);
+}
+
 // The key is entered in Settings and lives only in this browser's localStorage.
 // It is never read from build-time env vars, so it can't end up in the bundle.
 const API_KEY_STORAGE = "pt-api-key";
