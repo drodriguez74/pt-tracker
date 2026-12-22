@@ -12,7 +12,7 @@ import ProgressTab from "./tabs/ProgressTab";
 import SettingsTab from "./tabs/SettingsTab";
 import { ALL_EXERCISES, AILMENTS } from "./data/exercises";
 import { weekSchedule, DAY_ABBRS, TARGET_WORKOUTS, DEFAULT_PREFS, calcStreak } from "./data/schedule";
-import { localDateStr, daysBetween, getWeekDates } from "./utils/dates";
+import { localDateStr, addDays, daysBetween, getWeekDates } from "./utils/dates";
 import { getSetCount, isExerciseDone, setKey, setsDoneCount } from "./utils/exercise";
 import { applySwaps, buildDayExercises, buildGentleSession, progressionForWeek, safeSubstitute } from "./utils/rotation";
 import { loadStorage, usePersistentState, pruneDatedKeys } from "./utils/storage";
@@ -218,10 +218,9 @@ export default function App() {
   // Undoing an automatic swap must pin the original, or it would just swap again.
   const undoSwap = (ex) => setSwap(ex.swappedFrom, ex.autoSwapped ? false : undefined);
 
-  const startMission = () => {
-    const today = localDateStr();
-    localStorage.setItem("pt-mission-start", today);
-    setMissionStartDate(today);
+  const startMission = (startDate = localDateStr()) => {
+    localStorage.setItem("pt-mission-start", startDate);
+    setMissionStartDate(startDate);
   };
 
   const completeOnboarding = () => {
@@ -236,9 +235,11 @@ export default function App() {
     setCompletedWorkoutDates([]);
   };
 
+  // A new mission keeps all history. If today's workout already counted for the
+  // old one, the new mission starts tomorrow so it begins at zero.
   const restartMission = () => {
-    startMission();
-    resetProgress();
+    const today = localDateStr();
+    startMission(completedWorkoutDates.includes(today) ? addDays(today, 1) : today);
   };
 
   // ── Derived display values ─────────────────────────────────────────────────
@@ -253,7 +254,13 @@ export default function App() {
     return difficultyFilter === "all" ? base : base.filter(e => e.difficulty === difficultyFilter);
   })();
 
-  const workoutsCompleted = completedWorkoutDates.length;
+  // Mission progress counts only what happened since this mission began; history,
+  // streaks and charts cover everything.
+  const inMission = (date) => !missionStartDate || date >= missionStartDate;
+  const workoutsCompleted = completedWorkoutDates.filter(inMission).length;
+  const missionActiveDays = new Set(
+    [...completedWorkoutDates, ...activities.map(a => a.date)].filter(d => inMission(d) && d <= todayStr)
+  ).size;
   const missionComplete = workoutsCompleted >= TARGET_WORKOUTS;
   // Streak counts any active day — scheduled workout OR custom activity.
   // Scheduled rest days don't break it.
@@ -372,6 +379,7 @@ export default function App() {
             streak={streak}
             missionComplete={missionComplete}
             workoutsCompleted={workoutsCompleted}
+            missionActiveDays={missionActiveDays}
             missionDay={missionDay}
             weekNumber={weekNumber}
             completedWorkoutDates={completedWorkoutDates}

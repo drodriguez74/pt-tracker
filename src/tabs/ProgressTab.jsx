@@ -470,7 +470,7 @@ Ailments: ${prefs?.ailments?.length ? prefs.ailments.join(", ") : "none"}`,
 }
 
 export default function ProgressTab({
-  streak, missionComplete, workoutsCompleted, missionDay,
+  streak, missionComplete, workoutsCompleted, missionActiveDays, missionDay,
   completedWorkoutDates, completed, activeAilments, prefs, weekNumber,
   restartMission, setActiveTab, activities,
 }) {
@@ -590,9 +590,9 @@ export default function ProgressTab({
           Milestones
         </div>
         {[
-          { label: "Week 1–2", goal: "Build the habit, muscles adapt",           icon: "🌱", done: streak.total >= 4  },
-          { label: "Week 3",   goal: "Noticeable strength in push-ups & squats", icon: "💪", done: streak.total >= 10 },
-          { label: "Week 4",   goal: "Core stronger, posture visibly improved",  icon: "🎯", done: streak.total >= 16 },
+          { label: "Week 1–2", goal: "Build the habit, muscles adapt",           icon: "🌱", done: missionActiveDays >= 4  },
+          { label: "Week 3",   goal: "Noticeable strength in push-ups & squats", icon: "💪", done: missionActiveDays >= 10 },
+          { label: "Week 4",   goal: "Core stronger, posture visibly improved",  icon: "🎯", done: missionActiveDays >= 16 },
         ].map((m, i) => (
           <div key={i} style={{
             background: m.done ? "var(--success-surface)" : "var(--surface)",

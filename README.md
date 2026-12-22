@@ -11,7 +11,7 @@ A military-style calisthenics PWA built for consistent, low-impact training. Des
 - **Active Workout Mode** — Guided session with set dots, rest timer, exercise timer, and swipe gestures
 - **Set Logger** — Tap dots to log individual sets; long-press a card to complete all sets at once
 - **Resume anywhere** — Every set is saved the moment you complete it. End early, reload, or let the phone kill the app: reopening resumes the session, and **Continue Workout** picks up at the next unlogged set
-- **30-Day Mission** — Progress tracked by workouts completed (not calendar days)
+- **30-Day Mission** — Progress tracked by workouts completed (not calendar days). Starting a new mission keeps your history
 - **Streak Tracking** — Current, best, and total active days on the Progress tab. Scheduled rest days never break a streak; missing a training day does
 - **Workout History** — Completed days marked on the weekly calendar
 
@@ -191,7 +191,7 @@ Conventions worth knowing:
 | Auto-swap flagged exercises | On / off (default on) |
 | AI Coach | Anthropic API key (stored on this device only) |
 | Data | Export / import a JSON backup |
-| Restart Mission | Resets mission start date and workout history (tap twice to confirm) |
+| Restart Mission | Begins a new mission at week 1; history and streak are kept (tap twice to confirm) |
 | Reset Progress | Clears all logged sets and completed days; keeps profile (tap twice to confirm) |
 
 ---

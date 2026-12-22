@@ -387,7 +387,7 @@ Weighted alternatives replace bodyweight moves in your workouts where one exists
             <div>
               <div style={{ fontSize: 13, fontWeight: "bold", marginBottom: 3 }}>Restart 30-Day Mission</div>
               <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.4 }}>
-                Resets mission start, completed sets, and workout history.
+                Begins again at week 1. Your history and streak are kept.
               </div>
             </div>
             <ConfirmButton
