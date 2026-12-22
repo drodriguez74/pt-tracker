@@ -2,11 +2,8 @@ import { useState, useEffect } from "react";
 import { CatIcon } from "./CatIcon";
 import { ALL_EXERCISES, exerciseCategoryMap, findExercise, getProgressionPath } from "../data/exercises";
 import { EXERCISE_DEMOS } from "../data/exerciseDemos";
-import { askCoach, hasApiKey } from "../utils/aiCoach";
-
-function getAilmentCacheKey(exName, ailments) {
-  return `pt-form-tips:${exName}:${[...ailments].sort().join(",")}`;
-}
+import { askCoach, hasApiKey, promptKey } from "../utils/aiCoach";
+import { loadStorage, saveStorage } from "../utils/storage";
 
 function AiFormTips({ demoEx, prefs, AILMENTS }) {
   const [tip, setTip] = useState(null);
@@ -15,27 +12,28 @@ function AiFormTips({ demoEx, prefs, AILMENTS }) {
   useEffect(() => {
     if (!prefs?.ailments?.length || !hasApiKey()) return;
 
-    const cacheKey = getAilmentCacheKey(demoEx.name, prefs.ailments);
-    const cached = localStorage.getItem(cacheKey);
-    if (cached) { setTip(cached); return; }
-
-    setLoading(true);
     const ailmentDescs = AILMENTS
       .filter(a => prefs.ailments.includes(a.key))
       .map(a => `${a.label} (${a.note})`)
       .join("; ");
 
-    askCoach(
-      `You are a physical therapist and certified strength coach.
+    const system = `You are a physical therapist and certified strength coach.
 Give 2-3 targeted form cues for the exercise based on the user's physical limitations.
 Format each cue with a • prefix. Be specific and actionable — no generic advice.
-Keep total response under 80 words.`,
-      `Exercise: ${demoEx.name} — ${demoEx.sets}, ${demoEx.notes}
-User: ${prefs.ageRange || "adult"}, Limitations: ${ailmentDescs}`,
-      200
-    ).then(text => {
+Keep total response under 80 words.`;
+    const message = `Exercise: ${demoEx.name} — ${demoEx.sets}, ${demoEx.notes}
+User: ${prefs.ageRange || "adult"}, Limitations: ${ailmentDescs}`;
+
+    // One entry per exercise, replaced whenever anything in the prompt changes.
+    const cacheKey = `pt-form-tips:${demoEx.name}`;
+    const fingerprint = promptKey(system, message);
+    const cached = loadStorage(cacheKey, null);
+    if (cached?.fingerprint === fingerprint) { setTip(cached.text); return; }
+
+    setLoading(true);
+    askCoach(system, message, 200).then(text => {
       if (text) {
-        localStorage.setItem(cacheKey, text);
+        saveStorage(cacheKey, { fingerprint, text });
         setTip(text);
       }
       setLoading(false);

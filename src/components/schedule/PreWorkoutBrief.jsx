@@ -1,45 +1,44 @@
 import { useState } from "react";
 import { AILMENTS } from "../../data/exercises";
-import { askCoach } from "../../utils/aiCoach";
+import { askCoach, promptKey } from "../../utils/aiCoach";
 import { addDays } from "../../utils/dates";
 import { getExercisesForDate } from "../../utils/exercise";
 
 export default function PreWorkoutBrief({ dayExercises, dayData, prefs, completed, todayStr }) {
-  const [brief, setBrief] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [reply, setReply] = useState(null); // { key, text }
+  const [pendingKey, setPendingKey] = useState(null);
   const [dismissed, setDismissed] = useState(false);
 
-  const cacheKey = `pt-brief:${todayStr}`;
+  const yesterdayExs = getExercisesForDate(completed, addDays(todayStr, -1));
+  const ailmentDescs = AILMENTS
+    .filter(a => prefs?.ailments?.includes(a.key))
+    .map(a => a.label)
+    .join(", ");
+  const exerciseList = dayExercises.map(ex => `${ex.name} (${ex.sets})`).join(", ");
+
+  const system = `You are a practical fitness coach. Give 2-3 specific modifications or tips for today's workout.
+Format each point with a • prefix. Reference exercises by their exact name.
+Be direct — no preamble, no generic encouragement.`;
+  const message = `Today: ${dayData?.focus} — ${exerciseList}
+Yesterday: ${yesterdayExs.length ? yesterdayExs.join(", ") : "rest day"}
+User: ${prefs?.ageRange || "adult"}${ailmentDescs ? `, limitations: ${ailmentDescs}` : ""}`;
+
+  // Keyed on the whole prompt: advice for other limitations or moves is never shown.
+  const cacheKey = `pt-brief:${todayStr}:${promptKey(system, message)}`;
+  const brief = reply?.key === cacheKey ? reply.text : null;
+  const loading = pendingKey === cacheKey;
 
   function fetchBrief() {
     const cached = localStorage.getItem(cacheKey);
-    if (cached) { setBrief(cached); return; }
+    if (cached) { setReply({ key: cacheKey, text: cached }); return; }
 
-    setLoading(true);
-
-    const yesterdayExs = getExercisesForDate(completed, addDays(todayStr, -1));
-
-    const ailmentDescs = AILMENTS
-      .filter(a => prefs?.ailments?.includes(a.key))
-      .map(a => a.label)
-      .join(", ");
-
-    const exerciseList = dayExercises.map(ex => `${ex.name} (${ex.sets})`).join(", ");
-
-    askCoach(
-      `You are a practical fitness coach. Give 2-3 specific modifications or tips for today's workout.
-Format each point with a • prefix. Reference exercises by their exact name.
-Be direct — no preamble, no generic encouragement.`,
-      `Today: ${dayData?.focus} — ${exerciseList}
-Yesterday: ${yesterdayExs.length ? yesterdayExs.join(", ") : "rest day"}
-User: ${prefs?.ageRange || "adult"}${ailmentDescs ? `, limitations: ${ailmentDescs}` : ""}`,
-      250
-    ).then(text => {
+    setPendingKey(cacheKey);
+    askCoach(system, message, 250).then(text => {
       if (text) {
         localStorage.setItem(cacheKey, text);
-        setBrief(text);
+        setReply({ key: cacheKey, text });
       }
-      setLoading(false);
+      setPendingKey(current => (current === cacheKey ? null : current));
     });
   }
 

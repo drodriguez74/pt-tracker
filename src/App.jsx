@@ -375,6 +375,7 @@ export default function App() {
             missionDay={missionDay}
             weekNumber={weekNumber}
             completedWorkoutDates={completedWorkoutDates}
+            completed={completed}
             activeAilments={activeAilments}
             prefs={prefs}
             restartMission={restartMission}
