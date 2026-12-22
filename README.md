@@ -86,6 +86,7 @@ See [AI Setup](#ai-setup) below to enable these features.
 - Exercises rotate weekly through the full library — you won't see the same set every Monday
 - Difficulty scales by week: beginner exercises in weeks 1–2, intermediate/advanced in weeks 3–4
 - Sets and reps follow the 4-week block (3×8 → 3×10 → 4×10 → 4×12). Weeks 3–4 add a real fourth set to log; rep targets scale from each exercise's baseline (a 3×5 pull-up becomes 4×6, not 4×12); timed holds keep their duration; 2-set mobility work is unchanged
+- **Harder or easier steps** — if every set beat the target last time you did a move, today's card suggests the next step on that movement's progression path; if the reps came to 80% of the target or less, an easier one. It only suggests: **Swap in** applies it for today. Needs logged rep counts (sets ticked by hand don't count), and only looks at the current mission
 
 ### App & Platform
 - **PWA** — Install to your home screen via your browser's "Add to Home Screen" option

@@ -18,6 +18,7 @@ export default function ScheduleTab({
   missionStartDate, weekProg,
   hasCaution, toggleSet, completeAllSets, startWorkout, setDemoEx,
   getSwapFor, swapExercise, undoSwap, startGentleSession,
+  getLevelFor, changeLevel,
   prefs, completedWorkoutDates, getDayExercises, missionDay,
   activities, addActivity, deleteActivity,
 }) {
@@ -336,7 +337,34 @@ export default function ScheduleTab({
                 );
               })()}
 
-              {/* This exercise replaced a flagged one */}
+              {/* Harder or easier step, from the reps logged last time. Not once today's sets have started. */}
+              {isToday && !warn && setsLogged === 0 && (() => {
+                const level = getLevelFor?.(ex);
+                if (!level) return null;
+                const harder = level.direction === "harder";
+                return (
+                  <div
+                    style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}
+                    onClick={e => e.stopPropagation()}
+                    onTouchStart={e => e.stopPropagation()}
+                  >
+                    <button
+                      onClick={() => { const step = findExercise(level.name); if (step) setDemoEx(step); }}
+                      style={{ flex: 1, minWidth: 180, minHeight: 44, padding: 0, background: "none", border: "none", color: "var(--text)", fontSize: 14, lineHeight: 1.4, cursor: "pointer", fontFamily: "inherit", textAlign: "left" }}
+                    >
+                      {harder ? "You beat the target last time. Try" : "Last time was tough. Try"}{" "}
+                      <span style={{ textDecoration: "underline" }}>{level.name}</span>
+                    </button>
+                    <button
+                      onClick={() => changeLevel(ex, level.name)}
+                      aria-label={`Do ${level.name} instead of ${ex.name} today`}
+                      style={{ minHeight: 44, padding: "0 16px", borderRadius: 22, border: "1px solid var(--border3)", background: "var(--surface2)", color: "var(--text)", fontSize: 14, fontWeight: "bold", cursor: "pointer", fontFamily: "inherit" }}
+                    >Swap in</button>
+                  </div>
+                );
+              })()}
+
+              {/* This exercise replaced another */}
               {ex.swappedFrom && (
                 <div
                   style={{ marginTop: 4, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", fontSize: 14, color: "var(--muted)" }}

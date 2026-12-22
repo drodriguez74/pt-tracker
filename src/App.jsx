@@ -12,6 +12,7 @@ import ProgressTab from "./tabs/ProgressTab";
 import SettingsTab from "./tabs/SettingsTab";
 import { ALL_EXERCISES, AILMENTS } from "./data/exercises";
 import { weekSchedule, DAY_ABBRS, TARGET_WORKOUTS, DEFAULT_PREFS, calcStreak } from "./data/schedule";
+import { suggestLevel } from "./utils/levelUp";
 import { localDateStr, addDays, daysBetween, getWeekDates } from "./utils/dates";
 import { getSetCount, isExerciseDone, setKey, setsDoneCount } from "./utils/exercise";
 import { applySwaps, buildDayExercises, buildGentleSession, progressionForWeek, safeSubstitute } from "./utils/rotation";
@@ -224,6 +225,13 @@ export default function App() {
     const sub = getSwapFor(ex);
     if (sub) setSwap(ex.name, sub);
   };
+  /** A harder or easier step suggested by the logged reps, or null. */
+  const getLevelFor = (ex) => suggestLevel(ex, completed, {
+    today: todayStr, missionStartDate, ailments: prefs.ailments, gymType,
+    taken: new Set(dayExercises.map(e => e.name)),
+  });
+  // Like any swap, a level change lasts for today.
+  const changeLevel = (ex, name) => setSwap(ex.swappedFrom ?? ex.name, name);
   // Undoing an automatic swap must pin the original, or it would just swap again.
   const undoSwap = (ex) => setSwap(ex.swappedFrom, ex.autoSwapped ? false : undefined);
 
@@ -391,6 +399,7 @@ export default function App() {
             missionStartDate={missionStartDate} weekProg={progressionForWeek(selectedWeek)}
             hasCaution={hasCaution} toggleSet={toggleSet}
             getSwapFor={getSwapFor} swapExercise={swapExercise} undoSwap={undoSwap}
+            getLevelFor={getLevelFor} changeLevel={changeLevel}
             startGentleSession={startGentleSession}
             completeAllSets={completeAllSets}
             startWorkout={startWorkout} setDemoEx={setDemoEx}
