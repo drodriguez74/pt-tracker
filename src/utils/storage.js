@@ -91,7 +91,7 @@ export function downloadBackup() {
 /** Validates a backup object; returns the number of keys or throws. */
 export function validateBackup(backup) {
   if (!backup || backup.app !== "pt-tracker" || typeof backup.data !== "object" || backup.data === null) {
-    throw new Error("Not a PT Tracker backup file.");
+    throw new Error("Not an Operation Fit backup file.");
   }
   const entries = Object.entries(backup.data);
   if (!entries.every(([k, v]) => k.startsWith(PREFIX) && typeof v === "string")) {

@@ -46,9 +46,9 @@ export function buildSystemPrompt({ prefs, missionDay, weekNumber, streak, dayDa
     .map(a => `  - ${a.date}: ${a.label}${a.value ? ` ${a.value} ${a.unit}` : ""}${a.note ? ` (${a.note})` : ""}`)
     .join("\n");
 
-  return `You are a concise, practical military calisthenics coach inside PT Tracker — a low-impact bodyweight fitness app for adults.
+  return `You are a concise, practical military calisthenics coach inside Operation Fit — a low-impact bodyweight fitness app for adults.
 Keep every response to 2–4 sentences or a short bulleted list (max 5 items).
-Only reference exercises by their exact names from the PT Tracker library (do not invent exercises).
+Only reference exercises by their exact names from the Operation Fit library (do not invent exercises).
 For any pain or injury question, advise stopping the movement rather than pushing through.
 
 USER PROFILE
@@ -211,9 +211,9 @@ export default function CoachChat({
         onClick={e => e.stopPropagation()}
         style={{
           background: "var(--surface)", border: "1px solid var(--border)",
-          borderTop: "3px solid #e85d26",
+          borderTop: "3px solid var(--accent)",
           borderRadius: "20px 20px 0 0",
-          width: "100%", maxWidth: 480, height: "72vh",
+          width: "100%", maxWidth: "var(--shell)", height: "72vh",
           display: "flex", flexDirection: "column",
           animation: "slideUp 0.28s ease",
         }}
@@ -224,8 +224,8 @@ export default function CoachChat({
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 18px 10px", borderBottom: "1px solid var(--border-subtle)", flexShrink: 0 }}>
           <div>
-            <div style={{ fontSize: 11, color: "var(--accent)", letterSpacing: 3, textTransform: "uppercase" }}>AI Coach</div>
-            {prefs.name && <div style={{ fontSize: 11, color: "var(--muted)", marginTop: 2 }}>Hey, {prefs.name}</div>}
+            <div style={{ fontSize: 13, color: "var(--accent-text)", }}>AI Coach</div>
+            {prefs.name && <div style={{ fontSize: 13, color: "var(--muted)", marginTop: 2 }}>Hey, {prefs.name}</div>}
           </div>
           <div style={{ display: "flex", gap: 6 }}>
             {messages.length > 0 && (
@@ -238,7 +238,7 @@ export default function CoachChat({
             <button
               aria-label="Close chat"
               onClick={handleClose}
-              style={{ background: "var(--surface3)", border: "1px solid var(--border2)", borderRadius: 8, width: 30, height: 30, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted3)", fontSize: 14 }}
+              style={{ background: "var(--surface3)", border: "1px solid var(--border2)", borderRadius: 8, width: 30, height: 30, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted3)", fontSize: 16 }}
             ><FiX size={14} /></button>
           </div>
         </div>
@@ -249,7 +249,7 @@ export default function CoachChat({
           {/* Starter prompts */}
           {messages.length === 0 && (
             <div>
-              <div style={{ fontSize: 11, color: "var(--muted3)", letterSpacing: 2, textTransform: "uppercase", marginBottom: 10 }}>Suggested questions</div>
+              <div style={{ fontSize: 13, color: "var(--muted3)", marginBottom: 10 }}>Suggested questions</div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 7 }}>
                 {STARTERS.map((s, i) => (
                   <button
@@ -258,7 +258,7 @@ export default function CoachChat({
                     style={{
                       background: "var(--surface2)", border: "1px solid var(--border2)",
                       borderRadius: 12, padding: "10px 12px",
-                      color: "var(--muted)", fontSize: 12, lineHeight: 1.4,
+                      color: "var(--muted)", fontSize: 14, lineHeight: 1.4,
                       fontFamily: "inherit", cursor: "pointer", textAlign: "left",
                     }}
                   >{s}</button>
@@ -274,9 +274,9 @@ export default function CoachChat({
                 maxWidth: "82%", padding: "10px 14px",
                 borderRadius: msg.role === "user" ? "18px 18px 4px 18px" : "18px 18px 18px 4px",
                 background: msg.role === "user" ? "var(--accent)" : "var(--surface2)",
-                color: msg.role === "user" ? "#fff" : "var(--text)",
+                color: msg.role === "user" ? "var(--on-accent)" : "var(--text)",
                 border: msg.role === "user" ? "none" : "1px solid var(--border2)",
-                fontSize: 14, lineHeight: 1.55,
+                fontSize: 16, lineHeight: 1.55,
                 whiteSpace: "pre-wrap", wordBreak: "break-word",
               }}>
                 {msg.content}
@@ -312,7 +312,7 @@ export default function CoachChat({
             style={{
               flex: 1, background: "var(--surface2)", border: "1px solid var(--border2)",
               borderRadius: 22, padding: "11px 16px",
-              color: "var(--text)", fontSize: 14, fontFamily: "inherit",
+              color: "var(--text)", fontSize: 16, fontFamily: "inherit",
               opacity: loading ? 0.6 : 1,
             }}
           />
@@ -322,13 +322,13 @@ export default function CoachChat({
             disabled={loading || !input.trim()}
             style={{
               width: 42, height: 42, borderRadius: "50%", flexShrink: 0,
-              background: loading || !input.trim() ? "var(--surface3)" : "#e85d26",
+              background: loading || !input.trim() ? "var(--surface3)" : "var(--accent)",
               border: "none", cursor: loading || !input.trim() ? "default" : "pointer",
               display: "flex", alignItems: "center", justifyContent: "center",
               transition: "background 0.15s",
             }}
           >
-            <FiSend size={16} color={loading || !input.trim() ? "var(--muted3)" : "#fff"} />
+            <FiSend size={16} color={loading || !input.trim() ? "var(--muted3)" : "var(--on-accent)"} />
           </button>
         </div>
       </div>

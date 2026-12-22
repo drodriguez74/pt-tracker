@@ -55,10 +55,9 @@ User: ${prefs?.ageRange || "adult"}${ailmentDescs ? `, limitations: ${ailmentDes
         onClick={fetchBrief}
         style={{
           width: "100%", padding: "10px", borderRadius: 10, marginBottom: 8,
-          border: "1px solid #e85d2644", background: "var(--mission-surface)",
-          color: "var(--accent)", fontSize: 12, fontFamily: "inherit",
-          cursor: "pointer", letterSpacing: 0.5,
-          display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
+          border: "1px solid color-mix(in srgb, var(--accent) 27%, transparent)", background: "var(--mission-surface)",
+          color: "var(--accent-text)", fontSize: 14, fontFamily: "inherit",
+          cursor: "pointer",          display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
         }}
       >
         ✦ Get coaching tips for today
@@ -68,23 +67,23 @@ User: ${prefs?.ageRange || "adult"}${ailmentDescs ? `, limitations: ${ailmentDes
 
   return (
     <div style={{
-      background: "var(--mission-surface)", border: "1px solid #e85d2633",
+      background: "var(--mission-surface)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)",
       borderRadius: 10, padding: "12px 14px", marginBottom: 8,
       position: "relative",
     }}>
       <button
         aria-label="Dismiss coaching tips"
         onClick={() => setDismissed(true)}
-        style={{ position: "absolute", top: 8, right: 10, background: "none", border: "none", color: "var(--muted3)", cursor: "pointer", fontSize: 14, lineHeight: 1, padding: 0 }}
+        style={{ position: "absolute", top: 8, right: 10, background: "none", border: "none", color: "var(--muted3)", cursor: "pointer", fontSize: 16, lineHeight: 1, padding: 0 }}
       >✕</button>
-      <div style={{ fontSize: 11, color: "var(--accent)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 8 }}>
+      <div style={{ fontSize: 13, color: "var(--accent-text)", marginBottom: 8 }}>
         Coach's Tips
       </div>
       {loading ? (
         <div style={{ display: "flex", gap: 5, alignItems: "center" }}>
           {[0, 1, 2].map(i => (
             <div key={i} style={{
-              width: 5, height: 5, borderRadius: "50%", background: "#e85d2666",
+              width: 5, height: 5, borderRadius: "50%", background: "color-mix(in srgb, var(--accent) 40%, transparent)",
               animation: "breathe 1.2s ease-in-out infinite",
               animationDelay: `${i * 0.18}s`,
             }} />
@@ -95,8 +94,8 @@ User: ${prefs?.ageRange || "adult"}${ailmentDescs ? `, limitations: ${ailmentDes
       ) : (
         brief?.split("\n").filter(l => l.trim()).map((line, i, arr) => (
           <div key={i} style={{ display: "flex", gap: 8, marginBottom: i < arr.length - 1 ? 6 : 0 }}>
-            <span style={{ color: "var(--accent)", fontSize: 11, marginTop: 2, flexShrink: 0 }}>▸</span>
-            <span style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.45 }}>{line.replace(/^[•-]\s*/, "")}</span>
+            <span style={{ color: "var(--accent-text)", fontSize: 13, marginTop: 2, flexShrink: 0 }}>▸</span>
+            <span style={{ fontSize: 14, color: "var(--muted)", lineHeight: 1.45 }}>{line.replace(/^[•-]\s*/, "")}</span>
           </div>
         ))
       )}

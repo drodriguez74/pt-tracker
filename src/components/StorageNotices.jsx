@@ -10,12 +10,12 @@ const WORTH_BACKING_UP = 5; // workouts + activities
 
 const button = {
   padding: "8px 14px", borderRadius: 9, border: "1px solid var(--border2)",
-  background: "transparent", color: "var(--text)", fontSize: 13,
+  background: "transparent", color: "var(--text)", fontSize: 15,
   fontFamily: "inherit", cursor: "pointer",
 };
 const box = {
-  background: "var(--warn-surface)", border: "1px solid #f59e0b88", borderRadius: 11,
-  padding: "12px 14px", fontSize: 13, color: "var(--text)", lineHeight: 1.45,
+  background: "var(--warn-surface)", border: "1px solid color-mix(in srgb, var(--warn) 53%, transparent)", borderRadius: 11,
+  padding: "12px 14px", fontSize: 15, color: "var(--text)", lineHeight: 1.45,
 };
 
 /** Shown over every screen, including a workout, while a write has failed. */

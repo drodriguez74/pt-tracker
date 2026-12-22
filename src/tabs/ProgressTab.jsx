@@ -1,3 +1,5 @@
+import { FiAlertTriangle, FiAward } from "react-icons/fi";
+import ActivityIcon from "../components/ActivityIcon";
 import { useState, useEffect, useMemo } from "react";
 import { weekSchedule, DAY_ABBRS, TARGET_WORKOUTS } from "../data/schedule";
 import { askCoach, hasApiKey, promptKey } from "../utils/aiCoach";
@@ -27,7 +29,7 @@ function MissionRing({ current, total, complete }) {
   const cy = 88;
   const circ = 2 * Math.PI * r;
   const pct = on ? Math.min(current / total, 1) : 0;
-  const color = complete ? "#4ade80" : "#e85d26";
+  const color = complete ? "var(--done)" : "var(--accent)";
   const tickAngles = [5, 10, 15].map(n => (n / total) * 2 * Math.PI);
 
   return (
@@ -44,7 +46,7 @@ function MissionRing({ current, total, complete }) {
         </defs>
 
         {/* Track */}
-        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#e85d2612" strokeWidth="10" />
+        <circle cx={cx} cy={cy} r={r} fill="none" stroke="color-mix(in srgb, var(--accent) 7%, transparent)" strokeWidth="10" />
 
         {/* Milestone ticks at 5, 10, 15 */}
         {tickAngles.map((a, i) => (
@@ -52,7 +54,7 @@ function MissionRing({ current, total, complete }) {
             key={i}
             x1={cx + (r - 7) * Math.cos(a)} y1={cy + (r - 7) * Math.sin(a)}
             x2={cx + (r + 3) * Math.cos(a)} y2={cy + (r + 3) * Math.sin(a)}
-            stroke="#e85d2650" strokeWidth="1.5"
+            stroke="color-mix(in srgb, var(--accent) 31%, transparent)" strokeWidth="1.5"
           />
         ))}
 
@@ -77,14 +79,14 @@ function MissionRing({ current, total, complete }) {
       }}>
         {complete ? (
           <>
-            <div style={{ fontSize: 30 }}>🎖️</div>
-            <div style={{ fontSize: 10, color: "#4ade80", letterSpacing: 3, textTransform: "uppercase", marginTop: 4 }}>Complete</div>
+            <FiAward size={30} color="var(--done)" />
+            <div style={{ fontSize: 12, color: "var(--done)", marginTop: 4 }}>Complete</div>
           </>
         ) : (
           <>
-            <div style={{ fontSize: 11, color: "var(--muted3)", letterSpacing: 3, textTransform: "uppercase" }}>Mission</div>
-            <div style={{ fontSize: 40, fontWeight: 900, lineHeight: 1, color }}>{current}</div>
-            <div style={{ fontSize: 11, color: "var(--muted)" }}>/ {total}</div>
+            <div style={{ fontSize: 13, color: "var(--muted3)", }}>Mission</div>
+            <div style={{ fontFamily: "var(--display)", fontSize: 40, fontWeight: 900, lineHeight: 1, color }}>{current}</div>
+            <div style={{ fontSize: 13, color: "var(--muted)" }}>/ {total}</div>
           </>
         )}
       </div>
@@ -139,13 +141,13 @@ function RadarChart({ scores }) {
 
         {/* Grid rings */}
         {[0.25, 0.5, 0.75, 1].map(r => (
-          <polygon key={r} points={gridRing(R * r)} fill="none" stroke="#e85d2614" strokeWidth="1" />
+          <polygon key={r} points={gridRing(R * r)} fill="none" stroke="color-mix(in srgb, var(--accent) 8%, transparent)" strokeWidth="1" />
         ))}
 
         {/* Spokes */}
         {RADAR_AXES.map((_, i) => {
           const p = pt(R, i);
-          return <line key={i} x1={cx} y1={cy} x2={p.x} y2={p.y} stroke="#e85d2220" strokeWidth="1" />;
+          return <line key={i} x1={cx} y1={cy} x2={p.x} y2={p.y} stroke="color-mix(in srgb, var(--accent) 13%, transparent)" strokeWidth="1" />;
         })}
 
         {/* Data shape — scale from center */}
@@ -158,13 +160,13 @@ function RadarChart({ scores }) {
           {/* Glow halo */}
           <polygon
             points={polyStr(dataPoints)}
-            fill="#e85d2645" stroke="none"
+            fill="color-mix(in srgb, var(--accent) 27%, transparent)" stroke="none"
             filter="url(#rfill-glow)"
           />
           {/* Main polygon */}
           <polygon
             points={polyStr(dataPoints)}
-            fill="#e85d2620" stroke="var(--accent)" strokeWidth="2" strokeLinejoin="round"
+            fill="color-mix(in srgb, var(--accent) 13%, transparent)" stroke="var(--accent)" strokeWidth="2" strokeLinejoin="round"
           />
           {/* Vertex dots */}
           {dataPoints.map((p, i) =>
@@ -184,10 +186,9 @@ function RadarChart({ scores }) {
               x={lp.x} y={lp.y + 4}
               textAnchor="middle"
               style={{
-                fontSize: 11,
-                fontFamily: "'Barlow Condensed', sans-serif",
+                fontSize: 13,
+                fontFamily: "var(--body)",
                 fontWeight: 700,
-                letterSpacing: 1,
                 fill: active ? "var(--accent)" : "var(--muted3)",
               }}
             >
@@ -202,12 +203,12 @@ function RadarChart({ scores }) {
         {RADAR_AXES.map(label => (
           <div key={label} style={{ textAlign: "center", minWidth: 38 }}>
             <div style={{
-              fontSize: 15, fontWeight: 900, lineHeight: 1,
-              color: scores[label] > 0 ? "var(--accent)" : "var(--muted3)",
+              fontSize: 17, fontWeight: 900, lineHeight: 1,
+              color: scores[label] > 0 ? "var(--accent-text)" : "var(--muted3)",
             }}>
               {scores[label]}
             </div>
-            <div style={{ fontSize: 10, color: "var(--muted3)", letterSpacing: 1, textTransform: "uppercase", marginTop: 2 }}>
+            <div style={{ fontSize: 12, color: "var(--muted3)", marginTop: 2 }}>
               {label}
             </div>
           </div>
@@ -232,10 +233,10 @@ function WeeklyFeed({ completedWorkoutDates, activities }) {
   return (
     <div style={{ marginBottom: 20 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-        <div style={{ fontSize: 11, color: "var(--muted)", letterSpacing: 3, textTransform: "uppercase" }}>
+        <div style={{ fontSize: 13, color: "var(--muted)", }}>
           This Week
         </div>
-        <div style={{ fontSize: 11, color: "#10b981", fontWeight: "bold" }}>
+        <div style={{ fontSize: 13, color: "var(--done)", fontWeight: "bold" }}>
           {activeDays.length} active day{activeDays.length !== 1 ? "s" : ""}
         </div>
       </div>
@@ -253,29 +254,29 @@ function WeeklyFeed({ completedWorkoutDates, activities }) {
             background: "var(--surface)", border: "1px solid var(--border)",
             borderRadius: 11, padding: "12px 14px", marginBottom: 8,
           }}>
-            <div style={{ fontSize: 11, color: "var(--muted3)", letterSpacing: 2, textTransform: "uppercase", marginBottom: 8 }}>
+            <div style={{ fontSize: 13, color: "var(--muted3)", marginBottom: 8 }}>
               {label}
             </div>
             {isWorkout && (
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: dayActvs.length ? 7 : 0 }}>
                 <span style={{
                   width: 22, height: 22, borderRadius: "50%",
-                  background: "#4ade8022", border: "1px solid #4ade8066",
+                  background: "color-mix(in srgb, var(--done) 13%, transparent)", border: "1px solid color-mix(in srgb, var(--done) 40%, transparent)",
                   display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
                 }}>
-                  <span style={{ fontSize: 11, color: "#4ade80" }}>✓</span>
+                  <span style={{ fontSize: 13, color: "var(--done)" }}>✓</span>
                 </span>
-                <span style={{ fontSize: 13, fontWeight: "bold", color: "var(--text)" }}>
+                <span style={{ fontSize: 15, fontWeight: "bold", color: "var(--text)" }}>
                   {dayDef?.focus || "Workout"}
                 </span>
               </div>
             )}
             {dayActvs.map(a => (
               <div key={a.id} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 3 }}>
-                <span style={{ fontSize: 16, flexShrink: 0 }}>{a.emoji}</span>
-                <span style={{ fontSize: 13, color: "var(--muted)" }}>
+                <ActivityIcon type={a.type} size={18} />
+                <span style={{ fontSize: 15, color: "var(--muted)" }}>
                   {a.label}
-                  {a.value && <span style={{ color: "#10b981" }}> · {a.value} {a.unit}</span>}
+                  {a.value && <span style={{ color: "var(--done)" }}> · {a.value} {a.unit}</span>}
                   {a.note && <span style={{ color: "var(--muted3)" }}> · {a.note}</span>}
                 </span>
               </div>
@@ -320,7 +321,7 @@ function HeatGrid({ completedDates, activities }) {
         <div style={{ display: "flex", flexDirection: "column", gap: GAP, paddingTop: 18 }}>
           {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
             <div key={i} style={{
-              width: 10, height: CELL, fontSize: 10,
+              width: 10, height: CELL, fontSize: 12,
               color: "var(--muted3)", fontFamily: "monospace",
               display: "flex", alignItems: "center", justifyContent: "flex-end",
             }}>
@@ -339,7 +340,7 @@ function HeatGrid({ completedDates, activities }) {
               <div style={{ height: 14, overflow: "visible" }}>
                 {showMonth && (
                   <span style={{
-                    fontSize: 10, color: "var(--muted3)",
+                    fontSize: 12, color: "var(--muted3)",
                     fontFamily: "monospace", whiteSpace: "nowrap",
                   }}>
                     {firstDate.toLocaleDateString("en", { month: "short" })}
@@ -354,13 +355,13 @@ function HeatGrid({ completedDates, activities }) {
                 if (cell.isFuture) {
                   bg = "transparent"; border = "1px solid transparent"; shadow = "none";
                 } else if (cell.isDone) {
-                  bg = "var(--accent)"; border = "none"; shadow = "0 0 7px #e85d2670";
+                  bg = "var(--accent)"; border = "none"; shadow = "0 0 7px color-mix(in srgb, var(--accent) 44%, transparent)";
                 } else if (hasActivity) {
-                  bg = "#10b981"; border = "none"; shadow = "0 0 5px #10b98155";
+                  bg = "var(--done)"; border = "none"; shadow = "0 0 5px color-mix(in srgb, var(--done) 33%, transparent)";
                 } else if (cell.isTraining) {
-                  bg = "#e85d2615"; border = "1px solid #e85d2630"; shadow = "none";
+                  bg = "color-mix(in srgb, var(--accent) 8%, transparent)"; border = "1px solid color-mix(in srgb, var(--accent) 19%, transparent)"; shadow = "none";
                 } else {
-                  bg = "#ffffff05"; border = "1px solid #ffffff08"; shadow = "none";
+                  bg = "var(--surface2)"; border = "1px solid var(--border)"; shadow = "none";
                 }
                 return (
                   <div
@@ -383,14 +384,14 @@ function HeatGrid({ completedDates, activities }) {
       {/* Legend */}
       <div style={{ display: "flex", gap: 10, marginTop: 12, justifyContent: "flex-end", alignItems: "center", flexWrap: "wrap" }}>
         {[
-          { bg: "#e85d26", shadow: "0 0 6px #e85d2660", label: "Workout" },
-          { bg: "#10b981", shadow: "0 0 4px #10b98150", label: "Activity" },
-          { bg: "#e85d2615", border: "1px solid #e85d2630", label: "Scheduled" },
-          { bg: "#ffffff05", border: "1px solid #ffffff08", label: "Rest" },
+          { bg: "var(--accent)", shadow: "0 0 6px color-mix(in srgb, var(--accent) 38%, transparent)", label: "Workout" },
+          { bg: "var(--done)", shadow: "0 0 4px color-mix(in srgb, var(--done) 31%, transparent)", label: "Activity" },
+          { bg: "color-mix(in srgb, var(--accent) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 19%, transparent)", label: "Scheduled" },
+          { bg: "var(--surface2)", border: "1px solid var(--border)", label: "Rest" },
         ].map(({ bg, border, shadow, label }) => (
           <div key={label} style={{ display: "flex", alignItems: "center", gap: 4 }}>
             <div style={{ width: 10, height: 10, borderRadius: 2, background: bg, border, boxShadow: shadow }} />
-            <span style={{ fontSize: 10, color: "var(--muted3)", letterSpacing: 0.5 }}>{label}</span>
+            <span style={{ fontSize: 12, color: "var(--muted3)", }}>{label}</span>
           </div>
         ))}
       </div>
@@ -451,17 +452,17 @@ Ailments: ${prefs?.ailments?.length ? prefs.ailments.join(", ") : "none"}`,
 
   return (
     <div style={{
-      background: "var(--mission-surface)", border: "1px solid #e85d2633",
+      background: "var(--mission-surface)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)",
       borderRadius: 13, padding: "14px 16px", marginBottom: 20,
     }}>
-      <div style={{ fontSize: 11, color: "var(--accent)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 8 }}>
+      <div style={{ fontSize: 13, color: "var(--accent-text)", marginBottom: 8 }}>
         Coach's Take
       </div>
       {loading ? (
         <div style={{ display: "flex", gap: 5, alignItems: "center" }}>
           {[0, 1, 2].map(i => (
             <div key={i} style={{
-              width: 5, height: 5, borderRadius: "50%", background: "#e85d2666",
+              width: 5, height: 5, borderRadius: "50%", background: "color-mix(in srgb, var(--accent) 40%, transparent)",
               animation: "breathe 1.2s ease-in-out infinite",
               animationDelay: `${i * 0.18}s`,
             }} />
@@ -470,7 +471,7 @@ Ailments: ${prefs?.ailments?.length ? prefs.ailments.join(", ") : "none"}`,
       ) : error ? (
         <CoachError message={error} />
       ) : (
-        <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.6, margin: 0 }}>{narrative}</p>
+        <p style={{ fontSize: 15, color: "var(--muted)", lineHeight: 1.6, margin: 0 }}>{narrative}</p>
       )}
     </div>
   );
@@ -488,6 +489,63 @@ export default function ProgressTab({
 
   return (
     <>
+      {/* ── Mission ring + streak ── */}
+      <div style={{ display: "flex", gap: 14, alignItems: "center", marginBottom: 20 }}>
+        <MissionRing current={workoutsCompleted} total={TARGET_WORKOUTS} complete={missionComplete} />
+
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8 }}>
+          {/* Current streak */}
+          <div style={{
+            background: streak.current > 0 ? "var(--mission-surface)" : "var(--surface)",
+            border: `1px solid ${streak.current > 0 ? "color-mix(in srgb, var(--accent) 25%, transparent)" : "var(--border)"}`,
+            borderRadius: 11, padding: "11px 13px",
+          }}>
+            <div style={{ fontSize: 12, color: "var(--muted3)", marginBottom: 3 }}>
+              Streak
+            </div>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
+              <span style={{
+                fontFamily: "var(--display)", fontSize: 34, fontWeight: 900, lineHeight: 1,
+                color: streak.current > 0 ? "var(--accent-text)" : "var(--muted)",
+              }}>
+                {streak.current}
+              </span>
+              <span style={{ fontSize: 13, color: "var(--muted)" }}>
+                {streak.current === 1 ? "day" : "days"}
+              </span>
+            </div>
+          </div>
+
+          {/* Best + Total */}
+          <div style={{ display: "flex", gap: 6 }}>
+            {[
+              { label: "Best",  value: streak.best,  color: "var(--text)" },
+              { label: "Total", value: streak.total, color: "var(--done)" },
+            ].map(s => (
+              <div key={s.label} style={{
+                flex: 1, background: "var(--surface)",
+                border: "1px solid var(--border)", borderRadius: 11, padding: "9px 11px",
+              }}>
+                <div style={{ fontSize: 12, color: "var(--muted3)", marginBottom: 3 }}>
+                  {s.label}
+                </div>
+                <div style={{ fontFamily: "var(--display)", fontSize: 22, fontWeight: 900, color: s.color }}>{s.value}</div>
+              </div>
+            ))}
+          </div>
+
+          {missionComplete && (
+            <button onClick={restartMission} style={{
+              padding: "9px 0", borderRadius: 9,
+              border: "1px solid color-mix(in srgb, var(--done) 33%, transparent)", background: "var(--success-surface)",
+              color: "var(--done)", fontSize: 13, fontFamily: "inherit",
+              cursor: "pointer",            }}>
+              Start Mission 2
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* ── Weekly activity feed ── */}
       <WeeklyFeed completedWorkoutDates={completedWorkoutDates} activities={activities ?? []} />
 
@@ -501,68 +559,10 @@ export default function ProgressTab({
         completedWorkoutDates={completedWorkoutDates}
       />
 
-      {/* ── Mission ring + streak ── */}
-      <div style={{ display: "flex", gap: 14, alignItems: "center", marginBottom: 20 }}>
-        <MissionRing current={workoutsCompleted} total={TARGET_WORKOUTS} complete={missionComplete} />
-
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8 }}>
-          {/* Current streak */}
-          <div style={{
-            background: streak.current > 0 ? "var(--mission-surface)" : "var(--surface)",
-            border: `1px solid ${streak.current > 0 ? "#e85d2640" : "var(--border)"}`,
-            borderRadius: 11, padding: "11px 13px",
-          }}>
-            <div style={{ fontSize: 10, color: "var(--muted3)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 3 }}>
-              Streak
-            </div>
-            <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
-              <span style={{
-                fontSize: 34, fontWeight: 900, lineHeight: 1,
-                color: streak.current > 0 ? "var(--accent)" : "var(--muted)",
-              }}>
-                {streak.current}
-              </span>
-              <span style={{ fontSize: 11, color: "var(--muted)" }}>
-                {streak.current === 1 ? "day" : "days"}
-              </span>
-            </div>
-          </div>
-
-          {/* Best + Total */}
-          <div style={{ display: "flex", gap: 6 }}>
-            {[
-              { label: "Best",  value: streak.best,  color: "#8b5cf6" },
-              { label: "Total", value: streak.total, color: "#10b981" },
-            ].map(s => (
-              <div key={s.label} style={{
-                flex: 1, background: "var(--surface)",
-                border: "1px solid var(--border)", borderRadius: 11, padding: "9px 11px",
-              }}>
-                <div style={{ fontSize: 10, color: "var(--muted3)", letterSpacing: 2, textTransform: "uppercase", marginBottom: 3 }}>
-                  {s.label}
-                </div>
-                <div style={{ fontSize: 22, fontWeight: 900, color: s.color }}>{s.value}</div>
-              </div>
-            ))}
-          </div>
-
-          {missionComplete && (
-            <button onClick={restartMission} style={{
-              padding: "9px 0", borderRadius: 9,
-              border: "1px solid #4ade8055", background: "var(--success-surface)",
-              color: "#4ade80", fontSize: 11, fontFamily: "inherit",
-              cursor: "pointer", letterSpacing: 1,
-            }}>
-              Start Mission 2 →
-            </button>
-          )}
-        </div>
-      </div>
-
       {/* ── Training log heat map ── */}
       <div style={{ marginBottom: 20 }}>
-        <div style={{ fontSize: 11, color: "var(--muted)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 10 }}>
-          Training Log · 16 Weeks
+        <div style={{ fontSize: 13, color: "var(--muted)", marginBottom: 10 }}>
+          Training log, last 16 weeks
         </div>
         <div style={{
           background: "var(--surface)", border: "1px solid var(--border)",
@@ -574,15 +574,15 @@ export default function ProgressTab({
 
       {/* ── Muscle balance radar ── */}
       <div style={{ marginBottom: 20 }}>
-        <div style={{ fontSize: 11, color: "var(--muted)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 10 }}>
-          Muscle Group Balance
+        <div style={{ fontSize: 13, color: "var(--muted)", marginBottom: 10 }}>
+          Muscle group balance
         </div>
         <div style={{
           background: "var(--surface)", border: "1px solid var(--border)",
           borderRadius: 13, padding: "20px 16px", display: "flex", justifyContent: "center",
         }}>
           {Object.values(radarScores).every(n => n === 0) ? (
-            <div style={{ fontSize: 12, color: "var(--muted3)", padding: "36px 0", textAlign: "center" }}>
+            <div style={{ fontSize: 14, color: "var(--muted3)", padding: "36px 0", textAlign: "center" }}>
               Complete your first workout to see balance data.
             </div>
           ) : (
@@ -593,13 +593,13 @@ export default function ProgressTab({
 
       {/* ── Milestones ── */}
       <div style={{ marginBottom: 20 }}>
-        <div style={{ fontSize: 11, color: "var(--muted)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 10 }}>
+        <div style={{ fontSize: 13, color: "var(--muted)", marginBottom: 10 }}>
           Milestones
         </div>
         {[
-          { label: "Week 1–2", goal: "Build the habit, muscles adapt",           icon: "🌱", done: missionActiveDays >= 4  },
-          { label: "Week 3",   goal: "Noticeable strength in push-ups & squats", icon: "💪", done: missionActiveDays >= 10 },
-          { label: "Week 4",   goal: "Core stronger, posture visibly improved",  icon: "🎯", done: missionActiveDays >= 16 },
+          { label: "Week 1–2", goal: "Build the habit, muscles adapt", done: missionActiveDays >= 4  },
+          { label: "Week 3",   goal: "Noticeable strength in push-ups & squats", done: missionActiveDays >= 10 },
+          { label: "Week 4",   goal: "Core stronger, posture visibly improved", done: missionActiveDays >= 16 },
         ].map((m, i) => (
           <div key={i} style={{
             background: m.done ? "var(--success-surface)" : "var(--surface)",
@@ -607,16 +607,15 @@ export default function ProgressTab({
             borderRadius: 11, padding: "12px 15px", marginBottom: 8,
             display: "flex", alignItems: "center", gap: 12,
           }}>
-            <span style={{ fontSize: 20, opacity: m.done ? 1 : 0.35 }}>{m.icon}</span>
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 11, color: m.done ? "#4ade80" : "var(--accent)", letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 2 }}>
+              <div style={{ fontSize: 13, color: m.done ? "var(--done)" : "var(--accent)", marginBottom: 2 }}>
                 {m.label}
               </div>
-              <div style={{ fontSize: 12, color: "var(--muted)", textDecoration: m.done ? "line-through" : "none" }}>
+              <div style={{ fontSize: 14, color: "var(--muted)", textDecoration: m.done ? "line-through" : "none" }}>
                 {m.goal}
               </div>
             </div>
-            {m.done && <span style={{ fontSize: 14, color: "#4ade80" }}>✓</span>}
+            {m.done && <span style={{ fontSize: 16, color: "var(--done)" }}>✓</span>}
           </div>
         ))}
       </div>
@@ -624,8 +623,8 @@ export default function ProgressTab({
       {/* ── Ailment modifications ── */}
       {activeAilments.length > 0 && (
         <>
-          <div style={{ fontSize: 11, color: "var(--muted)", letterSpacing: 3, textTransform: "uppercase", marginBottom: 10 }}>
-            Your Modifications
+          <div style={{ fontSize: 13, color: "var(--muted)", marginBottom: 10 }}>
+            Your modifications
           </div>
           {activeAilments.map(a => (
             <div key={a.key} style={{
@@ -633,10 +632,10 @@ export default function ProgressTab({
               borderRadius: 11, padding: "12px 15px", marginBottom: 8,
               display: "flex", gap: 12, alignItems: "center",
             }}>
-              <span style={{ fontSize: 18 }}>⚠️</span>
+              <FiAlertTriangle size={20} color="var(--warn)" style={{ flexShrink: 0 }} />
               <div>
-                <div style={{ fontSize: 11, color: "#f59e0b", marginBottom: 2 }}>{a.label}</div>
-                <div style={{ fontSize: 11, color: "var(--muted3)" }}>{a.note}</div>
+                <div style={{ fontSize: 13, color: "var(--warn)", marginBottom: 2 }}>{a.label}</div>
+                <div style={{ fontSize: 13, color: "var(--muted3)" }}>{a.note}</div>
               </div>
             </div>
           ))}
@@ -647,11 +646,11 @@ export default function ProgressTab({
         <div style={{
           background: "var(--surface)", border: "1px solid var(--border)",
           borderRadius: 11, padding: "14px", textAlign: "center",
-          color: "var(--muted2)", fontSize: 12,
+          color: "var(--muted2)", fontSize: 14,
         }}>
           No modifications set.{" "}
-          <button onClick={() => setActiveTab("settings")} style={{ color: "var(--accent)", cursor: "pointer", background: "none", border: "none", padding: 0, font: "inherit" }}>
-            Add ailments in Settings →
+          <button onClick={() => setActiveTab("settings")} style={{ color: "var(--accent-text)", cursor: "pointer", background: "none", border: "none", padding: 0, font: "inherit" }}>
+            Add ailments in Settings
           </button>
         </div>
       )}

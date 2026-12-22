@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { formatDayLabel } from "../../utils/dates";
+import ActivityIcon from "../ActivityIcon";
 
 const ACTIVITY_TYPES = [
   { type: "walk",    emoji: "🚶", label: "Walk",    units: ["miles", "km", "min"] },
@@ -47,7 +48,7 @@ export default function LogActivitySheet({ date, onSave, onClose }) {
       <div
         onClick={e => e.stopPropagation()}
         style={{
-          background: "var(--surface)", borderTop: "3px solid #e85d26",
+          background: "var(--surface)", borderTop: "3px solid var(--accent)",
           borderRadius: "20px 20px 0 0", padding: "20px 20px 36px",
           maxHeight: "85vh", overflowY: "auto",
           animation: "slideUp 0.25s ease",
@@ -55,7 +56,7 @@ export default function LogActivitySheet({ date, onSave, onClose }) {
       >
         <div style={{ width: 40, height: 4, borderRadius: 2, background: "var(--border2)", margin: "0 auto 20px" }} />
 
-        <div style={{ fontSize: 11, letterSpacing: 3, color: "var(--muted)", textTransform: "uppercase", marginBottom: 4 }}>
+        <div style={{ fontSize: 13, color: "var(--muted)", marginBottom: 4 }}>
           Log Activity
         </div>
         <div style={{ fontSize: 17, fontWeight: "bold", marginBottom: 20 }}>
@@ -72,13 +73,13 @@ export default function LogActivitySheet({ date, onSave, onClose }) {
               style={{
                 padding: "10px 4px", borderRadius: 11,
                 border: `1px solid ${type === t.type ? "var(--accent)" : "var(--border)"}`,
-                background: type === t.type ? "#e85d2618" : "var(--surface2)",
+                background: type === t.type ? "color-mix(in srgb, var(--accent) 9%, transparent)" : "var(--surface2)",
                 cursor: "pointer", fontFamily: "inherit",
                 display: "flex", flexDirection: "column", alignItems: "center", gap: 4,
               }}
             >
-              <span style={{ fontSize: 22 }}>{t.emoji}</span>
-              <span style={{ fontSize: 11, color: type === t.type ? "var(--accent)" : "var(--muted)", letterSpacing: 0.5 }}>
+              <ActivityIcon type={t.type} />
+              <span style={{ fontSize: 13, color: type === t.type ? "var(--accent-text)" : "var(--muted)", }}>
                 {t.label}
               </span>
             </button>
@@ -98,7 +99,7 @@ export default function LogActivitySheet({ date, onSave, onClose }) {
               style={{
                 flex: 1, background: "var(--surface0)", border: "1px solid var(--border2)",
                 borderRadius: 10, padding: "10px 14px",
-                color: "var(--text)", fontSize: 14, fontFamily: "inherit",
+                color: "var(--text)", fontSize: 16, fontFamily: "inherit",
               }}
             />
             <select
@@ -108,7 +109,7 @@ export default function LogActivitySheet({ date, onSave, onClose }) {
               style={{
                 background: "var(--surface0)", border: "1px solid var(--border2)",
                 borderRadius: 10, padding: "10px 12px",
-                color: "var(--text)", fontSize: 14, fontFamily: "inherit", cursor: "pointer",
+                color: "var(--text)", fontSize: 16, fontFamily: "inherit", cursor: "pointer",
               }}
             >
               {selectedType.units.map(u => <option key={u} value={u}>{u}</option>)}
@@ -127,7 +128,7 @@ export default function LogActivitySheet({ date, onSave, onClose }) {
               width: "100%", boxSizing: "border-box",
               background: "var(--surface0)", border: "1px solid var(--border2)",
               borderRadius: 10, padding: "10px 14px", marginBottom: 20,
-              color: "var(--text)", fontSize: 14, fontFamily: "inherit",
+              color: "var(--text)", fontSize: 16, fontFamily: "inherit",
             }}
           />
         )}
@@ -138,9 +139,8 @@ export default function LogActivitySheet({ date, onSave, onClose }) {
           style={{
             width: "100%", padding: "16px", borderRadius: 13, border: "none",
             background: type ? "var(--accent)" : "var(--surface2)",
-            color: type ? "#fff" : "var(--muted3)",
-            fontSize: 15, fontWeight: "bold", letterSpacing: 1,
-            fontFamily: "inherit", cursor: type ? "pointer" : "default",
+            color: type ? "var(--on-accent)" : "var(--muted3)",
+            fontSize: 17, fontWeight: "bold",            fontFamily: "inherit", cursor: type ? "pointer" : "default",
             transition: "background 0.15s",
           }}
         >
