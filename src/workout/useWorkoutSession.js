@@ -59,6 +59,26 @@ export function buildSilentWav(seconds = 1, sampleRate = 8000) {
   new Uint8Array(buf, 44).fill(128);   // 8-bit PCM silence is 128
   return buf;
 }
+/**
+ * The sound of a whole rest: silence, a warning beep 3 s before the end, then the
+ * "go" beep. A locked phone suspends our timers, but keeps playing audio.
+ */
+export function buildRestWav(seconds, sampleRate = 8000) {
+  const buf = buildSilentWav(seconds + 1, sampleRate);
+  const data = new Uint8Array(buf, 44);
+  const beep = (at, freq, length) => {
+    const start = Math.floor(at * sampleRate);
+    const count = Math.floor(length * sampleRate);
+    for (let i = 0; i < count && start + i < data.length; i++) {
+      const fade = 1 - i / count;
+      data[start + i] = 128 + Math.round(100 * fade * Math.sin((2 * Math.PI * freq * i) / sampleRate));
+    }
+  };
+  if (seconds > 3) beep(seconds - 3, 660, 0.15);
+  beep(seconds, 880, 0.4);
+  return buf;
+}
+
 function getSilenceUrl() {
   if (!silenceUrl) silenceUrl = URL.createObjectURL(new Blob([buildSilentWav()], { type: "audio/wav" }));
   return silenceUrl;
@@ -92,6 +112,13 @@ export function useWorkoutSession({ onSetLogged, onComplete, restSeconds = 60 })
 
   const wakeLockRef = useRef(null);
   const silentAudioRef = useRef(null);
+  const restTrackRef = useRef(null); // { url, endsAt } while a rest's own audio is loaded
+
+  /** True when the loaded rest track is sounding (or has sounded) the beeps itself. */
+  const trackHasBeeps = () => {
+    const audio = silentAudioRef.current;
+    return !!restTrackRef.current && !!audio && (!audio.paused || audio.ended);
+  };
 
   // ── Public API ──────────────────────────────────────────────────────────────
   const startWorkout = useCallback((exercises, setsDone, label) => {
@@ -144,14 +171,16 @@ export function useWorkoutSession({ onSetLogged, onComplete, restSeconds = 60 })
 
   // Rest warning chime
   useEffect(() => {
-    if (session.phase === "resting" && session.restSecondsLeft === 3) playChime(660, 0.12);
+    if (session.phase === "resting" && session.restSecondsLeft === 3 && !trackHasBeeps()) playChime(660, 0.12);
   }, [session.restSecondsLeft, session.phase]);
 
   // Chime + haptic on phase changes
   const prevPhase = useRef(session.phase);
   useEffect(() => {
     if (prevPhase.current === "resting" && session.phase === "exercise") {
-      playChime(880, 0.15);
+      // A skipped rest ends early, before the track reaches its beep.
+      const skipped = Date.now() < (restTrackRef.current?.endsAt ?? 0) - 500;
+      if (skipped || !trackHasBeeps()) playChime(880, 0.15);
       vibrate([30, 50, 30]);
     } else if (prevPhase.current === "exercise" && session.phase === "resting") {
       vibrate([15]);
@@ -214,9 +243,48 @@ export function useWorkoutSession({ onSetLogged, onComplete, restSeconds = 60 })
       navigator.mediaSession.setActionHandler("nexttrack", null);
       navigator.mediaSession.setActionHandler("previoustrack", null);
       audio?.pause();
+      if (restTrackRef.current) URL.revokeObjectURL(restTrackRef.current.url);
+      restTrackRef.current = null;
       silentAudioRef.current = null;
     };
   }, [active, completeSet, skipExercise, skipRest]);
+
+  // ── Rest audio: beeps that still sound with the screen locked ──────────────
+  useEffect(() => {
+    const audio = silentAudioRef.current;
+    if (!audio) return;
+    const backToSilence = () => {
+      if (!restTrackRef.current) return;
+      URL.revokeObjectURL(restTrackRef.current.url);
+      restTrackRef.current = null;
+      audio.onended = null;
+      audio.src = getSilenceUrl();
+      audio.loop = true;
+      audio.volume = 0.001;
+      audio.play()?.catch(() => {});
+    };
+
+    if (session.phase !== "resting" || !session.restEndsAt) {
+      // Skipped: drop the track so its beep never fires. A finished rest is
+      // left alone to play its beep out.
+      if (Date.now() < (restTrackRef.current?.endsAt ?? 0) - 500) backToSilence();
+      return;
+    }
+    const seconds = (session.restEndsAt - Date.now()) / 1000;
+    if (seconds <= 0) return;
+    try {
+      if (restTrackRef.current) URL.revokeObjectURL(restTrackRef.current.url);
+      const url = URL.createObjectURL(new Blob([buildRestWav(seconds)], { type: "audio/wav" }));
+      restTrackRef.current = { url, endsAt: session.restEndsAt };
+      audio.src = url;
+      audio.loop = false;
+      audio.volume = 1;
+      audio.onended = backToSilence;
+      audio.play()?.catch(() => {}); // blocked: audio stays paused and playChime covers it
+    } catch {
+      restTrackRef.current = null;
+    }
+  }, [session.phase, session.restEndsAt]);
 
   // ── Completion callback ─────────────────────────────────────────────────────
   useEffect(() => {
